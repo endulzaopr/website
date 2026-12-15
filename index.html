@@ -832,6 +832,10 @@
   .pay-alert-p { display: block; margin-top: 6px; }
   .pay-alert-p b { color: #6e0019; }
   .sheet-sent .pay-alert { text-align: left; margin: 4px 0 18px; }
+  /* botones para copiar el número de ATH, el total y la Ref (2026-12-15) */
+  .copy-btn { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 5px 11px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 600 12.5px/1.2 var(--body); cursor: pointer; white-space: nowrap; }
+  .copy-btn:active { opacity: 0.7; }
+  .copy-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .order-sheet .wa-send { width: 100%; min-height: 56px; font-size: 16px; margin-top: 6px; }
   .sheet-sent { text-align: center; padding: 40px 6px 20px; }
   .sheet-sent .sent-check { width: 56px; height: 56px; border-radius: 50%; background: var(--brand); color: #fff8ee; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
@@ -1389,7 +1393,7 @@
       <label class="pay-opt"><input type="radio" name="pay" value="ATH Móvil" checked><span><b>ATH Móvil</b><span class="s" data-pago="ath">Al 787-202-5461 · a nombre de Gabriel Rivera</span></span></label>
       <label class="pay-opt" id="payZelle" hidden><input type="radio" name="pay" value="Zelle" disabled><span><b>Zelle</b><span class="s" data-pago="zelle">Al 787-451-8005</span></span></label>
     </div>
-    <p class="pay-note"><b>Pago completo por adelantado:</b> después de enviar tu pedido por WhatsApp, envía el pago por <span data-pago="destino">ATH Móvil al 787-202-5461 (a nombre de Gabriel Rivera)</span> y la evidencia (screenshot) en el mismo chat. Tu pedido queda confirmado cuando recibimos el pago. Al confirmar tu pedido aceptas nuestros <a href="#terminos" class="terms-link">términos y condiciones</a>.</p>
+    <p class="pay-note"><b>Pago completo por adelantado:</b> después de enviar tu pedido por WhatsApp, envía el pago por <span data-pago="metodos">ATH Móvil</span> al número de arriba, con tu Ref en el mensaje de ATH, y la evidencia (screenshot) en el mismo chat. Tu pedido queda confirmado cuando recibimos el pago. Al confirmar tu pedido aceptas nuestros <a href="#terminos" class="terms-link">términos y condiciones</a>.</p>
 
     <div class="validation-msg" id="validationMsg" aria-live="polite"></div>
     <a class="btn btn-primary wa-send" id="waBtn" href="#" role="button">Confirmar pedido</a>
@@ -1494,10 +1498,12 @@
   const waNumber = () => CONTACT.whatsappDigits.replace(/^1?(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');   // "787-451-8005"
   const payMethods = () => PAGO.zelle ? 'ATH Móvil o Zelle' : 'ATH Móvil';
   const athTo = () => `${PAGO.athNumero}${PAGO.athNombre ? ` (a nombre de ${PAGO.athNombre})` : ''}`;   // "787-202-5461 (a nombre de Gabriel Rivera)"
+  const athDigits = () => String(PAGO.athNumero).replace(/\D/g, '');   // "7872025461", para pegar en ATH Móvil
+  const copyBtn = (value, label, what) => `<button type="button" class="copy-btn" data-copy="${escAttr(value)}" data-copy-what="${escAttr(what)}">${label}</button>`;
   const payDest = () => `ATH Móvil al ${athTo()}${PAGO.zelle ? ` o Zelle al ${PAGO.zelleNumero}` : ''}`;
   // el aviso del número temporero (avisoTemporal): en el pedido, arriba de las opciones de pago, y en "¡Casi listo!", antes de pagar
   const payAlertHtml = () => `<b class="pay-alert-t">¡Importante! Nuevo número de ATH Móvil</b>`
-    + `<span class="pay-alert-id"><span class="pay-alert-n">${PAGO.athNumero}</span>${PAGO.athNombre ? `<span class="pay-alert-w">A nombre de ${PAGO.athNombre}</span>` : ''}</span>`
+    + `<span class="pay-alert-id"><span class="pay-alert-n">${PAGO.athNumero}</span>${PAGO.athNombre ? `<span class="pay-alert-w">A nombre de ${PAGO.athNombre}</span>` : ''}${copyBtn(athDigits(), 'Copiar número', 'el número de ATH Móvil')}</span>`
     + `<span class="pay-alert-p">Nuestro número de ATH Móvil para pagos cambió temporeramente. Todos los pagos se envían <b>exclusivamente</b> al ${PAGO.athNumero}${PAGO.athNombre ? `, registrado a nombre de ${PAGO.athNombre}` : ''}. Antes de confirmar tu pago, verifica que el nombre y el número sean correctos.</span>`
     + `<span class="pay-alert-p">El ${waNumber()} sigue disponible para preguntas, comunicación general y confirmaciones de órdenes, pero <b>no</b> se debe usar para ${PAGO.zelle ? 'pagos por ATH Móvil' : 'pagos'}.</span>`;
   function renderPayInfo() {
@@ -1518,7 +1524,7 @@
   const PICKUP = SALE.pickup || [];   // lugares y turnos de pick-up (cada lugar: place, slots y, si cobra, fee / freeFrom / feeLabel)
   const POPUP = { date: '2026-10-04', title: 'En Cidra, Puerto Rico' };
   // Política de recogido (Endulzao, 2026-10-23): sale en el pedido antes de confirmar, en las preguntas y en los términos.
-  const PICKUP_POLICY = 'Si no puedes recoger tu orden durante el horario seleccionado, será tu responsabilidad recogerla en la próxima localidad disponible. Si tampoco puedes llegar a Caguas, podrás coordinar el recogido en Plaza del Sol más tarde ese mismo día o al día siguiente, sujeto a la disponibilidad de Endulzao. Por favor, planifica tu recogido con anticipación.';
+  const PICKUP_POLICY = 'Si no puedes recoger tu orden durante el horario seleccionado, será tu responsabilidad recogerla en la próxima localidad disponible. Si tampoco puedes llegar a la última parada (Caguas), podrás coordinar el recogido en Plaza del Sol más tarde ese mismo día o al día siguiente, sujeto a la disponibilidad de Endulzao. Por favor, planifica tu recogido con anticipación.';
   // Todas las horas son de Puerto Rico (UTC−4 todo el año): la venta abre y cierra al mismo momento para todos,
   // esté donde esté el teléfono, y a la misma hora que la hoja de Google.
   const DAY_MS = 864e5;
@@ -2338,7 +2344,7 @@
     let html = '';
     if (cards.length) {
       html += `<div class="drop-grid">${cards.join('')}</div>`;
-      html += `<p class="ventas-note">Pick-up en ${listO(places)}. Confirmamos lugar, fecha y hora por WhatsApp.</p>`;
+      html += `<p class="ventas-note">Pick-up en ${listO(places)}. Escoges el lugar y la hora al hacer tu pedido.</p>`;
       // si el pop-up ya pasó, su botón "Avísame" desaparece con la tarjeta: el aviso lleva su propio botón
       html += daysUntil(POPUP.date) >= 0
         ? `<p class="menu-note">${follow}, o dale click a "Avísame por WhatsApp" y te escribimos.</p>`
@@ -2809,7 +2815,7 @@
     const d = longDay(sale.delivery);
     const day = d.charAt(0).toUpperCase() + d.slice(1);
     el.innerHTML = `<div class="k">Pick-up · ${sale.name}</div><b>${day}</b>
-      <div class="s">Escoge dónde y a qué hora recoges (hora de Puerto Rico). El lugar exacto se confirma por WhatsApp.</div>
+      <div class="s">Escoge dónde y a qué hora recoges (hora de Puerto Rico). El punto exacto dentro del lugar te lo confirmamos por WhatsApp.</div>
       <div class="pay-group" role="radiogroup" aria-label="Lugar y hora de pick-up">
         ${sale.pickup.map((g, gi) => `<div class="lbl slot-place">${g.place}${g.fee ? ` <span class="slot-fee">+$${g.fee} de cargo${g.freeFrom ? ` · gratis desde $${g.freeFrom}` : ''}</span>` : ''}</div>
         <div class="slot-grid">${g.slots.map(t => `<label class="pay-opt slot-opt"><input type="radio" name="pickupSlot" value="${t} en ${g.place}" data-g="${gi}" aria-label="${t}, ${g.place}"><span><b>${t}</b></span></label>`).join('')}</div>`).join('')}
@@ -2885,7 +2891,7 @@
         : `<div class="reward-nudge done"><b>✓ Este pedido cuenta para tus Rewards.</b> Cada ${REWARD.every} compras de $${REWARD.min} o más, un postre gratis.</div>`;
       const am = orderAmounts(subtotal);
       const extra = (am.discount ? `<div class="cart-line cart-fee cart-discount"><span>Descuento de preorden <small>(una vez por pedido, hasta el ${dayMonth(preorderEnd())})</small></span><span class="cart-line-right">−$${am.discount.toFixed(2)}</span></div>` : '')
-        + (am.fee ? `<div class="cart-line cart-fee"><span>${am.fee.label} <small>${am.fee.waived ? `(gratis: tus productos suman $${am.fee.freeFrom} o más)` : am.fee.freeFrom ? `(gratis desde $${am.fee.freeFrom})` : ''}</small></span><span class="cart-line-right">${am.fee.waived ? 'Gratis' : '$' + am.fee.amount.toFixed(2)}</span></div>` : '');
+        + (am.fee ? `<div class="cart-line cart-fee"><span>${am.fee.label} <small>${am.fee.waived ? `(gratis: tus productos suman $${am.fee.freeFrom} o más)` : am.fee.freeFrom ? `(te faltan $${Math.ceil(am.fee.freeFrom - subtotal)} para que sea gratis)` : ''}</small></span><span class="cart-line-right">${am.fee.waived ? 'Gratis' : '$' + am.fee.amount.toFixed(2)}</span></div>` : '');
       const totalHtml = extra ? extra + `<div class="cart-subtotal"><span>Total a pagar</span><span class="amt">$${am.toPay.toFixed(2)}</span></div>` : '';
       cartLinesEl.innerHTML = catalogHtml + customHtml + `<div class="cart-subtotal"><span>Subtotal</span><span class="amt">$${subtotal.toFixed(2)}</span></div>` + totalHtml + nudge;
     }
@@ -3225,14 +3231,15 @@
     }
     track('pedido-whatsapp', 'Tocó "Enviar por WhatsApp"');
     sentWa.dataset.total = toPay.toFixed(2);
-    sentWa.href = waLink(msg);
+    // la hoja recibe el mismo msg de siempre; solo el texto de WhatsApp lleva, al final, cómo pagar (2026-12-15)
+    sentWa.href = waLink(msg + `\nPara pagar: envía $${toPay.toFixed(2)} por ATH Móvil al ${athTo()} y escribe la Ref ${orderRef} en el mensaje de ATH. Luego manda aquí el screenshot del pago.\n`);
     sentWa.textContent = 'Enviar por WhatsApp';
     sentWa.dataset.ref = orderRef;
     const first = document.getElementById('custName').value.trim().split(/\s+/)[0];
     document.getElementById('sentTitle').textContent = first ? `¡Casi listo, ${first}!` : '¡Casi listo!';
     const what = preorderMode ? 'preorden' : 'pedido';
     sentWa.dataset.what = what;
-    document.getElementById('sentText').textContent = `Falta un paso: envíanos tu ${what} por WhatsApp (Ref ${orderRef}). Luego envía el pago de $${toPay.toFixed(2)} por ${payDest()} y la evidencia en el mismo chat. Confirmamos tu ${what} cuando recibamos el pago.`;
+    document.getElementById('sentText').textContent = `Falta un paso: envíanos tu ${what} por WhatsApp (Ref ${orderRef}). Luego envía el pago de $${toPay.toFixed(2)} por ${payDest()}, con la Ref en el mensaje de ATH, y la evidencia en el mismo chat. Confirmamos tu ${what} cuando recibamos el pago.`;
     document.getElementById('sentDone').hidden = true;
     document.getElementById('sentBack').hidden = false;
     showSent(true);
@@ -3249,7 +3256,8 @@
   // guarda en esta pestaña unas horas, por si la página se recarga.
   function showSentBanner(s) {
     const b = document.getElementById('orderSentBanner'), what = s.what === 'preorden' ? 'preorden' : 'pedido', fem = what === 'preorden';
-    b.innerHTML = `<b>Tu ${what} está list${fem ? 'a' : 'o'} en WhatsApp</b> (Ref ${escAttr(s.ref)}). Si todavía no ${fem ? 'la' : 'lo'} enviaste, dale enviar en el chat. Si WhatsApp no se abrió, <a class="wa-link" href="${escAttr(s.href)}" target="_blank" rel="noopener">ábrelo aquí</a> o escríbenos al ${waNumber()}.<br><b>Falta tu pago:</b> envía $${escAttr(s.total)} por ${escAttr(payDest())} y la evidencia por WhatsApp. Tu ${what} se confirma cuando lo recibamos.`;
+    b.innerHTML = `<b>Tu ${what} está list${fem ? 'a' : 'o'} en WhatsApp</b> (Ref ${escAttr(s.ref)}). Si todavía no ${fem ? 'la' : 'lo'} enviaste, dale enviar en el chat. Si WhatsApp no se abrió, <a class="wa-link" href="${escAttr(s.href)}" target="_blank" rel="noopener">ábrelo aquí</a> o escríbenos al ${waNumber()}.<br><b>Falta tu pago:</b> envía $${escAttr(s.total)} por ${escAttr(payDest())}, con la Ref ${escAttr(s.ref)} en el mensaje de ATH, y la evidencia por WhatsApp. Tu ${what} se confirma cuando lo recibamos.`
+      + `<div class="copy-row">${copyBtn(athDigits(), 'Copiar número de ATH', 'el número de ATH Móvil')}${copyBtn(s.total, 'Copiar total', 'el total')}${copyBtn(s.ref, 'Copiar Ref', 'la Ref')}</div>`;
     b.hidden = false;
   }
   // auto = true: lo abre la página sola al confirmar; false: el cliente tocó el botón "Enviar por WhatsApp"
@@ -3387,6 +3395,13 @@
     try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(() => true, old); } catch (e) { /* abajo */ }
     return Promise.resolve(old());
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    e.preventDefault();
+    const v = b.dataset.copy, what = b.dataset.copyWhat || v;
+    copyText(v).then(ok => showToast(ok ? `Copiamos ${what}: ${v}` : `No pudimos copiarlo: ${v}`, false, 3000));
+  });
   document.addEventListener('click', e => {
     const a = IN_APP && e.target.closest('a[href^="mailto:"]');
     if (!a) return;
