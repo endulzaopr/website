@@ -1649,6 +1649,7 @@
     'cheesecake-pedazo': { w: 1136, h: 1385, sizes: [480, 960], alt: 'Pedazo de cheesecake con salsa de fresa y base de galleta graham' },
     'cinnamon-roll-cake': { w: 1254, h: 1254, sizes: [480, 960], alt: 'Cinnamon roll cake cubierto de glaze' },
     'bizcocho-frambuesa': { w: 1254, h: 1254, sizes: [480, 960], alt: 'Bizcocho personalizado decorado con frambuesas' },
+    'tembleque': { w: 1108, h: 1420, sizes: [480, 960], alt: 'Tembleque con canela por encima en su envase, en un plato blanco' },   // 2026-12-14
   };
   function pic(key, { sizes = '100vw', alt, eager = false } = {}) {
     const p = PHOTOS[key];
@@ -1658,7 +1659,7 @@
   }
   // foto de cada categoría en el menú y foto de cada producto (solo cuando la foto ES ese producto)
   const CAT_PHOTO = { 'torta-vasca': 'mini-tarta-vasca', 'cinnamon-rolls': 'cinnamon-rolls-bandeja', 'cheesecake': 'cheesecake-strawberry', 'tarta-vasca-8': 'tarta-vasca-grande', 'sample': 'sample-box' };
-  const ITEM_PHOTO = { 'ck-smores': 'smores-cookie', 'ck-triplechoc': 'triple-chocolate-cookie', 'ck-carrot': 'carrot-cheesecake-cookie' };
+  const ITEM_PHOTO = { 'ck-smores': 'smores-cookie', 'ck-triplechoc': 'triple-chocolate-cookie', 'ck-carrot': 'carrot-cheesecake-cookie', 'tq-tembleque': 'tembleque' };
 
   const CATEGORIES = [
     // desc = descripción corta debajo del título (solo lo que define al producto; nada que no sea cierto)
@@ -1667,7 +1668,7 @@
     // Mini Cheesecake: fuera del menú desde la Venta Navideña 2026 (sus pedidos viejos se quedan en la hoja)
     { key: 'cinnamon-rolls', title: 'Cinnamon Rolls', sub: 'Unidad individual', desc: 'Masa suave y esponjosa, enrollada con canela y bañada con nuestro glaze.', via: 'bx' },
     { key: 'cookies', title: 'Cookies', sub: null, desc: 'Doraditas por fuera y suaves por dentro.', via: 'bx' },
-    // Tembleque (Venta Navideña 2026): va dentro del Mix & Match. Sin foto todavía (cuando llegue: PHOTOS + CAT_PHOTO).
+    // Tembleque (Venta Navideña 2026): va dentro del Mix & Match. Foto propia desde el 2026-12-14 (ITEM_PHOTO, como las cookies).
     { key: 'tembleque', title: 'Tembleque', sub: '6 oz', desc: 'El clásico postre boricua de coco, suave y cremoso. Un sabor que sabe a Navidad.', via: 'bx' },
     { key: 'builder', title: 'Mix & Match', sub: null, desc: 'El tembleque, las mini tartas vascas, los cinnamon rolls y las cookies se piden aquí, combinados en tu caja.' },
     { key: 'mystery', title: 'Mystery Box', sub: '¿Indeciso? Deja que <img class="logo-inline" alt="Endulzao"> escoja por ti: una caja sorpresa.' },
@@ -1678,7 +1679,7 @@
     // Flanes (Venta Navideña 2026): en la misma pestaña que los cheesecakes, pero como su propio producto. Sin foto todavía.
     // Cheesecake de 6" y Cinnamon Roll Cake: fuera del menú desde la Venta Navideña 2026 (sus pedidos viejos se quedan en la hoja).
     // cajas de minis para eventos (pestaña Sample Box)
-    { key: 'sample', title: 'Sample Box', sub: 'Cajas de 10 a 75 minis', desc: "Mini s'mores, mini cinnamon rolls y mini triple chocolate para tus fiestas y actividades. Tú escoges cuántos de cada uno." },
+    { key: 'sample', title: 'Sample Box', sub: 'Cajas de 10 a 75 minis', desc: "Mini s'mores, mini cinnamon rolls, mini triple chocolate y mini carrot cheesecake cookies para tus fiestas y actividades. Tú escoges cuántos de cada uno." },
   ];
 
   const CATALOG = [
@@ -2007,13 +2008,14 @@
 
   // ---- Sample Box: cajas de minis para eventos. El cliente escoge el tamaño y cuántos minis de cada uno. ----
   // Los nombres de los minis van tal cual en el mensaje de WhatsApp ("• 10x Mini S'mores") y la hoja los lee así.
-  const SAMPLE_MINIS = [{ key: 'smores', name: "Mini S'mores" }, { key: 'roll', name: 'Mini Cinnamon Roll' }, { key: 'triple', name: 'Mini Triple Chocolate' }];
+  // Mini Carrot Cheesecake Cookie desde el 2026-12-14 (la hoja lo lee con este nombre exacto; no cambiarlo).
+  const SAMPLE_MINIS = [{ key: 'smores', name: "Mini S'mores" }, { key: 'roll', name: 'Mini Cinnamon Roll' }, { key: 'triple', name: 'Mini Triple Chocolate' }, { key: 'carrot', name: 'Mini Carrot Cheesecake Cookie' }];
   const SAMPLE_SIZES = CATALOG.filter(m => m.cat === 'sample').sort((a, b) => a.size - b.size);
   let sampleId = (SAMPLE_SIZES.find(m => !unavailable(m)) || SAMPLE_SIZES[0] || {}).id;
   const sampleQty = {};
   const sampleSize = () => SAMPLE_SIZES.find(m => m.id === sampleId);
   const sampleTotal = () => SAMPLE_MINIS.reduce((s, m) => s + sampleQty[m.key], 0);
-  // la caja empieza repartida en partes iguales (10 → 4, 3 y 3); el cliente la cambia como quiera
+  // la caja empieza repartida en partes iguales (10 → 3, 3, 2 y 2); el cliente la cambia como quiera
   function resetSampleMix() {
     const n = sampleSize() ? sampleSize().size : 0, k = SAMPLE_MINIS.length;
     SAMPLE_MINIS.forEach((m, i) => { sampleQty[m.key] = Math.floor(n / k) + (i < n % k ? 1 : 0); });
@@ -3234,6 +3236,10 @@
     document.getElementById('sentDone').hidden = true;
     document.getElementById('sentBack').hidden = false;
     showSent(true);
+    // WhatsApp se abre solo, con el mensaje ya escrito (2026-12-14): el cliente solo le da enviar en el chat.
+    // Se abre en esta misma pestaña porque, después de esperar a la hoja, el teléfono bloquea una pestaña nueva.
+    // Si WhatsApp no se abre, el cliente queda en la portada con el aviso y el enlace "ábrelo aquí" (showSentBanner).
+    sendToWhatsApp(true);
   });
   // Al enviarlo por WhatsApp el pedido queda cerrado: se vacía el carrito y la página vuelve a la portada,
   // lista para otro pedido, con un aviso por si WhatsApp no se abrió.
@@ -3246,13 +3252,23 @@
     b.innerHTML = `<b>Tu ${what} está list${fem ? 'a' : 'o'} en WhatsApp</b> (Ref ${escAttr(s.ref)}). Si todavía no ${fem ? 'la' : 'lo'} enviaste, dale enviar en el chat. Si WhatsApp no se abrió, <a class="wa-link" href="${escAttr(s.href)}" target="_blank" rel="noopener">ábrelo aquí</a> o escríbenos al ${waNumber()}.<br><b>Falta tu pago:</b> envía $${escAttr(s.total)} por ${escAttr(payDest())} y la evidencia por WhatsApp. Tu ${what} se confirma cuando lo recibamos.`;
     b.hidden = false;
   }
-  sentWa.addEventListener('click', () => {
+  // auto = true: lo abre la página sola al confirmar; false: el cliente tocó el botón "Enviar por WhatsApp"
+  let sentOnce = '';
+  function sendToWhatsApp(auto) {
+    if (!sentWa.dataset.ref || sentOnce === sentWa.dataset.ref) return;   // el mismo pedido no se cierra dos veces
+    sentOnce = sentWa.dataset.ref;
     beaconSheetJob();   // si la hoja todavía no dijo que lo anotó, va una vez más (sin duplicar)
     const s = { t: Date.now(), ref: sentWa.dataset.ref, href: sentWa.href, total: sentWa.dataset.total, what: sentWa.dataset.what || 'pedido' };
     clearCart();
     orderRef = newRef();   // el próximo pedido lleva otra referencia
     try { sessionStorage.setItem(SENT_KEY, JSON.stringify(s)); } catch (e) { /* sin almacenamiento */ }
+    if (auto) track('pedido-whatsapp-auto', 'WhatsApp se abrió solo');
     setTimeout(() => { showSent(false); goView('home'); showSentBanner(s); }, 300);
+    if (auto) setTimeout(() => { location.href = s.href; }, 150);
+  }
+  sentWa.addEventListener('click', e => {
+    if (sentOnce === sentWa.dataset.ref) return;   // ya se abrió solo: el enlace abre WhatsApp otra vez y nada más
+    sendToWhatsApp(false);
   });
   // el aviso de un pedido que se envió hace poco desde esta pestaña (la página se recargó al volver de WhatsApp)
   function restoreSentBanner() {
@@ -3630,7 +3646,7 @@
       { q: '¿Hacen bizcochos y pedidos personalizados?', a: `¡Sí! Bizcochos, cupcakes, Sample Box o la idea que tengas en mente. Llena el <a href="#custom">formulario de antojo personalizado</a> con al menos ${TERMS.rushDays} días de anticipación y te enviamos la cotización por email. Para separar la fecha se pide un depósito del ${TERMS.deposit}%, que no es reembolsable.${mode === 'pause' ? ` Ahora mismo los pedidos están temporalmente cerrados: volvemos a aceptar solicitudes el ${dayMonth(SALE.opens)}.` : ''}` },
       { q: '¿Qué hago si tengo alergias?', a: `Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces. En cada pedido te preguntamos si tienes alguna alergia. Si tienes dudas sobre un producto, <a href="https://wa.me/${CONTACT.whatsappDigits}" target="_blank" rel="noopener">escríbenos</a> antes de ordenar.` },
       { q: '¿Qué es el Mix & Match?', a: `Es como se piden las mini tartas vascas, los cinnamon rolls, las cookies y el tembleque: una caja de ${BUILDER_MIN} a ${BUILDER_MAX} piezas que combinas a tu manera. Mientras más piezas lleva tu caja, menos pagas por cada una (hasta $${most} menos por pieza).` },
-      { q: '¿Qué es la Sample Box?', a: `Una caja de minis para fiestas y actividades: mini s'mores, mini cinnamon rolls y mini triple chocolate. Escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. La encuentras en el <a href="#menu" data-tab="sb">menú</a>, en la pestaña Sample Box.` },
+      { q: '¿Qué es la Sample Box?', a: `Una caja de minis para fiestas y actividades: mini s'mores, mini cinnamon rolls, mini triple chocolate y mini carrot cheesecake cookies. Escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. La encuentras en el <a href="#menu" data-tab="sb">menú</a>, en la pestaña Sample Box.` },
       { q: '¿Qué es la Mystery Box?', a: `Una caja sorpresa: tú escoges la caja y Endulzao escoge los postres por ti. Las encuentras en el <a href="#menu" data-tab="bx">menú</a>, en la pestaña Mix &amp; Match.` },
       { q: '¿Cómo funcionan los Rewards?', a: `Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Llevamos la cuenta con tu número de teléfono y te avisamos por WhatsApp cuántas compras te faltan.` },
       { q: '¿Puedo cambiar o cancelar mi pedido?', a: '', draft: true },
