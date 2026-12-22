@@ -113,7 +113,7 @@
   .site-footer .wa-link::before { background: #25d366; }
   /* Instagram: un enlace igual al de WhatsApp, con la cámara en los colores de Instagram */
   .ig-link::before { content: ''; flex: none; width: 1.05em; height: 1.05em; background: radial-gradient(circle at 30% 107%, #fdd16e 0%, #f9a142 18%, #ef5a4c 40%, #d8317a 62%, #9a3cb0 88%); -webkit-mask: var(--ig-icon) center / contain no-repeat; mask: var(--ig-icon) center / contain no-repeat; }
-  .drop-card .btn-wa:hover, .drop-card .btn-wa:focus-visible { box-shadow: 0 0 0 2px #fff8ee; }
+  .drop-card.halloween .btn-wa:hover, .drop-card.halloween .btn-wa:focus-visible { box-shadow: 0 0 0 2px #fff8ee; }
   .btn.is-busy { opacity: 0.7; cursor: progress; }
   .btn-lg { min-height: 52px; padding: 0 26px; font-size: 16px; }
   .btn[disabled] { opacity: 0.42; cursor: not-allowed; pointer-events: none; }
@@ -236,15 +236,15 @@
   .drop-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
   .drop-card {
     position: relative; overflow: hidden; display: flex; flex-direction: column;
-    padding: 26px 28px 28px; border-radius: var(--r-lg); background: var(--brand); color: #fff3e2;
+    padding: 26px 28px 28px; border-radius: var(--r-lg); background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong);
   }
   .drop-card > * { position: relative; z-index: 1; }
-  .drop-kicker { font: 600 14px/1.3 var(--body); opacity: 0.85; }
+  .drop-kicker { font: 600 14px/1.3 var(--body); color: var(--caramel-ink); }
   .drop-count { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 4.6vw, 36px); line-height: 1.1; letter-spacing: -0.015em; margin: 8px 0 10px; }
   .drop-count .order-count { display: block; text-wrap: balance; }
   .drop-count .order-count.is-promo, .drop-count .order-count.is-pause { font-size: clamp(24px, 3.6vw, 30px); line-height: 1.15; }
   .drop-title { font-weight: 600; font-size: 17px; }
-  .drop-detail { font-size: 14.5px; line-height: 1.5; opacity: 0.9; margin: 4px 0 22px; }
+  .drop-detail { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); margin: 4px 0 22px; }
   /* la regla de la fecha límite: una línea aparte, sin cajas ni colores nuevos (solo un poco más de peso) */
   .drop-rule { display: block; margin-top: 8px; font-weight: 600; }
   .drop-card .btn { margin-top: auto; align-self: flex-start; }
@@ -254,6 +254,7 @@
     background-color: #262021; color: #f4d58a;
   }
   .drop-card.halloween .drop-kicker { color: #e99b4a; opacity: 1; }
+  .drop-card.halloween .drop-detail { color: inherit; opacity: 0.9; }
   .drop-card.halloween .btn-cream { background: #e99b4a; color: #262021; }
   .drop-card .bat { position: absolute; top: 20%; left: -18%; width: 44px; height: 22px; opacity: 0; z-index: 0; color: #120d14; pointer-events: none; }
   .drop-card .bat svg { width: 100%; height: 100%; display: block; fill: currentColor; filter: drop-shadow(0 0 4px rgba(233, 155, 74, 0.6)); }
@@ -354,19 +355,19 @@
     .pc-desc { -webkit-line-clamp: 3; }
   }
 
-  /* Mix & Match en la portada: banda oscura que resalta la mejor oferta */
+  /* Mix & Match en la portada: superficie clara; el único color fuerte de la página es el botón de pedir (2026-12-22) */
   .mm-feature {
     display: grid; gap: 28px; margin-top: clamp(28px, 4vw, 40px); padding: clamp(24px, 4vw, 44px);
-    background: var(--ink); color: #f6eadb; border-radius: var(--r-lg); overflow: hidden;
+    background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); border-radius: var(--r-lg); overflow: hidden;
   }
-  .mm-title { color: #fff8ee; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); line-height: 1.1; }
-  .mm-text { margin: 12px 0 0; color: rgba(246, 234, 219, 0.85); max-width: 50ch; }
+  .mm-title { color: var(--ink); font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); line-height: 1.1; }
+  .mm-text { margin: 12px 0 0; color: var(--ink-soft); max-width: 50ch; }
   .mm-tiers { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; }
-  .mm-tiers li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid rgba(246, 234, 219, 0.16); font-size: 14.5px; }
-  .mm-tiers b { font-family: var(--display); font-weight: 500; font-size: 18px; color: #fff8ee; }
-  .mm-tiers span { color: rgba(246, 234, 219, 0.85); }
+  .mm-tiers li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .mm-tiers b { font-family: var(--display); font-weight: 500; font-size: 18px; color: var(--ink); }
+  .mm-tiers span { color: var(--ink-soft); }
   .mm-media { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-self: center; }
-  .mm-media > div { aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: #3d2a21; }
+  .mm-media > div { aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: var(--cream); }
   .mm-media img { width: 100%; height: 100%; object-fit: cover; }
   @media (min-width: 900px) { .mm-feature { grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; } }
 
@@ -900,19 +901,19 @@
   html[data-temporada="navidad"] .promo-sub { color: var(--champan-soft); }
   /* la franja de la portada: "Postres para compartir en Navidad" (fotos reales del menú) */
   .season-band { padding: 0; }
-  .season-card { display: grid; gap: 28px; padding: clamp(24px, 4vw, 44px); border-radius: var(--r-lg); background: var(--pino); color: #f3eadb; box-shadow: inset 0 0 0 1px rgba(200, 169, 106, 0.5); }
-  .season-card .season-kicker { color: var(--champan); margin-bottom: 14px; }
-  .season-title { margin: 0; color: #fffaf0; font: 500 clamp(1.6rem, 1.3rem + 1vw, 2.1rem)/1.12 var(--display); text-wrap: balance; }
-  .season-text { margin: 12px 0 0; color: rgba(243, 234, 219, 0.88); max-width: 52ch; }
+  .season-card { display: grid; gap: 28px; padding: clamp(24px, 4vw, 44px); border-radius: var(--r-lg); background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(200, 169, 106, 0.7); }
+  .season-card .season-kicker { color: var(--pino); margin-bottom: 14px; }
+  .season-title { margin: 0; color: var(--ink); font: 500 clamp(1.6rem, 1.3rem + 1vw, 2.1rem)/1.12 var(--display); text-wrap: balance; }
+  .season-text { margin: 12px 0 0; color: var(--ink-soft); max-width: 52ch; }
   .season-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
-  .season-link { color: #f6ecd9; font-weight: 600; text-underline-offset: 3px; text-decoration-color: rgba(200, 169, 106, 0.75); }
+  .season-link { color: var(--pino); font-weight: 600; text-underline-offset: 3px; text-decoration-color: rgba(200, 169, 106, 0.75); }
   .season-link:hover { text-decoration-color: currentColor; }
   .season-moments { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; align-self: center; }
-  .season-moments li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: center; padding: 10px; border-radius: var(--r); background: rgba(255, 250, 240, 0.05); box-shadow: inset 0 0 0 1px rgba(200, 169, 106, 0.28); }
-  .season-moments .ph { aspect-ratio: 1; border-radius: 7px; overflow: hidden; background: #2a5540; }
+  .season-moments li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: center; padding: 10px; border-radius: var(--r); background: var(--cream); box-shadow: inset 0 0 0 1px rgba(200, 169, 106, 0.4); }
+  .season-moments .ph { aspect-ratio: 1; border-radius: 7px; overflow: hidden; background: var(--oat); }
   .season-moments .ph picture, .season-moments .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .season-moments b { display: block; color: #fffaf0; font: 500 18px/1.25 var(--display); }
-  .season-moments span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: rgba(243, 234, 219, 0.82); }
+  .season-moments b { display: block; color: var(--ink); font: 500 18px/1.25 var(--display); }
+  .season-moments span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
   @media (min-width: 900px) { .season-card { grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; } }
 </style>
 <meta name="description" content="Repostería en Puerto Rico: mini tartas vascas, cinnamon rolls, cookies y cheesecakes hechos desde cero. Ordena en línea, paga por ATH Móvil y recoge en tu turno de pick-up.">
@@ -1014,11 +1015,11 @@
           <a class="promo-line" id="promoLine" href="#menu" hidden></a>
           <p class="season-kicker" data-season="kicker" hidden></p>
           <p class="eyebrow">Est. 2026 · Puerto Rico</p>
-          <h1 class="h-display" id="heroTitle">Dulces hechos desde cero, con ingredientes de calidad. Siempre.</h1>
-          <p class="lead">Cinnamon rolls, cheesecakes, tartas vascas y mucho más, horneados a la orden. Elige del menú, crea tu Mix &amp; Match o pide algo completamente personalizado.</p>
+          <h1 class="h-display" id="heroTitle">Postres hechos desde cero y horneados a la orden</h1>
+          <p class="lead">Cinnamon rolls, cheesecakes, tartas vascas y más. Escoge del menú, arma tu caja Mix &amp; Match o pídenos algo a tu gusto.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary btn-lg" href="#menu">Ver el menú <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost btn-lg" href="#nosotros">Nuestra historia</a>
+            <a class="btn btn-ghost btn-lg" href="#nosotros">Conoce a Ino</a>
           </div>
         </div>
         <div class="hero-media">
@@ -1056,7 +1057,7 @@
             <h3 class="mm-title">Mix &amp; Match</h3>
             <p class="mm-text" id="mmText"></p>
             <ol class="mm-tiers" id="mmTiers"></ol>
-            <a class="btn btn-light" href="#menu" data-tab="bx">Crea tu Mix &amp; Match <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="#menu" data-tab="bx">Crea tu Mix &amp; Match <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="mm-media" aria-hidden="true">
             <div data-photo="mini-tarta-vasca" data-sizes="(min-width: 900px) 170px, 30vw" data-alt=""></div>
@@ -1093,10 +1094,10 @@
           <div class="story-photo b" data-photo="cinnamon-roll-cake" data-sizes="(min-width: 900px) 290px, 45vw"></div>
         </div>
         <div class="story-copy">
-          <h2 class="h-section" id="storyTitle">Sobre Endulzao</h2>
-          <p>Endulzao es una repostería boricua, establecida en 2026. Hacemos cada postre desde cero, con ingredientes de calidad: mini tartas vascas, cinnamon rolls, cookies, cheesecakes y bizcochos para tus celebraciones.</p>
-          <p>Horneamos por ventas. Cada venta tiene su menú, una fecha límite para ordenar y un día de pick-up, así que lo que pides se hornea a la orden.</p>
-          <p>Y en cada venta hay un cinnamon roll que nunca se repite: <b>Ino's Secret</b>. Su secreto es que es único en cada venta.</p>
+          <h2 class="h-section" id="storyTitle">Hola, soy Ino</h2>
+          <p>En Endulzao hago cada postre desde cero: mini tartas vascas, cinnamon rolls, cookies, cheesecakes y los bizcochos de tus celebraciones. Empezamos en 2026, aquí en Puerto Rico.</p>
+          <p>Horneo por ventas. Cada venta tiene su menú, una fecha límite para ordenar y un día de pick-up, así que lo que pides lo horneo para ti.</p>
+          <p>Y en cada venta hay un cinnamon roll que no se repite: <b>Ino's Secret</b>. El sabor es sorpresa; en el menú solo dejo una pista.</p>
           <!-- Endulzao: aquí puede ir su historia en sus propias palabras (quién hornea, cómo empezó) y una foto. -->
           <div class="story-ctas">
             <a class="btn btn-primary" href="#menu">Ver el menú</a>
@@ -1607,7 +1608,7 @@
       anuncio: '¡Felices fiestas! Postres para la parranda, la mesa navideña y para regalar',
       band: {
         title: 'Postres para compartir en Navidad',
-        text: 'Aquí la Navidad es larga y se celebra en familia: la parranda que llega de madrugada, la cena de Nochebuena, el intercambio y la espera de los Reyes. Para cada momento horneamos desde cero postres hechos para poner en el centro de la mesa.',
+        text: 'Aquí la Navidad dura hasta Reyes y se celebra en familia. Para la parranda, la cena de Nochebuena o el intercambio, horneamos postres hechos para compartir.',
         moments: [
           ['sample-box', 'Para la parranda', 'Cajas de antojos variados para que alcance para todos.'],
           ['cheesecake-strawberry', 'Para la mesa navideña', 'Cheesecakes, flanes y tartas vascas enteras para el postre de la cena.'],
@@ -1628,7 +1629,7 @@
     band.innerHTML = `<div class="container"><div class="season-card"><div>`
       + `<p class="season-kicker"><span class="season-icon">${t.icon}</span>${t.kicker}</p>`
       + `<h2 class="season-title" id="seasonTitle">${b.title}</h2><p class="season-text">${b.text}</p>`
-      + `<div class="season-actions"><a class="btn btn-light" href="#menu">${b.cta} ${ARROW}</a><a class="season-link" href="#custom">${b.link}</a></div></div>`
+      + `<div class="season-actions"><a class="btn btn-ghost" href="#menu">${b.cta} ${ARROW}</a><a class="season-link" href="#custom">${b.link}</a></div></div>`
       + `<ul class="season-moments">${b.moments.map(([ph, h, d]) => `<li><div class="ph" data-photo="${ph}" data-sizes="76px" data-alt=""></div><div><b>${h}</b><span>${d}</span></div></li>`).join('')}</ul>`
       + `</div></div>`;
   }
@@ -1675,7 +1676,7 @@
     { key: 'cinnamon-rolls', title: 'Cinnamon Rolls', sub: 'Unidad individual', desc: 'Masa suave y esponjosa, enrollada con canela y bañada con nuestro glaze.', via: 'bx' },
     { key: 'cookies', title: 'Cookies', sub: null, desc: 'Doraditas por fuera y suaves por dentro.', via: 'bx' },
     // Tembleque (Venta Navideña 2026): va dentro del Mix & Match. Foto propia desde el 2026-12-14 (ITEM_PHOTO, como las cookies).
-    { key: 'tembleque', title: 'Tembleque', sub: '6 oz', desc: 'El clásico postre boricua de coco, suave y cremoso. Un sabor que sabe a Navidad.', via: 'bx' },
+    { key: 'tembleque', title: 'Tembleque', sub: '6 oz', desc: 'El postre boricua de coco de toda la vida, suave y cremoso, con canela por encima.', via: 'bx' },
     { key: 'builder', title: 'Mix & Match', sub: null, desc: 'El tembleque, las mini tartas vascas, los cinnamon rolls y las cookies se piden aquí, combinados en tu caja.' },
     { key: 'mystery', title: 'Mystery Box', sub: '¿Indeciso? Deja que <img class="logo-inline" alt="Endulzao"> escoja por ti: una caja sorpresa.' },
     // postres enteros de la venta (pestaña SALE.collection), en este orden. Flanes primero en la Venta Navideña 2026 (Gabriel).
@@ -2335,7 +2336,7 @@
         action: closed
           ? waButton(waLink('¡Hola Endulzao! Avísame cuando haya una nueva venta.'), 'Avísame de la próxima venta')
           : soon || pause ? waButton(waLink(`¡Hola Endulzao! Avísame cuando ${preSoon ? 'abran las preórdenes de' : 'abra'} la ${SALE.name}.`), 'Avísame cuando abra')
-          : `<a class="btn btn-cream" href="#menu">${preorderMode ? 'Hacer mi preorden' : 'Hacer mi pedido'} ${ARROW}</a>`,
+          : `<a class="btn ${SALE.theme === 'halloween' ? 'btn-cream' : 'btn-primary'}" href="#menu">${preorderMode ? 'Hacer mi preorden' : 'Hacer mi pedido'} ${ARROW}</a>`,
       }));
     }
     const notifyBtn = waButton(waLink('¡Hola Endulzao! Avísame cuando haya una nueva venta.'), 'Avísame por WhatsApp', 'btn-sm notify-btn');
