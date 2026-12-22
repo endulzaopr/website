@@ -2460,11 +2460,9 @@
       <li>¿Tu zona no aparece? Escríbenos y te confirmamos.</li></ul></div>
     </div><div>
     <div class="terms-block"><h4>Cambios, cancelaciones y reembolsos</h4><ul>
-      <li>Puedes cambiar tu pedido hasta la fecha límite de la venta. Escríbenos por WhatsApp con tu Ref.</li>
-      <li>Si cancelas antes de la fecha límite, te devolvemos el pago completo por ATH Móvil.</li>
-      <li>Después de la fecha límite ya compramos los ingredientes y horneamos tu pedido, así que no hacemos reembolsos. Si no puedes recogerlo, puedes enviar a otra persona.</li>
-      <li>Si Endulzao tiene que cancelar tu pedido, te devolvemos el pago completo.</li>
-      <li>Si algo llega mal, escríbenos ese mismo día con una foto y lo resolvemos contigo.</li></ul></div>
+      <li>El pago de los pedidos de las ventas <b>no es reembolsable</b>.</li>
+      <li>En los pedidos personalizados, el depósito del ${TERMS.deposit}% no es reembolsable. Si quieres cambiar la fecha o el producto, avísanos con tiempo y paga la diferencia, si la hay.</li>
+      <li>Si Endulzao tiene que cancelar tu pedido, te devolvemos el pago completo.</li></ul></div>
     <div class="terms-block"><h4>Responsabilidad</h4><ul>
       <li>Una vez el producto se entrega al cliente, Endulzao no se hace responsable.</li></ul></div>
     <div class="terms-block"><h4>Alergias</h4><ul>
@@ -3675,8 +3673,8 @@
       { q: '¿Qué es la Sample Box?', a: `Una caja de minis para fiestas y actividades: mini s'mores, mini cinnamon rolls, mini triple chocolate y mini carrot cheesecake cookies. Escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. La encuentras en el <a href="#menu" data-tab="sb">menú</a>, en la pestaña Sample Box.` },
       { q: '¿Qué es la Mystery Box?', a: `Una caja sorpresa: tú escoges la caja y Endulzao escoge los postres por ti. Las encuentras en el <a href="#menu" data-tab="bx">menú</a>, en la pestaña Mix &amp; Match.` },
       { q: '¿Cómo funcionan los Rewards?', a: `Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Llevamos la cuenta con tu número de teléfono y te avisamos por WhatsApp cuántas compras te faltan.` },
-      { q: '¿Puedo cambiar o cancelar mi pedido?', a: 'Sí, hasta la fecha límite de la venta. Escríbenos por WhatsApp con tu Ref. Si cancelas antes de la fecha límite, te devolvemos el pago completo.' },
-      { q: '¿Hacen reembolsos de los pedidos de las ventas?', a: 'Antes de la fecha límite, sí. Después ya compramos los ingredientes y horneamos tu pedido, así que no hacemos reembolsos, pero puedes enviar a otra persona a recogerlo. Si Endulzao tiene que cancelar, te devolvemos todo. <a href="#terminos" class="terms-link">Ver términos</a>' },
+      { q: '¿Puedo cambiar o cancelar mi pedido?', a: `El pago de los pedidos de las ventas no es reembolsable. En los pedidos personalizados, si quieres cambiar la fecha o el producto, avísanos con tiempo y paga la diferencia, si la hay. <a href="#terminos" class="terms-link">Ver términos</a>` },
+      { q: '¿Hacen reembolsos?', a: `No. El pago de los pedidos de las ventas y el depósito del ${TERMS.deposit}% de los personalizados no son reembolsables. Si Endulzao tiene que cancelar tu pedido, te devolvemos el pago completo.` },
       { q: '¿Cómo guardo mis postres y cuánto duran?', a: '', draft: true },
     ];
   }
