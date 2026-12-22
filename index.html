@@ -128,10 +128,10 @@
 
   /* ---- barra de anuncios que se mueve arriba (textos en ANUNCIOS o en status.json → "anuncios") ---- */
   .announce { overflow: hidden; position: relative; background: var(--brand); color: #fff3e2; font: 500 13px/1 var(--body); letter-spacing: 0.03em; }
-  .announce-track { display: flex; width: max-content; animation: announce-move var(--announce-dur, 30s) linear infinite; }
-  .announce:hover .announce-track, .announce.paused .announce-track { animation-play-state: paused; }
-  .announce-group { display: flex; flex: none; }
-  .announce-item { display: inline-flex; align-items: center; padding: 11px 0; white-space: nowrap; text-decoration: none; color: inherit; }
+  /* ronda 2 (2026-12-22): la barra ya no se mueve; los avisos se quedan quietos y, si no caben, bajan a otra línea */
+  .announce-track { display: flex; justify-content: center; width: auto; }
+  .announce-group { display: flex; flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+  .announce-item { display: inline-flex; align-items: center; padding: 11px 0; white-space: normal; text-align: center; line-height: 1.35; text-decoration: none; color: inherit; }
   .announce-sep { display: inline-flex; align-items: center; margin: 0 22px; font-size: 10px; color: var(--butter); opacity: 0.8; }
   .announce-sep svg { width: 22px; height: 11px; fill: currentColor; display: block; }
   a.announce-item { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 243, 226, 0.45); }
@@ -1081,7 +1081,7 @@
         <dl class="how-facts">
           <div><dt>Pago</dt><dd><span data-pago="destino">ATH Móvil al 787-202-5461 (a nombre de Gabriel Rivera)</span>, completo y por adelantado.</dd></div>
           <div><dt>Pick-up</dt><dd>En <span data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</span>, en el turno de 30 minutos que escojas.</dd></div>
-          <div><dt>Alergias</dt><dd>Te preguntamos en cada pedido. Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces.</dd></div>
+          <div><dt>Alergias</dt><dd>Te preguntamos en cada pedido. Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</dd></div>
           <div><dt>Rewards</dt><dd id="rewardShort">Cada 3 compras de $20 o más, un postre gratis.</dd></div>
         </dl>
       </div>
@@ -1136,7 +1136,7 @@
         <div class="contact-intro">
           <h2 class="h-section" id="contactTitle">Contacto</h2>
           <p>Para pedidos o cualquier pregunta, escríbenos por WhatsApp.</p>
-          <a class="btn btn-wa" href="https://wa.me/17874518005" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          <a class="btn btn-ghost wa-link" href="https://wa.me/17874518005" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
         </div>
         <dl class="contact-list">
           <div><dt>WhatsApp</dt><dd><a class="wa-link" href="https://wa.me/17874518005" target="_blank" rel="noopener">787-451-8005</a></dd></div>
@@ -1165,7 +1165,7 @@
       </div>
       <div class="menu-cats" id="menuCats"></div>
       <div class="menu-info">
-        <div><h3>Alergias</h3><p>Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces.</p></div>
+        <div><h3>Alergias</h3><p>Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</p></div>
         <div><h3>Pick-up</h3><p>En <span data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</span>. Escoges tu turno al hacer el pedido.</p></div>
         <div><h3>Pago</h3><p><span data-pago="metodos">ATH Móvil</span>, completo y por adelantado. ¿Algo especial? <a href="#custom">Pide un antojo personalizado</a>.</p></div>
       </div>
@@ -2459,10 +2459,16 @@
       <li>Zonas como ${listY(TERMS.extra)}: conllevan <b>costo adicional</b>.</li>
       <li>¿Tu zona no aparece? Escríbenos y te confirmamos.</li></ul></div>
     </div><div>
+    <div class="terms-block"><h4>Cambios, cancelaciones y reembolsos</h4><ul>
+      <li>Puedes cambiar tu pedido hasta la fecha límite de la venta. Escríbenos por WhatsApp con tu Ref.</li>
+      <li>Si cancelas antes de la fecha límite, te devolvemos el pago completo por ATH Móvil.</li>
+      <li>Después de la fecha límite ya compramos los ingredientes y horneamos tu pedido, así que no hacemos reembolsos. Si no puedes recogerlo, puedes enviar a otra persona.</li>
+      <li>Si Endulzao tiene que cancelar tu pedido, te devolvemos el pago completo.</li>
+      <li>Si algo llega mal, escríbenos ese mismo día con una foto y lo resolvemos contigo.</li></ul></div>
     <div class="terms-block"><h4>Responsabilidad</h4><ul>
       <li>Una vez el producto se entrega al cliente, Endulzao no se hace responsable.</li></ul></div>
     <div class="terms-block"><h4>Alergias</h4><ul>
-      <li>Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces.</li>
+      <li>Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</li>
       <li>En cada pedido te preguntamos si tienes alguna alergia; avísanos antes de confirmar.</li></ul></div>
     <div class="terms-block"><h4>Rewards</h4><ul>
       <li>Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}.</li>
@@ -2472,6 +2478,7 @@
       <li>Para preparar tu pedido usamos solo lo que escribes: nombre, teléfono, alergias, notas y lo que ordenas. Al confirmar, el pedido se anota en el registro privado de pedidos de Endulzao y nos lo envías por WhatsApp; las solicitudes personalizadas se anotan en ese mismo registro y nos llegan por email.</li>
       <li>Usamos tus datos para preparar tu pedido, confirmarlo contigo y llevar la cuenta de tus Rewards.</li>
       <li>Esta página no pide tarjetas ni datos de pago: el pago se hace por ${payMethods()}. Tu pedido en proceso se guarda solo en tu teléfono o computadora por unos días, para que no lo pierdas si sales de la página; lo que escribes (nombre, teléfono, email), solo hasta que cierres la página.</li>
+      <li>No vendemos ni compartimos tus datos con nadie. Guardamos tus pedidos para llevar la cuenta de tus Rewards; si quieres que los borremos, escríbenos y los borramos.</li>
       <li>Contamos las visitas a la página con GoatCounter, que no te identifica. ¿Preguntas sobre tus datos? Escríbenos.</li></ul></div>
     </div>`;
   }
@@ -3505,7 +3512,10 @@
   function layoutAnuncios() {
     const bar = document.getElementById('announce'), track = document.getElementById('announceTrack');
     if (bar.hidden || !anuncioHtml) return;
-    track.innerHTML = `<div class="announce-group">${anuncioHtml}</div>`;
+    // ronda 2: un solo grupo y quieto (sin el último separador)
+    const cut = anuncioHtml.lastIndexOf('<span class="announce-sep"');
+    track.innerHTML = `<div class="announce-group">${cut > 0 ? anuncioHtml.slice(0, cut) : anuncioHtml}</div>`;
+    return;
     const g = track.firstElementChild, one = g.scrollWidth;
     if (!one || !bar.clientWidth) return;
     const reps = Math.min(8, Math.max(1, Math.ceil(bar.clientWidth / one)));
@@ -3660,13 +3670,13 @@
       { q: '¿Y si no puedo recoger a mi hora?', a: PICKUP_POLICY },
       { q: '¿Hacen delivery?', a: `Los pedidos de las ventas son por pick-up. Para los pedidos personalizados sí coordinamos delivery: en el área metro (ej. ${TERMS.metro.join(', ')}) no tiene costo adicional, y zonas como ${listY(TERMS.extra)} tienen un costo adicional.` },
       { q: '¿Hacen bizcochos y pedidos personalizados?', a: `¡Sí! Bizcochos, cupcakes, Sample Box o la idea que tengas en mente. Llena el <a href="#custom">formulario de antojo personalizado</a> con al menos ${TERMS.rushDays} días de anticipación y te enviamos la cotización por email. Para separar la fecha se pide un depósito del ${TERMS.deposit}%, que no es reembolsable.${mode === 'pause' ? ` Ahora mismo los pedidos están temporalmente cerrados: volvemos a aceptar solicitudes el ${dayMonth(SALE.opens)}.` : ''}` },
-      { q: '¿Qué hago si tengo alergias?', a: `Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces. En cada pedido te preguntamos si tienes alguna alergia. Si tienes dudas sobre un producto, <a href="https://wa.me/${CONTACT.whatsappDigits}" target="_blank" rel="noopener">escríbenos</a> antes de ordenar.` },
+      { q: '¿Qué hago si tengo alergias?', a: `Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos. En cada pedido te preguntamos si tienes alguna alergia. Si tienes dudas sobre un producto, <a href="https://wa.me/${CONTACT.whatsappDigits}" target="_blank" rel="noopener">escríbenos</a> antes de ordenar.` },
       { q: '¿Qué es el Mix & Match?', a: `Es como se piden las mini tartas vascas, los cinnamon rolls, las cookies y el tembleque: una caja de ${BUILDER_MIN} a ${BUILDER_MAX} piezas que combinas a tu manera. Mientras más piezas lleva tu caja, menos pagas por cada una (hasta $${most} menos por pieza).` },
       { q: '¿Qué es la Sample Box?', a: `Una caja de minis para fiestas y actividades: mini s'mores, mini cinnamon rolls, mini triple chocolate y mini carrot cheesecake cookies. Escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. La encuentras en el <a href="#menu" data-tab="sb">menú</a>, en la pestaña Sample Box.` },
       { q: '¿Qué es la Mystery Box?', a: `Una caja sorpresa: tú escoges la caja y Endulzao escoge los postres por ti. Las encuentras en el <a href="#menu" data-tab="bx">menú</a>, en la pestaña Mix &amp; Match.` },
       { q: '¿Cómo funcionan los Rewards?', a: `Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Llevamos la cuenta con tu número de teléfono y te avisamos por WhatsApp cuántas compras te faltan.` },
-      { q: '¿Puedo cambiar o cancelar mi pedido?', a: '', draft: true },
-      { q: '¿Hacen reembolsos de los pedidos de las ventas?', a: '', draft: true },
+      { q: '¿Puedo cambiar o cancelar mi pedido?', a: 'Sí, hasta la fecha límite de la venta. Escríbenos por WhatsApp con tu Ref. Si cancelas antes de la fecha límite, te devolvemos el pago completo.' },
+      { q: '¿Hacen reembolsos de los pedidos de las ventas?', a: 'Antes de la fecha límite, sí. Después ya compramos los ingredientes y horneamos tu pedido, así que no hacemos reembolsos, pero puedes enviar a otra persona a recogerlo. Si Endulzao tiene que cancelar, te devolvemos todo. <a href="#terminos" class="terms-link">Ver términos</a>' },
       { q: '¿Cómo guardo mis postres y cuánto duran?', a: '', draft: true },
     ];
   }
