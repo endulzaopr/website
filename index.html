@@ -1801,14 +1801,16 @@
   // Para cambiar los descuentos basta editar esta tabla: una fila por tipo de producto, una columna por escalón.
   // Todo en dólares enteros: así cada precio por pieza y cada total es un número entero (en efectivo no hace falta dar menudo).
   // Desde noviembre de 2026 los mini postres se piden solo en una caja Mix & Match de 4 piezas o más.
-  const BUILDER_MIN = 4, BUILDER_MAX = 12;
-  const BUILDER_TIERS = [{ from: 4, to: 4 }, { from: 5, to: 8 }, { from: 9, to: 12 }];
+  // Ronda 2 (Gabriel, 2026-12-22): caja desde 2 piezas (2 y 3 sin descuento) y escalera por margen: rolls rebajan más,
+  // tartas en el medio, cookies y tembleque menos. La hoja (BOX_RULES en el script) tiene que tener la misma tabla.
+  const BUILDER_MIN = 2, BUILDER_MAX = 12;
+  const BUILDER_TIERS = [{ from: 2, to: 3 }, { from: 4, to: 4 }, { from: 5, to: 8 }, { from: 9, to: 12 }];
   const tierLabel = t => t.from === t.to ? String(t.from) : `${t.from}–${t.to}`;
   const BUILDER_DISCOUNT = {
-    'torta-vasca':    [0, 0, 1],
-    'cinnamon-rolls': [1, 1, 2],
-    'cookies':        [0, 1, 1],
-    'tembleque':      [0, 1, 1],   // como las cookies (Gabriel, 2026-12-10)
+    'torta-vasca':    [0, 1, 1, 2],
+    'cinnamon-rolls': [0, 1, 2, 3],
+    'cookies':        [0, 0, 1, 1],
+    'tembleque':      [0, 0, 1, 1],   // como las cookies (Gabriel, 2026-12-10)
   };
   const DISCOUNT_LABEL = { 'torta-vasca': 'Tartas', 'cinnamon-rolls': 'Rolls', 'cookies': 'Cookies', 'tembleque': 'Tembleque' };
   const LADDER_ROWS = [['tembleque', 'Tembleque'], ['cinnamon-rolls', 'Cinnamon Rolls'], ['cookies', 'Cookies'], ['torta-vasca', 'Mini Tartas']];
@@ -1921,7 +1923,7 @@
   }
 
   function updateBuilder() {
-    const { pieces, tier, total, saved } = builderTotals();
+    const { pieces, tier, total, saved, regular } = builderTotals();
     BUILDER_ITEMS.forEach(m => {
       document.getElementById('bq-' + m.id).textContent = builderQty[m.id];
       // desde 2 piezas, el precio de cada producto se tacha y aparece el nuevo precio por pieza
@@ -1963,7 +1965,7 @@
     sAdd.toggleAttribute('disabled', !ready || blocked());
     sAdd.textContent = pieces && !ready ? (faltan === 1 ? 'Falta 1 pieza' : `Faltan ${faltan} piezas`) : 'Ver mi orden →';
     document.getElementById('sNew').hidden = !ready || blocked();
-    document.getElementById('sSave').textContent = ready && saved > 0 ? `Ahorras ${money(saved)}` : pieces < BUILDER_MIN ? `Mínimo ${BUILDER_MIN} piezas` : '';
+    document.getElementById('sSave').textContent = ready && saved > 0 ? `Ahorras ${money(saved)} (${Math.round(saved / regular * 100)}%)` : pieces < BUILDER_MIN ? `Mínimo ${BUILDER_MIN} piezas` : '';
   }
 
   // La caja Mix & Match está en la orden desde la primera pieza: cada + o − la cambia ahí mismo (no hay botón de "Agregar").
