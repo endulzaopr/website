@@ -2450,6 +2450,7 @@
       <li><b>Importante sobre el recogido:</b> ${PICKUP_POLICY}</li></ul></div>
     <div class="terms-block"><h4>Pedidos personalizados y depósito</h4><ul>
       <li>Para confirmar y separar la fecha de un pedido personalizado se requiere un <b>depósito del ${TERMS.deposit}%</b>.</li>
+      <li>El otro ${100 - TERMS.deposit}% se paga <b>2 días (48 horas) antes de la entrega</b>, porque ahí empezamos a preparar tu pedido.</li>
       <li>El depósito <b>no es reembolsable</b>.</li></ul></div>
     <div class="terms-block"><h4>Anticipación</h4><ul>
       <li>Todo pedido personalizado se pide con al menos <b>${TERMS.rushDays} días</b> de anticipación; la página no deja escoger una fecha más cercana. ¿Es urgente? Escríbenos por WhatsApp y vemos si se puede.</li></ul></div>
@@ -2622,7 +2623,7 @@
     const contact = [['Nombre', (cu.nombre || '').trim()], ['Teléfono', (cu.telefono || '').trim()], ['Email', (cu.email || '').trim()]].filter(([, v]) => v);
     document.getElementById('cuSummaryList').innerHTML = entries.concat(contact).map(([k, v]) => `<div><dt>${escAttr(k)}</dt><dd>${escAttr(v)}</dd></div>`).join('');
 
-    document.getElementById('cuHow').innerHTML = t ? `<b>Cómo sigue:</b> te respondemos por email con la cotización${CUSTOM.responseTime ? ' en ' + CUSTOM.responseTime : ''}.${CUSTOM.deposit ? ' Para separar la fecha se pide un depósito (' + CUSTOM.deposit + ').' : ''} ¿Tienes fotos de inspiración? Envíanoslas por <a target="_blank" rel="noopener" href="${waLink(`¡Hola Endulzao! Te comparto fotos de inspiración para mi antojo personalizado (Ref ${cuRef}).`)}">WhatsApp</a> o adjúntalas cuando contestes nuestro email.` : '';
+    document.getElementById('cuHow').innerHTML = t ? `<b>Cómo sigue:</b> te respondemos por email con la cotización${CUSTOM.responseTime ? ' en ' + CUSTOM.responseTime : ''}.${CUSTOM.deposit ? ' Para separar la fecha se pide un depósito (' + CUSTOM.deposit + '), y el resto se paga 2 días antes de la entrega.' : ''} ¿Tienes fotos de inspiración? Envíanoslas por <a target="_blank" rel="noopener" href="${waLink(`¡Hola Endulzao! Te comparto fotos de inspiración para mi antojo personalizado (Ref ${cuRef}).`)}">WhatsApp</a> o adjúntalas cuando contestes nuestro email.` : '';
 
     const missing = cuMissing();
     cuSubmitBtn.toggleAttribute('disabled', missing.length > 0);
@@ -3668,7 +3669,7 @@
       { q: '¿Dónde recojo mi pedido?', a: `En ${places}, según la venta. Al hacer tu pedido escoges el lugar y su horario (${PICKUP.map(g => `${g.place}: ${g.slots.join(' o ')}`).join('; ')}), y te confirmamos por WhatsApp. ${fee}` },
       { q: '¿Y si no puedo recoger a mi hora?', a: PICKUP_POLICY },
       { q: '¿Hacen delivery?', a: `Los pedidos de las ventas son por pick-up. Para los pedidos personalizados sí coordinamos delivery: en el área metro (ej. ${TERMS.metro.join(', ')}) no tiene costo adicional, y zonas como ${listY(TERMS.extra)} tienen un costo adicional.` },
-      { q: '¿Hacen bizcochos y pedidos personalizados?', a: `¡Sí! Bizcochos, cupcakes, Sample Box o la idea que tengas en mente. Llena el <a href="#custom">formulario de antojo personalizado</a> con al menos ${TERMS.rushDays} días de anticipación y te enviamos la cotización por email. Para separar la fecha se pide un depósito del ${TERMS.deposit}%, que no es reembolsable.${mode === 'pause' ? ` Ahora mismo los pedidos están temporalmente cerrados: volvemos a aceptar solicitudes el ${dayMonth(SALE.opens)}.` : ''}` },
+      { q: '¿Hacen bizcochos y pedidos personalizados?', a: `¡Sí! Bizcochos, cupcakes, Sample Box o la idea que tengas en mente. Llena el <a href="#custom">formulario de antojo personalizado</a> con al menos ${TERMS.rushDays} días de anticipación y te enviamos la cotización por email. Para separar la fecha se pide un depósito del ${TERMS.deposit}%, que no es reembolsable, y el resto se paga 2 días (48 horas) antes de la entrega.${mode === 'pause' ? ` Ahora mismo los pedidos están temporalmente cerrados: volvemos a aceptar solicitudes el ${dayMonth(SALE.opens)}.` : ''}` },
       { q: '¿Qué hago si tengo alergias?', a: `Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos. En cada pedido te preguntamos si tienes alguna alergia. Si tienes dudas sobre un producto, <a href="https://wa.me/${CONTACT.whatsappDigits}" target="_blank" rel="noopener">escríbenos</a> antes de ordenar.` },
       { q: '¿Qué es el Mix & Match?', a: `Es como se piden las mini tartas vascas, los cinnamon rolls, las cookies y el tembleque: una caja de ${BUILDER_MIN} a ${BUILDER_MAX} piezas que combinas a tu manera. Mientras más piezas lleva tu caja, menos pagas por cada una (hasta $${most} menos por pieza).` },
       { q: '¿Qué es la Sample Box?', a: `Una caja de minis para fiestas y actividades: mini s'mores, mini cinnamon rolls, mini triple chocolate y mini carrot cheesecake cookies. Escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. La encuentras en el <a href="#menu" data-tab="sb">menú</a>, en la pestaña Sample Box.` },
@@ -3694,7 +3695,8 @@
   document.getElementById('customSteps').innerHTML = `
     <li><span><b>Cuéntanos tu idea</b> con al menos ${TERMS.rushDays} días de anticipación.</span></li>
     <li><span><b>Te enviamos la cotización</b> por email.</span></li>
-    <li><span><b>Separas la fecha</b> con un depósito del ${TERMS.deposit}% (no reembolsable).</span></li>`;
+    <li><span><b>Separas la fecha</b> con un depósito del ${TERMS.deposit}% (no reembolsable).</span></li>
+    <li><span><b>Pagas el resto</b> 2 días (48 horas) antes de la entrega.</span></li>`;
   // menú para Google (datos estructurados): solo lo que se puede pedir, con su precio
   (function menuSchema() {
     const sections = CATEGORIES.filter(c => CATALOG.some(m => m.cat === c.key && !unavailable(m))).map(c => ({
