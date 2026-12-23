@@ -3504,19 +3504,26 @@
     const BAT = '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 8C27 8 26 4 24 1C23 6 20 8 16 7C10 5 5 8 0 14C6 12 10 13 13 18C16 14 20 14 23 19C25 17 27 17 30 23C33 17 35 17 37 19C40 14 44 14 47 18C50 13 54 12 60 14C55 8 50 5 44 7C40 8 37 6 36 1C34 4 33 8 30 8Z"/></svg>';
     const sep = `<span class="announce-sep" aria-hidden="true">${theme === 'halloween' ? BAT : '✦'}</span>`;
     anuncioHtml = items.map(i => i + sep).join('');
+    anuncioItems = items;
     if (!items.length) { bar.hidden = true; return; }
     bar.hidden = false;
     layoutAnuncios();
   }
-  let anuncioHtml = '';
+  let anuncioHtml = '', anuncioItems = [], anuncioIdx = 0, anuncioTimer = null;
   // el mismo grupo dos veces para que la vuelta sea continua; se repite hasta llenar pantallas anchas.
   // Se vuelve a medir cuando cargan las letras (antes de eso el ancho sale mal).
   function layoutAnuncios() {
     const bar = document.getElementById('announce'), track = document.getElementById('announceTrack');
     if (bar.hidden || !anuncioHtml) return;
-    // ronda 2: un solo grupo y quieto (sin el último separador)
-    const cut = anuncioHtml.lastIndexOf('<span class="announce-sep"');
-    track.innerHTML = `<div class="announce-group">${cut > 0 ? anuncioHtml.slice(0, cut) : anuncioHtml}</div>`;
+    // ronda 2: un aviso a la vez, sin texto que corre; cambia al próximo cada 6 segundos (así la barra ocupa una sola línea)
+    const show = () => { track.innerHTML = `<div class="announce-group">${anuncioItems[anuncioIdx % anuncioItems.length]}</div>`; };
+    anuncioIdx = anuncioIdx % Math.max(1, anuncioItems.length);
+    show();
+    clearInterval(anuncioTimer);
+    if (anuncioItems.length > 1) anuncioTimer = setInterval(() => {
+      if (bar.matches(':hover') || bar.classList.contains('paused')) return;
+      anuncioIdx = (anuncioIdx + 1) % anuncioItems.length; show();
+    }, 6000);
     return;
     const g = track.firstElementChild, one = g.scrollWidth;
     if (!one || !bar.clientWidth) return;
