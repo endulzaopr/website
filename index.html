@@ -1539,6 +1539,8 @@
     const off = serverNow - Date.now();
     if (Math.abs(off - clockOffset) > 60000 || saleMode(serverNow) !== saleMode()) clockOffset = off;
   }
+  // Próxima venta (2026-12-24): solo el mes, mientras no haya día. Sale cuando no hay venta abierta. '' = no sale.
+  const PROXIMA_VENTA = 'febrero 2027';
   const PRE = SALE.preorder || null;   // preórdenes (con su descuento), si la venta las tiene
   const SALE_AT = { opens: SALE.opens ? prTime(SALE.opens) : 0, closes: prTime(SALE.orderBy) + DAY_MS, ends: prTime(SALE.delivery) + DAY_MS };
   // preFrom = cuando empiezan las preórdenes (sin "from", desde ya); preEnd = cuando terminan (al acabar el día "until"; sin
@@ -2347,7 +2349,9 @@
     let html = '';
     if (cards.length) {
       html += `<div class="drop-grid">${cards.join('')}</div>`;
-      html += `<p class="ventas-note">Pick-up en ${listO(places)}. Escoges el lugar y la hora al hacer tu pedido.</p>`;
+      html += PROXIMA_VENTA && !canOrder && ['closed', 'past'].includes(saleMode())
+        ? `<p class="ventas-note"><b>La próxima venta será en ${PROXIMA_VENTA}.</b> Todavía no tenemos el día; lo anunciamos en cuanto lo sepamos.</p>`
+        : `<p class="ventas-note">Pick-up en ${listO(places)}. Escoges el lugar y la hora al hacer tu pedido.</p>`;
       // si el pop-up ya pasó, su botón "Avísame" desaparece con la tarjeta: el aviso lleva su propio botón
       html += daysUntil(POPUP.date) >= 0
         ? `<p class="menu-note">${follow}, o dale click a "Avísame por WhatsApp" y te escribimos.</p>`
@@ -2355,7 +2359,7 @@
     } else {
       // ya pasaron todas las fechas: desaparecen las tarjetas y queda el aviso para enterarse de la próxima venta
       html += `<div class="venta-empty">
-        <div><h3>No hay una venta abierta ahora mismo</h3><p>Anunciamos cada venta en Instagram (@${CONTACT.instagramHandle}). Si quieres, te avisamos por WhatsApp cuando abra la próxima.</p></div>
+        <div><h3>${PROXIMA_VENTA ? `La próxima venta será en ${PROXIMA_VENTA}` : 'No hay una venta abierta ahora mismo'}</h3><p>${PROXIMA_VENTA ? 'Todavía no tenemos el día. ' : ''}Anunciamos cada venta en Instagram (@${CONTACT.instagramHandle}). Si quieres, te avisamos por WhatsApp cuando abra la próxima.</p></div>
         <div class="ve-actions">
           ${waButton(waLink('¡Hola Endulzao! Avísame cuando haya una nueva venta.'), 'Avísame por WhatsApp')}
           <a class="btn btn-ghost" target="_blank" rel="noopener" href="${igUrl()}">Seguir en Instagram</a>
@@ -3439,7 +3443,7 @@
         ? `<b>¡Agotado!</b>${escAttr(soldOutMsg || 'Ya alcanzamos la capacidad máxima para esta venta. ¡Gracias por tanto apoyo!')} ${mode === 'pause' ? '' : follow}`
         : mode === 'pause' ? `<b>${pauseTitle()}</b>${pauseText()} Síguenos en <a href="${igUrl()}" target="_blank" rel="noopener">@${CONTACT.instagramHandle}</a> para enterarte de todo.`
         : mode === 'soon' ? `<b>Todavía no abrimos</b>${PRE && nowMs() < SALE_AT.preFrom ? `Las preórdenes de la ${SALE.name} abren el ${longDay(PRE.from)}.` : `Los pedidos de la ${SALE.name} abren el ${longDay(SALE.opens)}.`} Síguenos en <a href="${igUrl()}" target="_blank" rel="noopener">@${CONTACT.instagramHandle}</a> para enterarte de todo. Los <a href="#custom">antojos personalizados</a> siguen disponibles.`
-        : `<b>Pedidos cerrados</b>Por ahora no estamos tomando pedidos del menú. ${follow}`;
+        : `<b>Pedidos cerrados</b>Por ahora no estamos tomando pedidos del menú.${PROXIMA_VENTA ? ` La próxima venta será en ${PROXIMA_VENTA} (todavía no hay día).` : ''} ${follow}`;
     });
   }
   // Productos agotados uno por uno: se escriben en "agotados" de status.json, p. ej. ["Cheesecake"] (todos los cheesecakes)
@@ -3497,6 +3501,7 @@
         if (saleLow) items.push(`<a class="announce-item" href="#menu">¡Quedan pocas piezas para esta venta!</a>`);
       }
     }
+    if (PROXIMA_VENTA && ['closed', 'past'].includes(saleMode())) items.push(`<span class="announce-item">Próxima venta: ${PROXIMA_VENTA} · todavía no hay día</span>`);
     if (PAGO.avisoTemporal) items.push(`<a class="announce-item" href="#preguntas">Nuevo número de ATH Móvil para pagos: ${esc(PAGO.athNumero)}${PAGO.athNombre ? ` a nombre de ${esc(PAGO.athNombre)}` : ''}</a>`);
     if (SEASONS[SEASON] && SEASONS[SEASON].anuncio) items.push(`<span class="announce-item">${esc(SEASONS[SEASON].anuncio)}</span>`);
     const list = (fileAnuncios && fileAnuncios.length ? fileAnuncios : ANUNCIOS).filter(t => typeof t === 'string' && t.trim());
