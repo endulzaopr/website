@@ -941,6 +941,25 @@
   img { max-width: 100%; }
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
+<script>
+  // Vista previa de otras letras (2026-12-24, para que Gabriel escoja). No cambia nada si el enlace no trae ?letra=.
+  (function () {
+    var m = /[?&]letra=([123])/.exec(location.search);
+    if (!m) return;
+    var o = {
+      '1': { css: 'family=Young+Serif&family=Karla:wght@400;500;600;700', display: "'Young Serif', Georgia, serif", body: "'Karla', system-ui, sans-serif" },
+      '2': { css: 'family=Caveat+Brush&family=Nunito:wght@400;500;600;700', display: "'Caveat Brush', cursive", body: "'Nunito', system-ui, sans-serif" },
+      '3': { css: 'family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Figtree:wght@400;500;600;700', display: "'Bricolage Grotesque', system-ui, sans-serif", body: "'Figtree', system-ui, sans-serif" }
+    }[m[1]];
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?' + o.css + '&display=swap';
+    document.head.appendChild(l);
+    var st = document.createElement('style');
+    st.textContent = ':root{--display:' + o.display + ';--body:' + o.body + '}';
+    document.head.appendChild(st);
+  })();
+</script>
 </head>
 <body>
 <!-- TEMPORADA (2026-11-27): el diseño de temporada se prende y se apaga SOLO aquí.
@@ -1017,8 +1036,8 @@
           <a class="promo-line" id="promoLine" href="#menu" hidden></a>
           <p class="season-kicker" data-season="kicker" hidden></p>
           <p class="eyebrow">Est. 2026 · Puerto Rico</p>
-          <h1 class="h-display" id="heroTitle">Postres hechos desde cero y horneados a la orden</h1>
-          <p class="lead">Cinnamon rolls, cheesecakes, tartas vascas y más. Escoge del menú, arma tu caja Mix &amp; Match o pídenos algo a tu gusto.</p>
+          <h1 class="h-display" id="heroTitle">Horneamos lo que pides.</h1>
+          <p class="lead">Cinnamon rolls, cheesecakes y tartas vascas. Pides durante la venta y lo recoges el día del pick-up.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary btn-lg" href="#menu">Ver el menú <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn btn-ghost btn-lg" href="#nosotros">Conoce a Ino</a>
@@ -1097,9 +1116,9 @@
         </div>
         <div class="story-copy">
           <h2 class="h-section" id="storyTitle">Hola, soy Ino</h2>
-          <p>En Endulzao hago cada postre desde cero: mini tartas vascas, cinnamon rolls, cookies, cheesecakes y los bizcochos de tus celebraciones. Empezamos en 2026, aquí en Puerto Rico.</p>
-          <p>Horneo por ventas. Cada venta tiene su menú, una fecha límite para ordenar y un día de pick-up, así que lo que pides lo horneo para ti.</p>
-          <p>Y en cada venta hay un cinnamon roll que no se repite: <b>Ino's Secret</b>. El sabor es sorpresa y cambia de venta en venta.</p>
+          <p>Hago todos los postres de Endulzao: mini tartas vascas, cinnamon rolls, cookies, cheesecakes y bizcochos. Empezamos en 2026.</p>
+          <p>Horneo por ventas, así que tu pedido se hace para ti.</p>
+          <p>En cada venta hay un roll distinto, el <b>Ino's Secret</b>, y el sabor no lo digo.</p>
           <!-- Endulzao: aquí puede ir su historia en sus propias palabras (quién hornea, cómo empezó) y una foto. -->
           <div class="story-ctas">
             <a class="btn btn-primary" href="#menu">Ver el menú</a>
