@@ -2206,7 +2206,7 @@
   // ---- pestañas del menú: una categoría a la vez ----
   // los postres enteros de la venta primero (es lo principal de esta venta), luego el Mix & Match y la Sample Box
   // nombre de la pestaña de postres enteros: MENU_TAB_NAME manda sobre SALE.collection (2026-12-24: 'Menú' mientras Gabriel escoge el nombre)
-  const MENU_TAB_NAME = 'Menú';
+  const MENU_TAB_NAME = 'Favoritos de la casa';   // nombre que escogió Gabriel (2026-12-24)
   const FILTERS = [['tg', MENU_TAB_NAME || SALE.collection || 'Para compartir'], ['bx', 'Mix & Match'], ['mb', 'Mystery Box'], ['sb', 'Sample Box']];
   const menuFilters = document.getElementById('menuFilters');
   let activeFilter = FILTERS[0][0];
