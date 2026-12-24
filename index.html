@@ -2350,7 +2350,7 @@
     if (cards.length) {
       html += `<div class="drop-grid">${cards.join('')}</div>`;
       html += PROXIMA_VENTA && !canOrder && ['closed', 'past'].includes(saleMode())
-        ? `<p class="ventas-note"><b>La próxima venta será en ${PROXIMA_VENTA}.</b> Mantente pendiente a nuestras redes sociales para enterarte de todo.</p>`
+        ? `<p class="ventas-note"><b>La próxima venta será en ${PROXIMA_VENTA}.</b></p>`
         : `<p class="ventas-note">Pick-up en ${listO(places)}. Escoges el lugar y la hora al hacer tu pedido.</p>`;
       // si el pop-up ya pasó, su botón "Avísame" desaparece con la tarjeta: el aviso lleva su propio botón
       html += daysUntil(POPUP.date) >= 0
