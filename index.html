@@ -453,8 +453,9 @@
   /* pie de página: espresso con texto crema (contraste 8:1 o más; títulos caramelo suave 5.3:1) */
   .site-footer { background: var(--espresso); padding: clamp(48px, 6vw, 72px) 0 calc(28px + env(safe-area-inset-bottom, 0px)); font-size: 15px; color: #d9c8b3; }
   .footer-grid { display: grid; gap: 34px; }
-  .footer-logo-img { height: 64px; width: auto; margin-bottom: 14px; filter: brightness(0) invert(0.87) sepia(0.3); }  /* el logo en crema: el vino no se ve sobre espresso */
-  .footer-brand p { margin: 4px 0 0; max-width: 34ch; }
+  .footer-logo-img { display: block; margin: 0 auto 14px; height: 64px; width: auto; filter: brightness(0) invert(0.87) sepia(0.3); }  /* el logo en crema: el vino no se ve sobre espresso */
+  .footer-brand { text-align: center; }   /* ronda 2: al final solo el logo y dos líneas (Gabriel); contacto y términos siguen arriba y en el menú */
+  .footer-brand p { margin: 4px auto 0; max-width: 34ch; }
   .site-footer h3 { font: 600 15px/1.3 var(--body); color: var(--caramel-soft); margin: 0 0 12px; }
   .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
   .site-footer a { text-decoration: none; color: var(--ivory); }
@@ -980,6 +981,7 @@
       <a href="#nosotros">Nosotros</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
+      <a href="#terminos" class="terms-link">Términos</a>
       <a class="btn btn-primary nav-panel-cta" href="#menu">Haz tu pedido</a>
       <a class="nav-panel-ig" href="https://instagram.com/endulzaopr" target="_blank" rel="noopener noreferrer" aria-label="Síguenos en Instagram, @endulzaopr (se abre en otra pestaña)">
         <span class="ig-tile" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle class="ig-dot" cx="16.9" cy="7.1" r="1.05"/></svg></span>
@@ -1292,38 +1294,11 @@
 
 <footer class="site-footer" id="siteFooter">
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <img alt="Endulzao" class="footer-logo-img logo-copy" width="786" height="396">
-        <p>Repostería en Puerto Rico · Est. 2026</p>
-        <p>Hecho desde cero, siempre.</p>
-      </div>
-      <div>
-        <h3>Explora</h3>
-        <ul>
-          <li><a href="#menu">Menú</a></li>
-          <li><a href="#custom">Antojos personalizados</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="#preguntas">Preguntas frecuentes</a></li>
-          <li><a href="#terminos" class="terms-link">Términos y privacidad</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contacto</h3>
-        <ul>
-          <li><a href="#" id="waFooterLink" class="wa-link">WhatsApp</a></li>
-          <li><a class="ig-link" href="https://instagram.com/endulzaopr" target="_blank" rel="noopener noreferrer">Instagram @endulzaopr</a></li>
-          <li><a href="mailto:endulzaopr@outlook.com">endulzaopr@outlook.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Pagos</h3>
-        <p data-pago="pie">ATH Móvil<br>787-202-5461<br>A nombre de Gabriel Rivera</p>
-        <h3 style="margin-top:22px;">Pick-up</h3>
-        <p data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</p>
-      </div>
+    <div class="footer-brand">
+      <img alt="Endulzao" class="footer-logo-img logo-copy" width="786" height="396">
+      <p>Repostería en Puerto Rico · Est. 2026</p>
+      <p>Hecho desde cero, siempre.</p>
     </div>
-    <div class="footer-bottom"><span>© 2026 Endulzao · Puerto Rico</span></div>
   </div>
 </footer>
 
@@ -1613,7 +1588,7 @@
         text: 'Aquí la Navidad dura hasta Reyes y se celebra en familia. Para la parranda, la cena de Nochebuena o el intercambio, horneamos postres hechos para compartir.',
         moments: [
           ['sample-box', 'Para la parranda', 'Cajas de antojos variados para que alcance para todos.'],
-          ['cheesecake-strawberry', 'Para la mesa navideña', 'Cheesecakes, flanes y tartas vascas enteras para el postre de la cena.'],
+          ['cheesecake-strawberry', 'Para la mesa navideña', 'Cheesecakes y tartas vascas enteras para el postre de la cena.'],
           ['mini-tarta-vasca', 'Para regalar', 'Un detalle dulce para el intercambio, la familia o los Reyes.'],
         ],
         cta: 'Ver el menú', link: '¿Algo especial para las fiestas? Pide un antojo personalizado',
@@ -1668,7 +1643,7 @@
   }
   // foto de cada categoría en el menú y foto de cada producto (solo cuando la foto ES ese producto)
   const CAT_PHOTO = { 'torta-vasca': 'mini-tarta-vasca', 'cinnamon-rolls': 'cinnamon-rolls-bandeja', 'cheesecake': 'cheesecake-strawberry', 'tarta-vasca-8': 'tarta-vasca-grande', 'sample': 'sample-box' };
-  const ITEM_PHOTO = { 'ck-smores': 'smores-cookie', 'ck-triplechoc': 'triple-chocolate-cookie', 'ck-carrot': 'carrot-cheesecake-cookie', 'tq-tembleque': 'tembleque' };
+  const ITEM_PHOTO = { 'ck-smores': 'smores-cookie', 'ck-triplechoc': 'triple-chocolate-cookie', 'ck-carrot': 'carrot-cheesecake-cookie' };
 
   const CATEGORIES = [
     // desc = descripción corta debajo del título (solo lo que define al producto; nada que no sea cierto)
@@ -1677,15 +1652,12 @@
     // Mini Cheesecake: fuera del menú desde la Venta Navideña 2026 (sus pedidos viejos se quedan en la hoja)
     { key: 'cinnamon-rolls', title: 'Cinnamon Rolls', sub: 'Unidad individual', desc: 'Masa suave y esponjosa, enrollada con canela y bañada con nuestro glaze.', via: 'bx' },
     { key: 'cookies', title: 'Cookies', sub: null, desc: 'Doraditas por fuera y suaves por dentro.', via: 'bx' },
-    // Tembleque (Venta Navideña 2026): va dentro del Mix & Match. Foto propia desde el 2026-12-14 (ITEM_PHOTO, como las cookies).
-    { key: 'tembleque', title: 'Tembleque', sub: '6 oz', desc: 'El postre boricua de coco de toda la vida, suave y cremoso, con canela por encima.', via: 'bx' },
-    { key: 'builder', title: 'Mix & Match', sub: null, desc: 'El tembleque, las mini tartas vascas, los cinnamon rolls y las cookies se piden aquí, combinados en tu caja.' },
+    // Tembleque: solo fue de la Venta Navideña 2026; fuera del menú desde el 2026-12-24 (Gabriel).
+    { key: 'builder', title: 'Mix & Match', sub: null, desc: 'Las mini tartas vascas, los cinnamon rolls y las cookies se piden aquí, combinados en tu caja.' },
     { key: 'mystery', title: 'Mystery Box', sub: '¿Indeciso? Deja que <img class="logo-inline" alt="Endulzao"> escoja por ti: una caja sorpresa.' },
-    // postres enteros de la venta (pestaña SALE.collection), en este orden. Flanes primero en la Venta Navideña 2026 (Gabriel).
-    { key: 'flan', title: 'Flan de 6"', sub: null, desc: 'Suave y cremoso, con su capa de caramelo por encima. Escoge el de queso o el de coco.' },
+    // postres enteros de la venta (pestaña SALE.collection), en este orden. Flanes: solo de la Venta Navideña 2026, fuera desde el 2026-12-24.
     { key: 'cheesecake', title: 'Cheesecake New York Style', sub: '8", ideal para compartir entre 8 y 10 personas', desc: 'Denso y cremoso, al estilo clásico de Nueva York.' },
     { key: 'tarta-vasca-8', title: 'Tarta Vasca de 8"', sub: null, desc: 'Cremosa por dentro, con su característica superficie caramelizada.' },
-    // Flanes (Venta Navideña 2026): en la misma pestaña que los cheesecakes, pero como su propio producto. Sin foto todavía.
     // Cheesecake de 6" y Cinnamon Roll Cake: fuera del menú desde la Venta Navideña 2026 (sus pedidos viejos se quedan en la hoja).
     // cajas de minis para eventos (pestaña Sample Box)
     { key: 'sample', title: 'Sample Box', sub: 'Cajas de 10 a 75 minis', desc: "Mini s'mores, mini cinnamon rolls, mini triple chocolate y mini carrot cheesecake cookies para tus fiestas y actividades. Tú escoges cuántos de cada uno." },
@@ -1714,7 +1686,6 @@
     { id: 'ck-smores', cat: 'cookies', name: "S'mores Cookie", price: 4 },
     // Brookie: fuera del menú (2026-10-22). La hoja tampoco acepta brookies; los pedidos viejos con Brookie se quedan en la hoja.
     { id: 'ck-triplechoc', cat: 'cookies', name: 'Triple Chocolate Cookie', price: 4 },
-    { id: 'tq-tembleque', cat: 'tembleque', name: 'Tembleque', price: 4 },   // 6 oz (Venta Navideña 2026)
 
     // off: true = se ve en el menú (en sombra) pero no se puede pedir en esta venta. Para volver a venderlo, borra "off: true".
     // price: null = todavía sin precio aprobado: sale como "Precio pronto" y no se puede pedir. Para venderlo, pon su precio.
@@ -1723,9 +1694,6 @@
     { id: 'cc-strawberry', cat: 'cheesecake', name: 'Strawberry', price: 50 },   // $50 desde el 2026-12-10 (subió el costo de las fresas)
     { id: 'cc-blueberry', cat: 'cheesecake', name: 'Blueberry Crumble', price: 50, tag: 'Signature recipe' },
     { id: 'tv8-classic', cat: 'tarta-vasca-8', name: 'Classic', price: 45 },   // la única tarta vasca entera que se vende ahora
-    // flanes de 6" (Venta Navideña 2026)
-    { id: 'fl-queso', cat: 'flan', name: 'Queso', price: 14 },
-    { id: 'fl-coco', cat: 'flan', name: 'Coco', price: 12 },
 
     // Sample Box: size = cuántos minis lleva; el cliente reparte la caja entre los SAMPLE_MINIS (más abajo).
     { id: 'sb-10', cat: 'sample', name: 'Endulza el Cafecito', price: 20, size: 10 },
@@ -1815,8 +1783,8 @@
     'tembleque':      [0, 0, 1, 1],   // como las cookies (Gabriel, 2026-12-10)
   };
   const DISCOUNT_LABEL = { 'torta-vasca': 'Tartas', 'cinnamon-rolls': 'Rolls', 'cookies': 'Cookies', 'tembleque': 'Tembleque' };
-  const LADDER_ROWS = [['tembleque', 'Tembleque'], ['cinnamon-rolls', 'Cinnamon Rolls'], ['cookies', 'Cookies'], ['torta-vasca', 'Mini Tartas']];
-  const BUILDER_GROUPS = [['tembleque', 'Tembleque', '6 oz'], ['torta-vasca', 'Mini Tarta Vasca', '4" de diámetro'], ['cinnamon-rolls', 'Cinnamon Rolls', ''], ['cookies', 'Cookies', '']];   // tembleque primero (Venta Navideña 2026)
+  const LADDER_ROWS = [['cinnamon-rolls', 'Cinnamon Rolls'], ['cookies', 'Cookies'], ['torta-vasca', 'Mini Tartas']];
+  const BUILDER_GROUPS = [['torta-vasca', 'Mini Tarta Vasca', '4" de diámetro'], ['cinnamon-rolls', 'Cinnamon Rolls', ''], ['cookies', 'Cookies', '']];   // tembleque primero (Venta Navideña 2026)
   const BUILDER_ITEMS = CATALOG.filter(m => BUILDER_DISCOUNT[m.cat] && !unavailable(m));
   const builderQty = {};
   BUILDER_ITEMS.forEach(m => builderQty[m.id] = 0);
@@ -1954,7 +1922,7 @@
       const next = BUILDER_TIERS[tier + 1];
       if (next) {
         // qué productos bajan de precio al llegar al siguiente escalón
-        const ups = Object.keys(BUILDER_DISCOUNT).filter(cat => BUILDER_DISCOUNT[cat][tier + 1] > BUILDER_DISCOUNT[cat][tier])
+        const ups = LADDER_ROWS.map(r => r[0]).filter(cat => BUILDER_DISCOUNT[cat][tier + 1] > BUILDER_DISCOUNT[cat][tier])
           .map(cat => `${DISCOUNT_LABEL[cat]} −$${BUILDER_DISCOUNT[cat][tier + 1]}`);
         hint = `Agrega ${next.from - pieces} más y bajan por pieza: ${ups.join(' · ')}.`;
       } else hint = `Ya tienes el mayor ahorro. Caben ${BUILDER_MAX - pieces} más.`;
@@ -3384,10 +3352,6 @@
   history.replaceState({ view: viewFromHash() || 'home' }, '', location.href);
   if (viewFromHash() && viewFromHash() !== 'home') showView(viewFromHash()); else markNav('home');
 
-  document.getElementById('waFooterLink').href = `https://wa.me/${CONTACT.whatsappDigits}`;
-  document.getElementById('waFooterLink').target = '_blank';
-  document.getElementById('waFooterLink').rel = 'noopener';
-  document.getElementById('waFooterLink').textContent = `WhatsApp ${waNumber()}`;
   renderPayInfo();   // número de pagos, nombre y aviso (pagoConfig) en todos los textos de pago
   renderSeason();    // lo de la temporada (temporadaConfig): antes de poner las fotos, que la franja también lleva
 
@@ -3654,7 +3618,7 @@
   }
   function renderMixFeature() {
     const most = Math.max(...Object.values(BUILDER_DISCOUNT).flat());
-    document.getElementById('mmText').textContent = `De ${BUILDER_MIN} a ${BUILDER_MAX} piezas, combinadas a tu manera: mini tartas vascas, cinnamon rolls, cookies y tembleque. Mientras más piezas lleva tu caja, menos pagas por cada una: hasta $${most} menos por pieza.`;
+    document.getElementById('mmText').textContent = `De ${BUILDER_MIN} a ${BUILDER_MAX} piezas, combinadas a tu manera: mini tartas vascas, cinnamon rolls y cookies. Mientras más piezas lleva tu caja, menos pagas por cada una: hasta $${most} menos por pieza.`;
     document.getElementById('mmTiers').innerHTML = BUILDER_TIERS.map((t, i) => {
       const offs = LADDER_ROWS.filter(([cat]) => BUILDER_DISCOUNT[cat][i] > 0).map(([cat, label]) => `${label} −$${BUILDER_DISCOUNT[cat][i]}`);
       return `<li><b>${tierLabel(t)} piezas</b><span>${offs.length ? offs.join(' · ') : 'Precio regular'}</span></li>`;
@@ -3685,7 +3649,7 @@
       { q: '¿Hacen delivery?', a: `Los pedidos de las ventas son por pick-up. Para los pedidos personalizados sí coordinamos delivery: en el área metro (ej. ${TERMS.metro.join(', ')}) no tiene costo adicional, y zonas como ${listY(TERMS.extra)} tienen un costo adicional.` },
       { q: '¿Hacen bizcochos y pedidos personalizados?', a: `¡Sí! Bizcochos, cupcakes, Sample Box o la idea que tengas en mente. Llena el <a href="#custom">formulario de antojo personalizado</a> con al menos ${TERMS.rushDays} días de anticipación y te enviamos la cotización por email. Para separar la fecha se pide un depósito del ${TERMS.deposit}%, que no es reembolsable, y el resto se paga 2 días (48 horas) antes de la entrega; si no llega a tiempo, el pedido se cancela y el depósito no se devuelve.${mode === 'pause' ? ` Ahora mismo los pedidos están temporalmente cerrados: volvemos a aceptar solicitudes el ${dayMonth(SALE.opens)}.` : ''}` },
       { q: '¿Qué hago si tengo alergias?', a: `Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos. En cada pedido te preguntamos si tienes alguna alergia. Si tienes dudas sobre un producto, <a href="https://wa.me/${CONTACT.whatsappDigits}" target="_blank" rel="noopener">escríbenos</a> antes de ordenar.` },
-      { q: '¿Qué es el Mix & Match?', a: `Es como se piden las mini tartas vascas, los cinnamon rolls, las cookies y el tembleque: una caja de ${BUILDER_MIN} a ${BUILDER_MAX} piezas que combinas a tu manera. Mientras más piezas lleva tu caja, menos pagas por cada una (hasta $${most} menos por pieza).` },
+      { q: '¿Qué es el Mix & Match?', a: `Es como se piden las mini tartas vascas, los cinnamon rolls y las cookies: una caja de ${BUILDER_MIN} a ${BUILDER_MAX} piezas que combinas a tu manera. Mientras más piezas lleva tu caja, menos pagas por cada una (hasta $${most} menos por pieza).` },
       { q: '¿Qué es la Sample Box?', a: `Una caja de minis para fiestas y actividades: mini s'mores, mini cinnamon rolls, mini triple chocolate y mini carrot cheesecake cookies. Escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. La encuentras en el <a href="#menu" data-tab="sb">menú</a>, en la pestaña Sample Box.` },
       { q: '¿Qué es la Mystery Box?', a: `Una caja sorpresa: tú escoges la caja y Endulzao escoge los postres por ti. Las encuentras en el <a href="#menu" data-tab="bx">menú</a>, en la pestaña Mix &amp; Match.` },
       { q: '¿Cómo funcionan los Rewards?', a: `Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Llevamos la cuenta con tu número de teléfono y te avisamos por WhatsApp cuántas compras te faltan.` },
