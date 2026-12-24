@@ -1083,7 +1083,7 @@
         <dl class="how-facts">
           <div><dt>Pago</dt><dd><span data-pago="destino">ATH Móvil al 787-202-5461 (a nombre de Gabriel Rivera)</span>, completo y por adelantado.</dd></div>
           <div><dt>Pick-up</dt><dd>En <span data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</span>, en el turno de 30 minutos que escojas.</dd></div>
-          <div><dt>Alergias</dt><dd>Te preguntamos en cada pedido. Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</dd></div>
+          <div><dt>Alergias</dt><dd>En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</dd></div>
           <div><dt>Rewards</dt><dd id="rewardShort">Cada 3 compras de $20 o más, un postre gratis.</dd></div>
         </dl>
       </div>
@@ -1099,7 +1099,7 @@
           <h2 class="h-section" id="storyTitle">Hola, soy Ino</h2>
           <p>En Endulzao hago cada postre desde cero: mini tartas vascas, cinnamon rolls, cookies, cheesecakes y los bizcochos de tus celebraciones. Empezamos en 2026, aquí en Puerto Rico.</p>
           <p>Horneo por ventas. Cada venta tiene su menú, una fecha límite para ordenar y un día de pick-up, así que lo que pides lo horneo para ti.</p>
-          <p>Y en cada venta hay un cinnamon roll que no se repite: <b>Ino's Secret</b>. El sabor es sorpresa; en el menú solo dejo una pista.</p>
+          <p>Y en cada venta hay un cinnamon roll que no se repite: <b>Ino's Secret</b>. El sabor es sorpresa y cambia de venta en venta.</p>
           <!-- Endulzao: aquí puede ir su historia en sus propias palabras (quién hornea, cómo empezó) y una foto. -->
           <div class="story-ctas">
             <a class="btn btn-primary" href="#menu">Ver el menú</a>
@@ -1167,7 +1167,7 @@
       </div>
       <div class="menu-cats" id="menuCats"></div>
       <div class="menu-info">
-        <div><h3>Alergias</h3><p>Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</p></div>
+        <div><h3>Alergias</h3><p>En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</p></div>
         <div><h3>Pick-up</h3><p>En <span data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</span>. Escoges tu turno al hacer el pedido.</p></div>
         <div><h3>Pago</h3><p><span data-pago="metodos">ATH Móvil</span>, completo y por adelantado. ¿Algo especial? <a href="#custom">Pide un antojo personalizado</a>.</p></div>
       </div>
@@ -1344,7 +1344,7 @@
     <div class="pay-group allergy-group" role="radiogroup" aria-labelledby="allergyLbl">
       <div class="lbl" id="allergyLbl">¿Alguna alergia alimentaria?</div>
       <label class="pay-opt"><input type="radio" name="allergy" value="no"><span><b>No tengo alergias</b></span></label>
-      <label class="pay-opt"><input type="radio" name="allergy" value="yes"><span><b>Sí, tengo alergia</b><span class="s">Cuéntanos a qué, para tenerlo presente</span></span></label>
+      <label class="pay-opt"><input type="radio" name="allergy" value="yes"><span><b>Sí, tengo alergia</b><span class="s">Cuéntanos a qué, para evitarlo al preparar tu pedido</span></span></label>
       <div class="field" id="allergyDetailField" hidden>
         <label for="allergyDetail">¿A qué tienes alergia?</label>
         <input id="allergyDetail" type="text" placeholder="Nueces, gluten, lácteos, huevo…">
@@ -1678,7 +1678,7 @@
     // Cinnamon Roll Nutella: fuera del menú desde la Venta Navideña 2026.
     { id: 'cr-biscoff', cat: 'cinnamon-rolls', name: 'Biscoff', price: 9 },
     // Ino's Secret cambia en cada venta. El sabor NUNCA se escribe en esta página (es pública): solo la pista en "note".
-    { id: 'cr-strawberry', cat: 'cinnamon-rolls', name: "Ino's Secret", price: 9, tag: 'Mystery', tagStyle: 'mystery', note: 'Pista: una pareja boricua que nunca falla en la Navidad.' },
+    { id: 'cr-strawberry', cat: 'cinnamon-rolls', name: "Ino's Secret", price: 9, tag: 'Mystery', tagStyle: 'mystery', note: 'Cambia de venta en venta: el sabor es sorpresa.' },
 
     // Carrot Cheesecake Cookie (2026-10-26): edición limitada. La etiqueta "Limited time only" no tiene fecha de fin y no
     // depende de las fechas de la venta: cuando se acabe, se borra esta línea. Foto propia desde el 2026-12-10 (ITEM_PHOTO).
@@ -1745,7 +1745,7 @@
   let ordersClosed = false;               // no hay ninguna venta abierta para ordenar (p. ej. ya pasó la fecha de cierre)
   let soldOutItems = new Set();           // productos agotados uno por uno (lista "agotados" de status.json)
   const blocked = () => soldOut || ordersClosed;
-  const blockedMsg = () => soldOut ? 'Agotado: ya no estamos tomando pedidos' : paused() ? `Pedidos cerrados hasta el ${dayMonth(SALE.opens)}` : 'Los pedidos están cerrados por ahora';
+  const blockedMsg = () => soldOut ? 'Agotado: ya no estamos tomando pedidos' : paused() ? `Pedidos cerrados hasta el ${dayMonth(SALE.opens)}` : PROXIMA_VENTA ? `La próxima venta será en ${PROXIMA_VENTA}` : 'Los pedidos están cerrados por ahora';
   const OFF_IDS = new Set(CATALOG.filter(unavailable).map(m => m.id));   // en sombra o sin precio: no se piden en esta venta
   const itemOff = id => OFF_IDS.has(id);
   const itemOut = id => soldOutItems.has(id);
@@ -1762,7 +1762,7 @@
 
   // pestaña del menú en la que aparece cada categoría: tg = postres enteros de la venta, bx = Mix & Match, sb = Sample Box
   // (las mini tartas, rolls, cookies y el tembleque van dentro del Mix & Match; ver "via" en CATEGORIES)
-  const GROUP_OF = { cheesecake: 'tg', 'tarta-vasca-8': 'tg', flan: 'tg', builder: 'bx', mystery: 'bx', sample: 'sb' };
+  const GROUP_OF = { cheesecake: 'tg', 'tarta-vasca-8': 'tg', builder: 'bx', mystery: 'mb', sample: 'sb' };   // Mystery Box en su propia pestaña (2026-12-24)
 
 
   // ---- Mix & Match (constructor de cajas) ----
@@ -2205,7 +2205,9 @@
 
   // ---- pestañas del menú: una categoría a la vez ----
   // los postres enteros de la venta primero (es lo principal de esta venta), luego el Mix & Match y la Sample Box
-  const FILTERS = [['tg', SALE.collection || 'Para compartir'], ['bx', 'Mix & Match'], ['sb', 'Sample Box']];
+  // nombre de la pestaña de postres enteros: MENU_TAB_NAME manda sobre SALE.collection (2026-12-24: 'Menú' mientras Gabriel escoge el nombre)
+  const MENU_TAB_NAME = 'Menú';
+  const FILTERS = [['tg', MENU_TAB_NAME || SALE.collection || 'Para compartir'], ['bx', 'Mix & Match'], ['mb', 'Mystery Box'], ['sb', 'Sample Box']];
   const menuFilters = document.getElementById('menuFilters');
   let activeFilter = FILTERS[0][0];
   function renderFilters() {
@@ -2284,7 +2286,8 @@
         action: waButton(waLink('¡Hola Endulzao! Avísame los detalles del pop-up en Cidra del 4 de octubre.'), 'Avísame por WhatsApp'),
       }));
     }
-    if (mode !== 'past') {
+    // con la próxima venta anunciada, la venta que ya cerró desaparece (Gabriel, 2026-12-24)
+    if (mode !== 'past' && !(mode === 'closed' && PROXIMA_VENTA)) {
       const closed = soldOut || mode === 'closed', soon = mode === 'soon', pause = mode === 'pause';
       if (!closed && !soon && !pause) canOrder = true;
       // preórdenes con descuento: la tarjeta lleva la promoción (el texto sale de "preorder" en ventaConfig)
@@ -2441,8 +2444,8 @@
     <div class="terms-block"><h4>Responsabilidad</h4><ul>
       <li>Una vez el producto se entrega al cliente, Endulzao no se hace responsable.</li></ul></div>
     <div class="terms-block"><h4>Alergias</h4><ul>
-      <li>Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</li>
-      <li>En cada pedido te preguntamos si tienes alguna alergia; avísanos antes de confirmar.</li></ul></div>
+      <li>En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Avísanos antes de confirmar.</li>
+      <li>Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</li></ul></div>
     <div class="terms-block"><h4>Rewards</h4><ul>
       <li>Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}.</li>
       <li>Llevamos la cuenta con tu número de teléfono; una compra cuenta cuando Endulzao la confirma.</li>
@@ -3406,7 +3409,7 @@
         ? `<b>¡Agotado!</b>${escAttr(soldOutMsg || 'Ya alcanzamos la capacidad máxima para esta venta. ¡Gracias por tanto apoyo!')} ${mode === 'pause' ? '' : follow}`
         : mode === 'pause' ? `<b>${pauseTitle()}</b>${pauseText()} Síguenos en <a href="${igUrl()}" target="_blank" rel="noopener">@${CONTACT.instagramHandle}</a> para enterarte de todo.`
         : mode === 'soon' ? `<b>Todavía no abrimos</b>${PRE && nowMs() < SALE_AT.preFrom ? `Las preórdenes de la ${SALE.name} abren el ${longDay(PRE.from)}.` : `Los pedidos de la ${SALE.name} abren el ${longDay(SALE.opens)}.`} Síguenos en <a href="${igUrl()}" target="_blank" rel="noopener">@${CONTACT.instagramHandle}</a> para enterarte de todo. Los <a href="#custom">antojos personalizados</a> siguen disponibles.`
-        : `<b>Pedidos cerrados</b>Por ahora no estamos tomando pedidos del menú.${PROXIMA_VENTA ? ` La próxima venta será en ${PROXIMA_VENTA}.` : ''} ${follow}`;
+        : PROXIMA_VENTA ? `<b>La próxima venta será en ${PROXIMA_VENTA}</b>${follow}` : `<b>Pedidos cerrados</b>Por ahora no estamos tomando pedidos del menú. ${follow}`;
     });
   }
   // Productos agotados uno por uno: se escriben en "agotados" de status.json, p. ej. ["Cheesecake"] (todos los cheesecakes)
@@ -3443,7 +3446,7 @@
     const bar = document.getElementById('announce');
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const items = [];
-    const saleOn = saleMode() !== 'past';   // la venta sigue hasta el día del pick-up
+    const saleOn = saleMode() !== 'past' && !(saleMode() === 'closed' && PROXIMA_VENTA);   // la venta sigue hasta el día del pick-up
     const theme = saleOn && SALE.theme ? SALE.theme : SEASON;
     bar.className = 'announce' + (theme ? ' theme-' + theme : '');
     if (saleOn) {
@@ -3638,22 +3641,16 @@
       : activeSale ? ` Para la ${SALE.name}, puedes ordenar hasta el ${fmt(SALE.orderBy)} (11:59 p.m.).${SALE.deadlineNote ? ' ' + SALE.deadlineNote : ''}` : '';
     const most = Math.max(...Object.values(BUILDER_DISCOUNT).flat());
     return [
-      { q: '¿Cómo hago mi pedido?', a: `Cuando hay una venta abierta, entra al <a href="#menu">menú</a> y toca + en lo que se te antoje, o crea tu Mix &amp; Match. Después toca <b>Ver pedido</b>, llena tus datos, escoge tu turno de pick-up y toca <b>Confirmar pedido</b>. El último paso es enviarlo por WhatsApp: así nos llega tu pedido.` },
-      { q: '¿Hasta cuándo puedo ordenar?', a: `Cada venta tiene su fecha límite para ordenar; la ves en <a href="#ventas">Próximas ventas</a>.${saleDates} Los pedidos personalizados se piden con al menos ${TERMS.rushDays} días de anticipación.` },
+      { q: '¿Cómo hago mi pedido?', a: `Cuando hay una venta abierta, entra al <a href="#menu">menú</a> y toca + en lo que se te antoje, o crea tu Mix &amp; Match. Después toca <b>Ver pedido</b>, llena tus datos, escoge tu turno de pick-up y toca <b>Confirmar pedido</b>. El último paso es enviarlo por WhatsApp: así nos llega tu pedido. Cada venta tiene su fecha límite para ordenar; la ves en <a href="#ventas">Próximas ventas</a>.${saleDates}` },
       // solo mientras vienen o están abiertas las preórdenes (después ya no se anuncia el descuento)
       { q: '¿Qué es una preorden?', a: `Es tu pedido enviado antes de que abra la venta regular, para separar tus postres desde temprano.${PRE && PRE.discount > 0 ? ` Cada preorden tiene $${PRE.discount} de descuento en el total del pedido (una vez por pedido, no por producto). ${preorderDates()}` : ''} Se hace igual que un pedido y se confirma igual: cuando recibimos el pago por ${payMethods()}.`, hide: !PRE || !(mode === 'preorder' || (mode === 'soon' && nowMs() < SALE_AT.preFrom)) },
       { q: '¿Cómo pago?', a: `Por ${payDest()}.${PAGO.avisoTemporal ? ` Este número de ATH Móvil es temporero: verifica que salga ${PAGO.athNombre || 'el nombre correcto'} antes de enviar. El ${waNumber()} es solo para WhatsApp, preguntas y confirmaciones, no para pagos.` : ''} El pago es completo y por adelantado: después de enviar tu pedido por WhatsApp, envía el pago y la evidencia (screenshot) en el mismo chat. Tu pedido se confirma cuando recibimos el pago.` },
-      { q: '¿Dónde recojo mi pedido?', a: `En ${places}, según la venta. Al hacer tu pedido escoges el lugar y su horario (${PICKUP.map(g => `${g.place}: ${g.slots.join(' o ')}`).join('; ')}), y te confirmamos por WhatsApp. ${fee}` },
-      { q: '¿Y si no puedo recoger a mi hora?', a: PICKUP_POLICY },
-      { q: '¿Hacen delivery?', a: `Los pedidos de las ventas son por pick-up. Para los pedidos personalizados sí coordinamos delivery: en el área metro (ej. ${TERMS.metro.join(', ')}) no tiene costo adicional, y zonas como ${listY(TERMS.extra)} tienen un costo adicional.` },
-      { q: '¿Hacen bizcochos y pedidos personalizados?', a: `¡Sí! Bizcochos, cupcakes, Sample Box o la idea que tengas en mente. Llena el <a href="#custom">formulario de antojo personalizado</a> con al menos ${TERMS.rushDays} días de anticipación y te enviamos la cotización por email. Para separar la fecha se pide un depósito del ${TERMS.deposit}%, que no es reembolsable, y el resto se paga 2 días (48 horas) antes de la entrega; si no llega a tiempo, el pedido se cancela y el depósito no se devuelve.${mode === 'pause' ? ` Ahora mismo los pedidos están temporalmente cerrados: volvemos a aceptar solicitudes el ${dayMonth(SALE.opens)}.` : ''}` },
-      { q: '¿Qué hago si tengo alergias?', a: `Nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos. En cada pedido te preguntamos si tienes alguna alergia. Si tienes dudas sobre un producto, <a href="https://wa.me/${CONTACT.whatsappDigits}" target="_blank" rel="noopener">escríbenos</a> antes de ordenar.` },
-      { q: '¿Qué es el Mix & Match?', a: `Es como se piden las mini tartas vascas, los cinnamon rolls y las cookies: una caja de ${BUILDER_MIN} a ${BUILDER_MAX} piezas que combinas a tu manera. Mientras más piezas lleva tu caja, menos pagas por cada una (hasta $${most} menos por pieza).` },
-      { q: '¿Qué es la Sample Box?', a: `Una caja de minis para fiestas y actividades: mini s'mores, mini cinnamon rolls, mini triple chocolate y mini carrot cheesecake cookies. Escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. La encuentras en el <a href="#menu" data-tab="sb">menú</a>, en la pestaña Sample Box.` },
-      { q: '¿Qué es la Mystery Box?', a: `Una caja sorpresa: tú escoges la caja y Endulzao escoge los postres por ti. Las encuentras en el <a href="#menu" data-tab="bx">menú</a>, en la pestaña Mix &amp; Match.` },
+      { q: '¿Dónde recojo mi pedido?', a: `Los pedidos de las ventas son por pick-up en ${places}, según la venta. Al hacer tu pedido escoges el lugar y su horario (${PICKUP.map(g => `${g.place}: ${g.slots.join(' o ')}`).join('; ')}), y te confirmamos por WhatsApp. ${fee} ${PICKUP_POLICY}` },
+      { q: '¿Hacen bizcochos y pedidos personalizados?', a: `¡Sí! Bizcochos, cupcakes, Sample Box o la idea que tengas en mente. Llena el <a href="#custom">formulario de antojo personalizado</a> con al menos ${TERMS.rushDays} días de anticipación y te enviamos la cotización por email. Para separar la fecha se pide un depósito del ${TERMS.deposit}%, que no es reembolsable, y el resto se paga 2 días (48 horas) antes de la entrega; si no llega a tiempo, el pedido se cancela y el depósito no se devuelve. Coordinamos delivery: en el área metro (ej. ${TERMS.metro.join(', ')}) no tiene costo adicional, y zonas como ${listY(TERMS.extra)} tienen un costo adicional.${mode === 'pause' ? ` Ahora mismo los pedidos están temporalmente cerrados: volvemos a aceptar solicitudes el ${dayMonth(SALE.opens)}.` : ''}` },
+      { q: '¿Qué hago si tengo alergias?', a: `En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos. Si tienes dudas sobre un producto, <a href="https://wa.me/${CONTACT.whatsappDigits}" target="_blank" rel="noopener">escríbenos</a> antes de ordenar.` },
+      { q: '¿Qué son el Mix & Match, la Mystery Box y la Sample Box?', a: `<b>Mix &amp; Match:</b> una caja de ${BUILDER_MIN} a ${BUILDER_MAX} piezas que combinas a tu manera con mini tartas vascas, cinnamon rolls y cookies; mientras más piezas, menos pagas por cada una (hasta $${most} menos por pieza). <b>Mystery Box:</b> tú escoges la caja y Endulzao escoge los postres por ti. <b>Sample Box:</b> minis para fiestas y actividades; escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. Cada una tiene su pestaña en el <a href="#menu">menú</a>.` },
       { q: '¿Cómo funcionan los Rewards?', a: `Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Llevamos la cuenta con tu número de teléfono y te avisamos por WhatsApp cuántas compras te faltan.` },
-      { q: '¿Puedo cambiar o cancelar mi pedido?', a: `El pago de los pedidos de las ventas no es reembolsable. En los pedidos personalizados puedes pedir cambios mientras sea una cotización; si el precio cambia, te avisamos. Cuando apruebas y das el depósito, ya no se aceptan cambios. <a href="#terminos" class="terms-link">Ver términos</a>` },
-      { q: '¿Hacen reembolsos?', a: `No. El pago de los pedidos de las ventas y el depósito del ${TERMS.deposit}% de los personalizados no son reembolsables. Si Endulzao es quien cancela tu pedido, te devolvemos todo lo que hayas pagado, incluido el depósito.` },
+      { q: '¿Puedo cambiar o cancelar mi pedido? ¿Hacen reembolsos?', a: `El pago de los pedidos de las ventas no es reembolsable. En los pedidos personalizados puedes pedir cambios mientras sea una cotización; si el precio cambia, te avisamos. Cuando apruebas y das el depósito del ${TERMS.deposit}% (no reembolsable), ya no se aceptan cambios. Si Endulzao es quien cancela tu pedido, te devolvemos todo lo que hayas pagado, incluido el depósito. <a href="#terminos" class="terms-link">Ver términos</a>` },
       { q: '¿Cómo guardo mis postres y cuánto duran?', a: '', draft: true },
     ];
   }
