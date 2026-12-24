@@ -1077,6 +1077,25 @@
   .cat-photo, .item-photo { border-radius: 0; }
   .menu-cards .menu-item, .menu-cards .menu-item:first-child { border-radius: 0; }
   .back-link { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* ---- FONDO (2026-12-24, Gabriel): papel de acuarela fino, foto real de Olga Thelavart en Unsplash
+     (unsplash.com/photos/vS3idIiYxX0, Licencia Unsplash: uso comercial gratis, sin atribución obligatoria).
+     Una sola capa fija detrás de toda la página, sin repetirse (no se ven costuras), sobre el crema de siempre.
+     Si la foto no carga, queda el crema liso. Celular baja una versión de ~1100 px; computadora, de ~2000 px (WebP). */
+  html { background: #fbf8f3; }
+  body { background: transparent; }
+  html::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: url("https://images.unsplash.com/photo-1601662528567-526cd06f6582?fm=webp&q=55&w=1100&fit=crop&auto=format") center / cover no-repeat;
+    opacity: 0.55; mix-blend-mode: multiply;
+  }
+  @media (min-width: 900px) {
+    html::before { background-image: url("https://images.unsplash.com/photo-1601662528567-526cd06f6582?fm=webp&q=55&w=2000&fit=crop&auto=format"); }
+  }
+  /* las franjas y bloques de color dejan ver el papel debajo (mismo tono, un poco más hondo) */
+  .section-alt { background: rgba(232, 220, 203, 0.38); }
+  .mm-feature { background: rgba(232, 220, 203, 0.5); }
+  .navlinks { background: rgba(251, 248, 243, 0.98); }
 </style>
 <meta name="description" content="Repostería en Puerto Rico: mini tartas vascas, cinnamon rolls, cookies y cheesecakes hechos desde cero. Ordena en línea, paga por ATH Móvil y recoge en tu turno de pick-up.">
 <link rel="canonical" href="https://endulzaopr.github.io/website/">
