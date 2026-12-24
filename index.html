@@ -942,18 +942,21 @@
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
 <script>
-  // Vista previa de otras letras (2026-12-24, para que Gabriel escoja). No cambia nada si el enlace no trae ?letra=.
+  // Vista previa de otras letras (2026-12-24, para que Gabriel escoja; 4-6 = segunda ronda). No cambia nada si el enlace no trae ?letra=.
   (function () {
-    var m = /[?&]letra=([123])/.exec(location.search);
+    var m = /[?&]letra=([1-6])/.exec(location.search);
     if (!m) return;
     var o = {
       '1': { css: 'family=Young+Serif&family=Karla:wght@400;500;600;700', display: "'Young Serif', Georgia, serif", body: "'Karla', system-ui, sans-serif" },
       '2': { css: 'family=Caveat+Brush&family=Nunito:wght@400;500;600;700', display: "'Caveat Brush', cursive", body: "'Nunito', system-ui, sans-serif" },
-      '3': { css: 'family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Figtree:wght@400;500;600;700', display: "'Bricolage Grotesque', system-ui, sans-serif", body: "'Figtree', system-ui, sans-serif" }
+      '3': { css: 'family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Figtree:wght@400;500;600;700', display: "'Bricolage Grotesque', system-ui, sans-serif", body: "'Figtree', system-ui, sans-serif" },
+      '4': { href: 'https://fonts.googleapis.com/css2?family=Kalnia:wght@400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap', display: "'Kalnia', Georgia, serif", body: "'Hanken Grotesk', system-ui, sans-serif" },
+      '5': { href: 'https://fonts.googleapis.com/css2?family=Alegreya:wght@400..700&family=Alegreya+Sans:wght@400;500;700&display=swap', display: "'Alegreya', Georgia, serif", body: "'Alegreya Sans', system-ui, sans-serif" },
+      '6': { href: 'https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=supreme@400,500,700&display=swap', display: "'Gambarino', Georgia, serif", body: "'Supreme', system-ui, sans-serif" }
     }[m[1]];
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?' + o.css + '&display=swap';
+    l.href = o.href || ('https://fonts.googleapis.com/css2?' + o.css + '&display=swap');
     document.head.appendChild(l);
     var st = document.createElement('style');
     st.textContent = ':root{--display:' + o.display + ';--body:' + o.body + '}';
