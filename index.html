@@ -916,6 +916,167 @@
   .season-moments b { display: block; color: var(--ink); font: 500 18px/1.25 var(--display); }
   .season-moments span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
   @media (min-width: 900px) { .season-card { grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; } }
+
+  /* ================= REDISEÑO 2026-12-24 (Gabriel) =================
+     Editorial y limpio, con ideas de Lucía Pâtisserie (fotos grandes, mucho aire, rótulos cortos en mayúscula) y de
+     El Horno de Pane (categorías claras, cuadrícula de productos). Mismo logo, mismos colores, mismas letras y todo el contenido.
+     Todo el rediseño visual está en este bloque, encima de lo de arriba. Copia del diseño anterior: rama respaldo-antes-rediseno. */
+  :root {
+    --ivory: #fbf8f3;        /* fondo limpio, crema muy claro (sin la textura de papel) */
+    --paper: #ffffff;
+    --cream: #f3ece2;
+    --band: #f4eee5;          /* franjas alternas de la portada */
+    --oat: #e9dfd1;
+    --paper-texture: none;
+    --r-lg: 4px; --r: 3px; --r-sm: 2px;   /* esquinas casi rectas */
+    --line: rgba(61, 42, 34, 0.12);
+    --line-strong: rgba(61, 42, 34, 0.26);
+  }
+
+  /* letras: los mismos tipos (Fraunces y Work Sans), con más contraste de tamaños y rótulos en mayúscula espaciada */
+  h1, h2, h3, h4 { font-weight: 400; letter-spacing: -0.01em; }
+  .h-display { font-size: clamp(2.35rem, 1.55rem + 3.2vw, 4.1rem); line-height: 1.03; letter-spacing: -0.025em; }
+  .h-section { font-size: clamp(1.95rem, 1.45rem + 1.9vw, 2.9rem); line-height: 1.06; letter-spacing: -0.02em; }
+  .eyebrow { font: 600 12px/1.4 var(--body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--caramel-ink); margin-bottom: 16px; }
+  .lead { color: var(--ink-soft); }
+
+  /* botones: rectos, en mayúscula pequeña y espaciada */
+  .btn { min-height: 50px; padding: 0 26px; border-radius: 2px; font: 600 12.5px/1.15 var(--body); letter-spacing: 0.14em; text-transform: uppercase; }
+  .btn-lg { min-height: 54px; padding: 0 30px; font-size: 13px; }
+  .btn-sm { min-height: 40px; padding: 0 16px; font-size: 11.5px; }
+  .btn-wa.btn-sm { font-size: 11.5px; }
+  .btn-ghost { border-color: var(--ink); color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: #fff8ee; }
+  .link-arrow { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* barra de avisos: rótulo fino en mayúscula */
+  .announce { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .announce-item { padding: 10px 0; }
+
+  /* encabezado. Celular: menú a la izquierda, logo al centro, carrito a la derecha (como una pastelería de verdad) */
+  .site-header.scrolled, .site-header:has(nav.top.open) { background: rgba(251, 248, 243, 0.97); }
+  .icon-btn { background: transparent; border-color: transparent; }
+  .icon-btn:hover { border-color: var(--line); background: var(--paper); }
+  @media (max-width: 1079px) {
+    nav.top { display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px; }
+    nav.top .nav-actions { display: contents; }
+    nav.top .nav-toggle { grid-column: 1; grid-row: 1; }
+    nav.top .logo-mark { grid-column: 2; grid-row: 1; justify-self: center; margin: 0; }
+    nav.top #navCart { grid-column: 3; grid-row: 1; }
+    .navlinks { background: var(--ivory); }
+    .navlinks a { font-weight: 400; }
+  }
+  @media (min-width: 1080px) {
+    .navlinks a { font: 600 12px/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+  }
+
+  /* portada: la foto manda. Celular: foto de borde a borde arriba y el texto debajo; computadora: mitad y mitad */
+  .hero { padding: 0 0 clamp(52px, 7vw, 104px); }
+  .hero-grid { gap: 30px; }
+  .hero-media { order: -1; margin: 0 calc(var(--gutter) * -1); }
+  .hero-main { border-radius: 0; aspect-ratio: 4 / 3; }
+  .hero .lead { margin-top: 18px; max-width: 44ch; }
+  .hero-ctas { margin-top: 32px; }
+  @media (min-width: 900px) {
+    .hero { padding-top: clamp(20px, 3vw, 44px); }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(48px, 6vw, 96px); }
+    .hero-media { order: 0; margin: 0; }
+    .hero-main { aspect-ratio: 4 / 5; }
+  }
+
+  /* próximas ventas */
+  .ventas-head { border-top: 0; padding-top: 0; }
+  .venta-empty, .drop-card { background: var(--paper); border-radius: var(--r); }
+  .venta-empty { border-color: var(--line); }
+  .ventas { padding-bottom: clamp(24px, 4vw, 48px); }
+
+  /* secciones */
+  .section { padding: clamp(64px, 8vw, 112px) 0; }
+  .section-alt { background: var(--band); }
+  .section-head { margin-bottom: clamp(28px, 3.5vw, 44px); }
+  .section-head > p { font-size: 15.5px; }
+
+  /* menú en la portada: una foto por pestaña (Favoritos de la casa, Mix & Match, Mystery Box, Sample Box) */
+  .cats-home { padding-top: clamp(40px, 5vw, 72px); }
+  .cat-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .cat-tile { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .ct-photo { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--cream); }
+  .ct-photo picture { height: 100%; }
+  .ct-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .ct-photo.is-brand { display: grid; place-items: center; background: var(--brand); }
+  .ct-photo.is-brand img { width: 64%; height: auto; object-fit: contain; filter: brightness(0) invert(0.93) sepia(0.25); }
+  .ct-name { display: block; margin-top: 14px; font: 600 12.5px/1.35 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+  .ct-desc { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+  .ct-desc .logo-inline { height: 2.1em; }
+  .cat-tile:hover .ct-name { color: var(--brand); }
+  @media (min-width: 900px) { .cat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+
+  /* productos destacados: cuadrícula limpia, la foto primero, sin cajas */
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
+  .product-card { display: flex; flex-direction: column; gap: 0; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+  .pc-photo { flex: none; aspect-ratio: 4 / 5; border-radius: 0; }
+  .pc-body { flex: 1 1 auto; display: flex; flex-direction: column; padding: 14px 0 0; }
+  .pc-body h3 { font-size: clamp(18px, 1rem + 0.5vw, 22px); line-height: 1.18; }
+  .pc-sub { margin-top: 4px; font-size: 12.5px; font-weight: 500; color: var(--caramel-ink); }
+  .pc-desc { display: none; }
+  .pc-foot { margin-top: auto; padding-top: 10px; flex-wrap: wrap; row-gap: 4px; }
+  .pc-meta { font-size: 13.5px; }
+  .pc-cta { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .product-card:hover { border-color: transparent; }
+  .product-card:hover h3 { color: var(--brand); }
+  @media (min-width: 720px) {
+    .pc-desc { display: -webkit-box; -webkit-line-clamp: 2; font-size: 14px; }
+  }
+  @media (min-width: 1024px) {
+    .products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .product-card { padding: 0; overflow: visible; }
+    .pc-body { padding: 18px 0 0; }
+    .pc-desc { -webkit-line-clamp: 3; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ct-photo img, .pc-photo img { transition: transform 0.7s ease; }
+    .cat-tile:hover .ct-photo img, .product-card:hover .pc-photo img { transform: scale(1.03); }
+  }
+
+  /* Mix & Match en la portada: franja crema, sin marco */
+  .mm-feature { background: var(--cream); box-shadow: none; border-radius: 0; margin-top: clamp(40px, 5vw, 64px); }
+  .mm-title { font-weight: 400; }
+  .mm-tiers li { border-top-color: var(--line-strong); }
+  .mm-media > div { border-radius: 0; }
+
+  /* Hola, soy Ino: fotos rectas, texto con aire */
+  .story-photo { border-radius: 0; }
+  .story-copy p { font-size: 16.5px; line-height: 1.65; }
+  .story-ctas { margin-top: 32px; }
+
+  /* cómo ordenar: números grandes */
+  .how-num { font: 400 clamp(34px, 3vw, 44px)/1 var(--display); color: var(--brand); }
+  .how-step { padding-top: 20px; border-top-color: var(--ink); }
+  .how-step h3 { font-size: 21px; margin-top: 14px; }
+  .how-facts dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 2px; }
+  .how-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
+
+  /* personalizados */
+  .cb-photo { border-radius: 0; }
+
+  /* preguntas */
+  .faq-list summary { font-weight: 400; font-size: 20px; }
+  .faq-list details, .faq-list details:first-child { border-color: var(--line-strong); }
+
+  /* contacto */
+  .contact-list dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 3px; }
+
+  /* términos */
+  .terms-card { background: var(--paper); }
+
+  /* menú (pantalla de pedir): mismas reglas, pestañas en mayúscula, fotos rectas */
+  .pill-btn { font: 600 12px var(--body); letter-spacing: 0.14em; text-transform: uppercase; }
+  @media (max-width: 420px) { .pill-btn { font-size: 11.5px; padding: 0 11px; } }
+  .menu-sticky.stuck { background: rgba(251, 248, 243, 0.97); }
+  .menu-cat-head h3 { font-weight: 400; }
+  .cat-photo, .item-photo { border-radius: 0; }
+  .menu-cards .menu-item, .menu-cards .menu-item:first-child { border-radius: 0; }
+  .back-link { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 </style>
 <meta name="description" content="Repostería en Puerto Rico: mini tartas vascas, cinnamon rolls, cookies y cheesecakes hechos desde cero. Ordena en línea, paga por ATH Móvil y recoge en tu turno de pick-up.">
 <link rel="canonical" href="https://endulzaopr.github.io/website/">
@@ -941,31 +1102,6 @@
   img { max-width: 100%; }
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
-<script>
-  // Vista previa de otras letras (2026-12-24, para que Gabriel escoja; 4-6 = segunda ronda; 7-9 = ideas de Lucía y El Horno de Pane). No cambia nada si el enlace no trae ?letra=.
-  (function () {
-    var m = /[?&]letra=([1-9])/.exec(location.search);
-    if (!m) return;
-    var o = {
-      '1': { css: 'family=Young+Serif&family=Karla:wght@400;500;600;700', display: "'Young Serif', Georgia, serif", body: "'Karla', system-ui, sans-serif" },
-      '2': { css: 'family=Caveat+Brush&family=Nunito:wght@400;500;600;700', display: "'Caveat Brush', cursive", body: "'Nunito', system-ui, sans-serif" },
-      '3': { css: 'family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Figtree:wght@400;500;600;700', display: "'Bricolage Grotesque', system-ui, sans-serif", body: "'Figtree', system-ui, sans-serif" },
-      '4': { href: 'https://fonts.googleapis.com/css2?family=Kalnia:wght@400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap', display: "'Kalnia', Georgia, serif", body: "'Hanken Grotesk', system-ui, sans-serif" },
-      '5': { href: 'https://fonts.googleapis.com/css2?family=Alegreya:wght@400..700&family=Alegreya+Sans:wght@400;500;700&display=swap', display: "'Alegreya', Georgia, serif", body: "'Alegreya Sans', system-ui, sans-serif" },
-      '6': { href: 'https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=supreme@400,500,700&display=swap', display: "'Gambarino', Georgia, serif", body: "'Supreme', system-ui, sans-serif" },
-      '7': { href: 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap', display: "'Jost', system-ui, sans-serif", body: "'Jost', system-ui, sans-serif", extra: ':root{--ivory:#ffffff;--paper-texture:none;--cream:#f6f2ec}h1,h2,h3,h4{text-transform:uppercase;letter-spacing:.05em;font-weight:500}' },
-      '8': { href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap', display: "'Poppins', system-ui, sans-serif", body: "'Poppins', system-ui, sans-serif", extra: 'h1,h2,h3,h4{text-transform:uppercase;letter-spacing:0;font-weight:600}' },
-      '9': { href: 'https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap', display: "'Josefin Sans', system-ui, sans-serif", body: "'Work Sans', system-ui, sans-serif", extra: 'h1,h2,h3,h4{text-transform:uppercase;letter-spacing:.04em;font-weight:600}' }
-    }[m[1]];
-    var l = document.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = o.href || ('https://fonts.googleapis.com/css2?' + o.css + '&display=swap');
-    document.head.appendChild(l);
-    var st = document.createElement('style');
-    st.textContent = ':root{--display:' + o.display + ';--body:' + o.body + '}' + (o.extra || '');
-    document.head.appendChild(st);
-  })();
-</script>
 </head>
 <body>
 <!-- TEMPORADA (2026-11-27): el diseño de temporada se prende y se apaga SOLO aquí.
@@ -1072,6 +1208,15 @@
 
     <section class="season-band" id="temporada" data-season="band" aria-labelledby="seasonTitle" hidden></section>
 
+    <section class="section cats-home" id="categorias" aria-labelledby="catsTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h-section" id="catsTitle">Menú</h2>
+        </div>
+        <div class="cat-tiles" id="catTiles"></div>
+      </div>
+    </section>
+
     <section class="section" id="destacados" aria-labelledby="destTitle">
       <div class="container">
         <div class="section-head">
@@ -1095,25 +1240,6 @@
       </div>
     </section>
 
-    <section class="section" id="como-funciona" aria-labelledby="howTitle">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="h-section" id="howTitle">Cómo ordenar</h2>
-        </div>
-        <ol class="how-grid">
-          <li class="how-step"><span class="how-num" aria-hidden="true">1</span><h3>Elige tus antojos</h3><p>Mientras la venta está abierta, escoge del menú o crea tu Mix &amp; Match. El total se va sumando solo.</p></li>
-          <li class="how-step"><span class="how-num" aria-hidden="true">2</span><h3>Confirma y envía</h3><p>Llena tus datos, escoge tu turno de pick-up y envía tu pedido por WhatsApp.</p></li>
-          <li class="how-step"><span class="how-num" aria-hidden="true">3</span><h3>Paga y recoge</h3><p>Paga por <span data-pago="metodos">ATH Móvil</span>. Tu pedido se confirma cuando recibimos el pago, y lo recoges el día de la venta.</p></li>
-        </ol>
-        <dl class="how-facts">
-          <div><dt>Pago</dt><dd><span data-pago="destino">ATH Móvil al 787-202-5461 (a nombre de Gabriel Rivera)</span>, completo y por adelantado.</dd></div>
-          <div><dt>Pick-up</dt><dd>En <span data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</span>, en el turno de 30 minutos que escojas.</dd></div>
-          <div><dt>Alergias</dt><dd>En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</dd></div>
-          <div><dt>Rewards</dt><dd id="rewardShort">Cada 3 compras de $20 o más, un postre gratis.</dd></div>
-        </dl>
-      </div>
-    </section>
-
     <section class="section section-alt" id="nosotros" aria-labelledby="storyTitle">
       <div class="container story-grid">
         <div class="story-media">
@@ -1131,6 +1257,25 @@
             <a class="link-arrow" href="https://instagram.com/endulzaopr" target="_blank" rel="noopener">Síguenos en Instagram <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h-section" id="howTitle">Cómo ordenar</h2>
+        </div>
+        <ol class="how-grid">
+          <li class="how-step"><span class="how-num" aria-hidden="true">1</span><h3>Elige tus antojos</h3><p>Mientras la venta está abierta, escoge del menú o crea tu Mix &amp; Match. El total se va sumando solo.</p></li>
+          <li class="how-step"><span class="how-num" aria-hidden="true">2</span><h3>Confirma y envía</h3><p>Llena tus datos, escoge tu turno de pick-up y envía tu pedido por WhatsApp.</p></li>
+          <li class="how-step"><span class="how-num" aria-hidden="true">3</span><h3>Paga y recoge</h3><p>Paga por <span data-pago="metodos">ATH Móvil</span>. Tu pedido se confirma cuando recibimos el pago, y lo recoges el día de la venta.</p></li>
+        </ol>
+        <dl class="how-facts">
+          <div><dt>Pago</dt><dd><span data-pago="destino">ATH Móvil al 787-202-5461 (a nombre de Gabriel Rivera)</span>, completo y por adelantado.</dd></div>
+          <div><dt>Pick-up</dt><dd>En <span data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</span>, en el turno de 30 minutos que escojas.</dd></div>
+          <div><dt>Alergias</dt><dd>En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</dd></div>
+          <div><dt>Rewards</dt><dd id="rewardShort">Cada 3 compras de $20 o más, un postre gratis.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -3313,7 +3458,7 @@
   const customSection = document.getElementById('custom');
   const menuSection = document.getElementById('menu');
   const homeSection = document.getElementById('home');
-  const HOME_ANCHORS = ['inicio', 'ventas', 'destacados', 'como-funciona', 'nosotros', 'personalizados', 'preguntas', 'contacto'];
+  const HOME_ANCHORS = ['inicio', 'ventas', 'categorias', 'destacados', 'como-funciona', 'nosotros', 'personalizados', 'preguntas', 'contacto'];
   let currentView = 'home';
   function showView(view, anchor, smooth) {
     if (view !== 'home') document.getElementById('orderSentBanner').hidden = true;
@@ -3683,6 +3828,31 @@
     document.getElementById('faqList').innerHTML = faqItems().filter(f => !f.draft && !f.hide && f.a).map(f =>
       `<details><summary>${f.q}</summary><div class="faq-answer"><p>${f.a}</p></div></details>`).join('');
   }
+  // Portada (rediseño 2026-12-24): una foto por pestaña del menú. Los nombres salen de FILTERS y los textos de CATEGORIES (nada nuevo).
+  // Mystery Box no tiene foto propia (es sorpresa): su cuadro lleva el logo sobre el vino de la marca.
+  const CAT_TILE = {
+    tg: { photo: 'cheesecake-strawberry', text: () => CATEGORIES.filter(c => GROUP_OF[c.key] === 'tg').map(c => c.title).join(' · ') },
+    bx: { photo: 'mini-tarta-vasca', text: () => (CATEGORIES.find(c => c.key === 'builder') || {}).desc },
+    mb: { photo: null, text: () => (CATEGORIES.find(c => c.key === 'mystery') || {}).sub },
+    sb: { photo: 'sample-box', text: () => (CATEGORIES.find(c => c.key === 'sample') || {}).sub },
+  };
+  function renderCategorias() {
+    const box = document.getElementById('catTiles');
+    if (!box) return;
+    const logo = document.querySelector('.nav-logo-img').src;
+    box.innerHTML = FILTERS.map(([key, label]) => {
+      const t = CAT_TILE[key] || {};
+      const media = t.photo ? pic(t.photo, { sizes: '(min-width: 900px) 270px, 45vw', alt: '' }) : `<img src="${logo}" alt="">`;
+      const text = t.text ? t.text() : '';
+      return `<a class="cat-tile" href="#menu" data-tab="${key}">
+        <span class="ct-photo${t.photo ? '' : ' is-brand'}">${media}</span>
+        <span class="ct-name">${label}</span>
+        ${text ? `<span class="ct-desc">${text}</span>` : ''}
+      </a>`;
+    }).join('');
+    box.querySelectorAll('.logo-inline').forEach(img => { img.src = logo; });
+  }
+  renderCategorias();
   renderDestacados();
   renderMixFeature();
   renderFaq();
