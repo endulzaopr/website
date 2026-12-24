@@ -942,9 +942,9 @@
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
 <script>
-  // Vista previa de otras letras (2026-12-24, para que Gabriel escoja; 4-6 = segunda ronda). No cambia nada si el enlace no trae ?letra=.
+  // Vista previa de otras letras (2026-12-24, para que Gabriel escoja; 4-6 = segunda ronda; 7-9 = ideas de Lucía y El Horno de Pane). No cambia nada si el enlace no trae ?letra=.
   (function () {
-    var m = /[?&]letra=([1-6])/.exec(location.search);
+    var m = /[?&]letra=([1-9])/.exec(location.search);
     if (!m) return;
     var o = {
       '1': { css: 'family=Young+Serif&family=Karla:wght@400;500;600;700', display: "'Young Serif', Georgia, serif", body: "'Karla', system-ui, sans-serif" },
@@ -952,14 +952,17 @@
       '3': { css: 'family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Figtree:wght@400;500;600;700', display: "'Bricolage Grotesque', system-ui, sans-serif", body: "'Figtree', system-ui, sans-serif" },
       '4': { href: 'https://fonts.googleapis.com/css2?family=Kalnia:wght@400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap', display: "'Kalnia', Georgia, serif", body: "'Hanken Grotesk', system-ui, sans-serif" },
       '5': { href: 'https://fonts.googleapis.com/css2?family=Alegreya:wght@400..700&family=Alegreya+Sans:wght@400;500;700&display=swap', display: "'Alegreya', Georgia, serif", body: "'Alegreya Sans', system-ui, sans-serif" },
-      '6': { href: 'https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=supreme@400,500,700&display=swap', display: "'Gambarino', Georgia, serif", body: "'Supreme', system-ui, sans-serif" }
+      '6': { href: 'https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=supreme@400,500,700&display=swap', display: "'Gambarino', Georgia, serif", body: "'Supreme', system-ui, sans-serif" },
+      '7': { href: 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap', display: "'Jost', system-ui, sans-serif", body: "'Jost', system-ui, sans-serif", extra: ':root{--ivory:#ffffff;--paper-texture:none;--cream:#f6f2ec}h1,h2,h3,h4{text-transform:uppercase;letter-spacing:.05em;font-weight:500}' },
+      '8': { href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap', display: "'Poppins', system-ui, sans-serif", body: "'Poppins', system-ui, sans-serif", extra: 'h1,h2,h3,h4{text-transform:uppercase;letter-spacing:0;font-weight:600}' },
+      '9': { href: 'https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap', display: "'Josefin Sans', system-ui, sans-serif", body: "'Work Sans', system-ui, sans-serif", extra: 'h1,h2,h3,h4{text-transform:uppercase;letter-spacing:.04em;font-weight:600}' }
     }[m[1]];
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = o.href || ('https://fonts.googleapis.com/css2?' + o.css + '&display=swap');
     document.head.appendChild(l);
     var st = document.createElement('style');
-    st.textContent = ':root{--display:' + o.display + ';--body:' + o.body + '}';
+    st.textContent = ':root{--display:' + o.display + ';--body:' + o.body + '}' + (o.extra || '');
     document.head.appendChild(st);
   })();
 </script>
