@@ -1013,7 +1013,7 @@
 
   /* productos destacados: cuadrícula limpia, la foto primero, sin cajas */
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
-  .product-card { display: flex; flex-direction: column; gap: 0; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+  .product-card { display: flex; flex-direction: column; gap: 0; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; align-items: stretch; }
   .pc-photo { flex: none; aspect-ratio: 4 / 5; border-radius: 0; }
   .pc-body { flex: 1 1 auto; display: flex; flex-direction: column; padding: 14px 0 0; }
   .pc-body h3 { font-size: clamp(18px, 1rem + 0.5vw, 22px); line-height: 1.18; }
