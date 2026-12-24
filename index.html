@@ -1097,15 +1097,15 @@
   .mm-feature { background: rgba(232, 220, 203, 0.5); }
 
   /* ---- VISTA PREVIA DE FONDOS (?fondo=1/2/3). Sin el parámetro, la página queda con el papel de acuarela.
-     1: papel blanco más liso, foto de Plufow Le Studio en Unsplash (unsplash.com/photos/NxbuURLQqp8, Licencia Unsplash).
+     1: papel beige liso, foto de Safwan Thottoli en Unsplash (unsplash.com/photos/ZOjLtBNuY2E, Licencia Unsplash).
      2: crema con un grano muy leve, hecho aquí mismo con código (no es foto, no necesita licencia).
      3: sin textura: crema liso y las franjas un tono más hondo para separar secciones. */
   html[data-fondo="1"]::before {
-    background-image: url("https://images.unsplash.com/photo-1712145176570-6cb1d98a126a?fm=webp&q=55&w=1100&fit=crop&auto=format");
+    background-image: url("https://images.unsplash.com/photo-1686806372785-fcfe9efa9b70?fm=webp&q=55&w=1100&fit=crop&auto=format");
     opacity: 0.6;
   }
   @media (min-width: 900px) {
-    html[data-fondo="1"]::before { background-image: url("https://images.unsplash.com/photo-1712145176570-6cb1d98a126a?fm=webp&q=55&w=2000&fit=crop&auto=format"); }
+    html[data-fondo="1"]::before { background-image: url("https://images.unsplash.com/photo-1686806372785-fcfe9efa9b70?fm=webp&q=55&w=2000&fit=crop&auto=format"); }
   }
   html[data-fondo="2"] { background: #f9f4ec; }
   html[data-fondo="2"]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.26 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 260px 260px repeat; opacity: 1; mix-blend-mode: normal; }
