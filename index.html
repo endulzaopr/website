@@ -1280,7 +1280,7 @@
   body, html[data-fondo] body { background: var(--paper-texture), linear-gradient(var(--ivory), var(--ivory)); background-color: var(--ivory); }
   html.al-final body, html.al-final[data-fondo] body { background-color: transparent; }
 
-  /* ---- SWEET REWARDS (vista previa ?rewards=1) ---- */
+  /* ---- ENDULZAO REWARDS ---- */
   .sr-intro { padding: 26px 0 8px; max-width: 640px; }
   .sr-lead { font-size: 17px; line-height: 1.6; color: var(--ink-soft); margin: 14px 0 22px; }
   .sr-cta { min-width: 260px; }
@@ -1312,8 +1312,9 @@
   .sr-btn-long { display: none; }
   @media (min-width: 720px) { .sr-btn-long { display: inline; } .sr-act { flex-direction: row; align-items: center; gap: 18px; } }
   .sr-rules { margin: 44px 0 56px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); }
-  .sr-rules summary { cursor: pointer; padding: 16px 18px; font: 600 15px/1.3 var(--body); }
-  .sr-rules ol { margin: 0; padding: 0 22px 18px 40px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+  .sr-rules summary { cursor: pointer; padding: 16px 18px; font: 600 20px/1.3 var(--display); color: var(--ink); }
+  .sr-rules ul { margin: 0; padding: 0 22px 18px 38px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+  .sr-rules li b { color: var(--ink); }
   .sr-rules li + li { margin-top: 6px; }
   .sr-lookup { margin: 44px 0 0; padding: 22px 20px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); }
   .sr-look { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
@@ -1413,6 +1414,7 @@
     </a>
     <div class="navlinks" id="navLinks">
       <a href="#menu" data-nav="menu">Menú</a>
+      <a href="#endulzao-rewards" data-nav="endulzao-rewards">Endulzao Rewards</a>
       <a href="#custom" data-nav="custom">Personalizados</a>
       <a href="#nosotros" data-nav="nosotros">Sobre Endulzao</a>
       <a href="#preguntas" data-nav="preguntas">Preguntas</a>
@@ -1446,6 +1448,7 @@
     <ul class="ov-list">
       <li><a class="ov-link" href="#menu" data-nav="menu">Menú</a></li>
       <li id="ovOrderItem"></li>
+      <li><a class="ov-link" href="#endulzao-rewards" data-nav="endulzao-rewards">Endulzao Rewards</a></li>
       <li><a class="ov-link" href="#custom" data-nav="custom">Personalizados</a></li>
       <li><a class="ov-link" href="#nosotros" data-nav="nosotros">Sobre Endulzao</a></li>
       <li><a class="ov-link" href="#preguntas" data-nav="preguntas">Preguntas frecuentes</a></li>
@@ -1534,7 +1537,7 @@
           <div><dt>Pago</dt><dd><span data-pago="destino">ATH Móvil al 787-202-5461 (a nombre de Gabriel Rivera)</span>, completo y por adelantado.</dd></div>
           <div><dt>Pick-up</dt><dd>En <span data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</span>, en el turno de 30 minutos que escojas.</dd></div>
           <div><dt>Alergias</dt><dd>En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</dd></div>
-          <div><dt>Rewards</dt><dd id="rewardShort">Cada 3 compras de $20 o más, un postre gratis.</dd></div>
+          <div><dt>Endulzao Rewards</dt><dd id="rewardShort">10 puntos por cada $1 en productos; 100 puntos equivalen a $1.</dd></div>
         </dl>
       </div>
     </section>
@@ -1604,15 +1607,15 @@
     </div>
   </section>
 
-  <!-- ================= SWEET REWARDS (VISTA PREVIA, solo con ?rewards=1; Gabriel 2026-12-25). Sin el parámetro no se ve. ================= -->
-  <section id="sweet-rewards" class="view" aria-labelledby="srTitle" hidden>
+  <!-- ================= ENDULZAO REWARDS (en vivo desde el 2026-12-25) ================= -->
+  <section id="endulzao-rewards" class="view" aria-labelledby="srTitle" hidden>
     <div class="container container-narrow">
       <button type="button" class="back-link" id="srClose">← Volver al inicio</button>
       <div class="sr-intro">
-        <p class="eyebrow">Endulzao Sweet Rewards</p>
+        <p class="eyebrow">Endulzao Rewards</p>
         <h2 class="h-section" id="srTitle">Cada compra tiene su recompensa.</h2>
         <p class="sr-lead" id="srLead"></p>
-        <a class="btn btn-primary sr-cta" href="#menu">Únete a Sweet Rewards</a>
+        <a class="btn btn-primary sr-cta" href="#menu">Únete a Endulzao Rewards</a>
         <p class="sr-cta-note">Te unes con tu primer pedido: tus puntos se guardan con tu número de teléfono.</p>
       </div>
       <ol class="sr-steps" aria-label="Cómo funciona">
@@ -1636,8 +1639,8 @@
       </div>
       <div id="srCatalog"></div>
       <details class="sr-rules">
-        <summary>Reglas de Sweet Rewards</summary>
-        <ol id="srRules"></ol>
+        <summary>Términos de Endulzao Rewards</summary>
+        <ul id="srRules"></ul>
       </details>
     </div>
   </section>
@@ -1816,7 +1819,7 @@
       </div>
     </div>
     <div class="sr-pay" id="srPay" hidden>
-      <div class="lbl">Sweet Rewards</div>
+      <div class="lbl">Endulzao Rewards</div>
       <p class="s">¿Tienes puntos? Escribe tu apellido y los buscamos con el teléfono de arriba.</p>
       <div class="sr-look">
         <input id="srPayAp" type="text" placeholder="Tu apellido" autocomplete="family-name" aria-label="Tu apellido">
@@ -1929,11 +1932,9 @@
   // --- CONFIGURACIÓN: reemplaza con la información real de contacto de Endulzao ---
   // Registro automático de pedidos en la hoja de Google de Inochka (ver carpeta "sheets"). Mientras `url` esté vacío, no se envía nada.
   const SHEET_LOG = { url: 'https://script.google.com/macros/s/AKfycbxkPrfyvOiUccFRpGJIwuY_qjJXZUe_2HcXGmSEg265IVqjzoxwqIdnOH2lBqR7qfysBQ/exec', token: 'ea03658630c261474f7ef3d4' };
-  // Sweet Rewards (VISTA PREVIA, solo con ?rewards=1; Gabriel 2026-12-25): los puntos se consultan y se canjean en una
-  // implementación aparte del mismo script (Puntos.gs), así la de los pedidos sigue igual. La página nunca calcula el balance:
-  // pide el balance al script y el script vuelve a revisar todo al canjear. Sin ?rewards=1 nada de esto se ve ni se usa.
-  const SR_PREVIEW = new URLSearchParams(location.search).get('rewards') === '1';
-  const SR_URL = 'https://script.google.com/macros/s/AKfycbw3s-DS_DkzgQ1lioNMYzwJJF52OK3h1zTGL5sIBsm8C6FIHRvlRNOTRROnv5WnrtBAnQ/exec';
+  // Endulzao Rewards (en vivo desde el 2026-12-25): los puntos se consultan y se canjean en el mismo script de los pedidos (Puntos.gs).
+  // La página nunca calcula el balance: pide el balance al script y el script vuelve a revisar todo al canjear.
+  const SR_URL = SHEET_LOG.url;
   const srState = { found: false, tel: '', ap: '', nombre: '', puntos: 0 };   // lo último que dijo el script (solo para mostrar)
   // Contador de visitas (GoatCounter): el código de la cuenta, ej. 'endulzao' para https://endulzao.goatcounter.com. Vacío = no se cuenta nada.
   // GoatCounter no cuenta las visitas dentro de un iframe (la copia en Claude) ni desde localhost.
@@ -2920,8 +2921,24 @@
     metro: ['Guaynabo', 'Bayamón', 'San Juan'],     // ejemplos de área metro (sin costo adicional)
     extra: ['Caguas', 'Aguas Buenas', 'Cidra', 'Cayey'],   // zonas con costo adicional
   };
-  // Recompensas: cada X compras de $Y o más, un postre gratis. (El conteo lo lleva el panel de Inochka, por número de teléfono.)
-  const REWARD = { every: 3, min: 20, item: 'un postre gratis: mini tarta vasca, cinnamon roll o cookie (no incluye los postres de 6" y 8" ni la Sample Box)' };
+  // Endulzao Rewards (en vivo desde el 2026-12-25; reglas de Gabriel). Un solo texto para Términos y para la página del programa.
+  // 10 puntos por cada $1 en productos; 100 puntos = $1 en productos. El balance lo guarda y lo revisa el script (Puntos.gs).
+  const REWARDS = {
+    earnPerDollar: 10,
+    pointsPerDollar: 100,
+    minRedeem: 100,
+    rules: [
+      ['Acumulación', 'por cada $1 en productos, después de descuentos, se acumulan 10 puntos. Los cargos de pick-up y de delivery no acumulan puntos.'],
+      ['Acreditación', 'los puntos se acreditan cuando el pedido está pagado y entregado.'],
+      ['Canje', '100 puntos equivalen a $1 en productos. Los puntos se canjean desde 100 puntos y solo cubren productos; no aplican a cargos de pick-up ni de delivery.'],
+      ['Pedidos con puntos', 'la parte del pedido pagada con puntos no acumula puntos. Los puntos que se usan se apartan al enviar el pedido y se descuentan cuando Endulzao lo confirma.'],
+      ['Cancelaciones', 'los pedidos cancelados no acumulan puntos. Los puntos apartados para un pedido cancelado regresan al balance del cliente.'],
+      ['Valor y vigencia', 'los puntos no tienen valor en efectivo y no son transferibles. Bajo el programa actual, los puntos no vencen.'],
+      ['Consulta de balance', 'el balance se consulta con el número de teléfono y el apellido usados en los pedidos.'],
+      ['Correcciones', 'Endulzao se reserva el derecho de corregir errores en el balance de puntos.'],
+    ],
+  };
+  const rewardsRulesHtml = () => REWARDS.rules.map(([k, v]) => `<li><b>${k}:</b> ${v}</li>`).join('');
   const normTxt = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const zoneKind = v => { const n = normTxt(v); if (!n) return ''; if (TERMS.metro.some(z => n.includes(normTxt(z)))) return 'metro'; if (TERMS.extra.some(z => n.includes(normTxt(z)))) return 'extra'; return 'other'; };
   // lugares de pick-up con cargo (para los términos), sacados de PICKUP
@@ -2952,8 +2969,8 @@
       <p class="terms-p">Una vez entregado el producto terminado y en buen estado, Endulzao no se hace responsable del mismo.</p></div>
     <div class="terms-block"><h4>Alergias</h4>
       <p class="terms-p">Preguntamos por alergias en cada pedido para evitar esos ingredientes. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y usamos nueces en la cocina. Puede haber contacto cruzado; no garantizamos productos libres de alérgenos.</p></div>
-    <div class="terms-block"><h4>Rewards</h4>
-      <p class="terms-p">Por cada 3 compras de $20 o más recibes gratis una mini tarta vasca, un cinnamon roll o una cookie (no incluye postres de 6" y 8" ni la Sample Box). Registramos cada compra confirmada con tu teléfono, te avisamos por WhatsApp y aplicamos el premio en tu próximo pedido.</p></div>
+    <div class="terms-block"><h4>Endulzao Rewards</h4><ul>
+      ${rewardsRulesHtml()}</ul></div>
     <div class="terms-block"><h4>Privacidad</h4><ul>
       <li>Usamos solo lo que escribes (nombre, teléfono, alergias, notas y pedido) para preparar y confirmar tu pedido y administrar tus Rewards.</li>
       <li>Se anota en el registro privado de pedidos de Endulzao. Los pedidos llegan por WhatsApp; las solicitudes personalizadas, por email.</li>
@@ -2963,8 +2980,7 @@
     </div>`;
   }
   renderTerms();
-  if (SR_PREVIEW) document.getElementById('rewardCard').hidden = true;   // vista previa de Sweet Rewards: no se mezcla con el Rewards de ahora
-  document.getElementById('rewardCard').innerHTML = `<b>Rewards Endulzao</b><span>Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Te avisamos por WhatsApp cuántas compras te faltan. <a href="#terminos" class="terms-link">Ver términos</a></span>`;
+  document.getElementById('rewardCard').innerHTML = `<b>Endulzao Rewards</b><span>Este pedido acumula ${REWARDS.earnPerDollar} puntos por cada $1 en productos cuando esté pagado y entregado. <a href="#terminos" class="terms-link">Ver términos</a></span>`;
   document.addEventListener('click', e => {
     if (!e.target.closest('a.terms-link')) return;
     document.getElementById('termsDetails').open = true;
@@ -3374,16 +3390,12 @@
       const customHtml = customEntries.map(([uid, l]) =>
         `<div class="cart-line${l.parts ? ' cart-box' : ''}"><span>${l.name}${l.sub ? `<small class="cart-sub">${l.sub}</small>` : ''}${l.parts ? `<ul class="cart-parts">${l.parts.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}${l.saved > 0 ? `<small class="cart-detail">Ahorras ${money(l.saved)}</small>` : ''}${l.incomplete ? `<small class="cart-warn">Añade ${l.missing === 1 ? '1 pieza más' : `${l.missing} piezas más`}: la caja lleva por lo menos ${BUILDER_MIN}.</small>` : ''}</span><span class="cart-line-right">${l.live ? '<button type="button" class="cart-edit" data-edit-box="1">Editar</button>' : ''}$${l.price.toFixed(2)} <button type="button" class="cart-remove" data-id="${uid}" aria-label="Quitar ${escAttr(l.name)}">✕</button></span></div>`
       ).join('');
-      const falta = Math.max(0, Math.ceil(REWARD.min - subtotal));
-      const nudge = falta > 0
-        ? `<div class="reward-nudge">Te faltan <b>$${falta}</b> para que este pedido cuente para tus Rewards.<div class="bar"><i style="width:${Math.round(subtotal / REWARD.min * 100)}%"></i></div></div>`
-        : `<div class="reward-nudge done"><b>✓ Este pedido cuenta para tus Rewards.</b> Cada ${REWARD.every} compras de $${REWARD.min} o más, un postre gratis.</div>`;
       const am = orderAmounts(subtotal);
       const extra = (am.discount ? `<div class="cart-line cart-fee cart-discount"><span>Descuento de preorden <small>(una vez por pedido, hasta el ${dayMonth(preorderEnd())})</small></span><span class="cart-line-right">−$${am.discount.toFixed(2)}</span></div>` : '')
         + (am.fee ? `<div class="cart-line cart-fee"><span>${am.fee.label} <small>${am.fee.waived ? `(gratis: tus productos suman $${am.fee.freeFrom} o más)` : am.fee.freeFrom ? `(te faltan $${Math.ceil(am.fee.freeFrom - subtotal)} para que sea gratis)` : ''}</small></span><span class="cart-line-right">${am.fee.waived ? 'Gratis' : '$' + am.fee.amount.toFixed(2)}</span></div>` : '');
       const totalHtml = extra ? extra + `<div class="cart-subtotal"><span>Total a pagar</span><span class="amt">$${am.toPay.toFixed(2)}</span></div>` : '';
-      const srPts = srUsable(am), srHtml = srPts ? `<div class="cart-line cart-fee cart-discount"><span>Sweet Rewards <small>(${srPts.toLocaleString('es-PR')} puntos; se confirma al enviar)</small></span><span class="cart-line-right">−$${(srPts / 100).toFixed(2)}</span></div><div class="cart-subtotal"><span>Total con puntos</span><span class="amt">$${Math.max(0, am.toPay - srPts / 100).toFixed(2)}</span></div>` : '';
-      cartLinesEl.innerHTML = catalogHtml + customHtml + `<div class="cart-subtotal"><span>Subtotal</span><span class="amt">$${subtotal.toFixed(2)}</span></div>` + totalHtml + srHtml + (SR_PREVIEW ? '' : nudge);
+      const srPts = srUsable(am), srHtml = srPts ? `<div class="cart-line cart-fee cart-discount"><span>Endulzao Rewards <small>(${srPts.toLocaleString('es-PR')} puntos; se confirma al enviar)</small></span><span class="cart-line-right">−$${(srPts / 100).toFixed(2)}</span></div><div class="cart-subtotal"><span>Total con puntos</span><span class="amt">$${Math.max(0, am.toPay - srPts / 100).toFixed(2)}</span></div>` : '';
+      cartLinesEl.innerHTML = catalogHtml + customHtml + `<div class="cart-subtotal"><span>Subtotal</span><span class="amt">$${subtotal.toFixed(2)}</span></div>` + totalHtml + srHtml;
     }
 
     const { msg, name, phone, allergyMissing, slotMissing, hasContent } = buildMessage();
@@ -3719,10 +3731,10 @@
       if (['agotado', 'cerrado', 'precio'].indexOf(verdict.rechazo) >= 0) checkStatus();
       return;
     }
-    // Sweet Rewards (vista previa): con el pedido ya en la hoja, el script aparta los puntos y dice cuánto se rebaja.
+    // Endulzao Rewards: con el pedido ya en la hoja, el script aparta los puntos y dice cuánto se rebaja.
     // La hoja guarda el mismo msg de siempre (con el total sin puntos); la rebaja va solo en el texto de WhatsApp y en el pago.
     let paid = toPay, srLine = '';
-    const srWant = SR_PREVIEW ? srUsable(buildMessage().amounts) : 0;
+    const srWant = srUsable(buildMessage().amounts);
     if (srWant) {
       if (verdict === 'ok') {
         waBtn.textContent = 'Aplicando tus puntos…'; waBtn.setAttribute('aria-busy', 'true'); waBtn.classList.add('is-busy'); confirming = true;
@@ -3730,7 +3742,7 @@
         confirming = false; waBtn.textContent = label; waBtn.removeAttribute('aria-busy'); waBtn.classList.remove('is-busy');
         if (r && r.ok && r.aplicado) {
           paid = Math.max(0, Math.round((toPay - r.dolares) * 100) / 100);
-          srLine = `Sweet Rewards: uso ${r.puntosUsados} puntos (−$${Number(r.dolares).toFixed(2)}). Total a pagar con puntos: $${paid.toFixed(2)}\n`;
+          srLine = `Endulzao Rewards: uso ${r.puntosUsados} puntos (−$${Number(r.dolares).toFixed(2)}). Total a pagar con puntos: $${paid.toFixed(2)}\n`;
           srState.puntos = r.puntos;
         } else showToast((r && r.mensaje) || 'No pudimos aplicar tus puntos ahora. Tu pedido sigue con el total normal.', true, 5200);
       } else showToast('No pudimos aplicar tus puntos ahora. Tu pedido sigue con el total normal.', true, 5200);
@@ -3824,7 +3836,7 @@
     homeSection.hidden = view !== 'home' && !page;
     menuSection.hidden = view !== 'menu';
     customSection.hidden = view !== 'custom';
-    const srSec = document.getElementById('sweet-rewards'); if (srSec) srSec.hidden = view !== 'sweet-rewards';
+    const srSec = document.getElementById('endulzao-rewards'); if (srSec) srSec.hidden = view !== 'endulzao-rewards';
     currentView = view;
     markNav(view);
     if (view === 'menu') tabsEdges();
@@ -4081,31 +4093,10 @@
     function el2(tag, cls, text) { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
   })();
 
-  // ---- SWEET REWARDS (vista previa, solo con ?rewards=1; Gabriel 2026-12-25) ----
-  // Puntos: 10 por cada $1 elegible; canje: 100 puntos = $1 de producto (Gabriel, 2026-12-25). Los puntos de cada producto salen solos de su precio
-  // actual en CATALOG (precio × pointsPerDollar), así que si cambia un precio, cambian sus puntos. Para sacar un producto del
-  // catálogo de canje, pon su id en "exclude". El balance lo guarda y lo revisa el script (Puntos.gs); la página solo lo muestra.
-  const SWEET = {
-    preview: SR_PREVIEW,
-    earnPerDollar: 10,
-    pointsPerDollar: 100,
-    exclude: [],
-    rules: [
-      'No hay compra mínima para acumular puntos.',
-      'Acumulas 10 puntos por cada $1 elegible que compras.',
-      '100 puntos = $1 para usar en tus pedidos (desde 100 puntos).',
-      'Para ver o usar tus puntos, usa el teléfono y el apellido de tus pedidos.',
-      'Los puntos se suman cuando el pedido se completa (pagado y entregado).',
-      'Los descuentos reducen la cantidad que acumula puntos.',
-      'Los impuestos y los cargos de entrega o de pick-up no dan puntos.',
-      'Los puntos no se pueden pasar a otra persona.',
-      'Los puntos no se cambian por dinero.',
-      'Los pedidos cancelados o reembolsados no dan puntos.',
-      'Los puntos que usas se apartan al enviar el pedido, se restan cuando Endulzao lo confirma y vuelven a tu balance si se cancela.',
-      'La parte del pedido que pagas con puntos no acumula puntos.',
-      'Por ahora, los puntos no vencen.',
-    ],
-  };
+  // ---- ENDULZAO REWARDS (en vivo desde el 2026-12-25) ----
+  // Los puntos de cada producto salen solos de su precio actual en CATALOG (precio × pointsPerDollar), así que si cambia un precio,
+  // cambian sus puntos. Para sacar un producto del catálogo de canje, pon su id en "exclude". Reglas: REWARDS (arriba).
+  const SWEET = { earnPerDollar: REWARDS.earnPerDollar, pointsPerDollar: REWARDS.pointsPerDollar, exclude: [] };
   // --- puntos: consulta y canje con el script (la página solo muestra lo que el script contesta) ---
   let srPreset = 0;   // puntos sugeridos por el botón "Canjear" del catálogo
   function srCall(body) {
@@ -4127,7 +4118,7 @@
   }
   // cuántos puntos se usan en este pedido según lo escogido (0 = ninguno). Tope: lo que cuestan los productos.
   function srUsable(am) {
-    if (!SR_PREVIEW || !srState.found) return 0;
+    if (!srState.found) return 0;
     const on = document.getElementById('srPayOn'), inp = document.getElementById('srPayPts');
     if (!on || !on.checked) return 0;
     const phone = document.getElementById('custPhone').value.replace(/\D/g, '');
@@ -4152,7 +4143,7 @@
       ? `Puedes usar hasta ${max.toLocaleString('es-PR')} puntos ($${(max / 100).toFixed(2)}) en este pedido. Se apartan al enviar y se descuentan cuando Endulzao confirme tu pedido; si se cancela, vuelven a tu balance.`
       : 'Añade productos para usar tus puntos (se pueden usar desde 100).';
   }
-  if (SR_PREVIEW) {
+  {
     const box = document.getElementById('srPay');
     if (box) {
       box.hidden = false;
@@ -4173,14 +4164,14 @@
       document.addEventListener('change', e => { if (e.target.id === 'srPayOn' || e.target.id === 'srPayPts') { srSyncUse(); renderSummary(); } });
     }
   }
-  const rewardsSection = document.getElementById('sweet-rewards');
-  if (SWEET.preview && rewardsSection) {
+  const rewardsSection = document.getElementById('endulzao-rewards');
+  if (rewardsSection) {
     const pts = price => Math.round(Math.round(price * 100) * SWEET.pointsPerDollar / 100);
     const fmtPts = n => n.toLocaleString('es-PR');
     document.getElementById('srLead').textContent = `Por cada $1 que compres en Endulzao, acumulas ${SWEET.earnPerDollar === 1 ? '1 punto' : SWEET.earnPerDollar + ' puntos'}. Sin mínimo de compra. Guarda tus puntos y canjéalos por tus postres favoritos o descuentos en futuras órdenes.`;
     document.getElementById('srStepEarn').textContent = `Gana ${SWEET.earnPerDollar === 1 ? '1 punto' : SWEET.earnPerDollar + ' puntos'} por cada $1 elegible.`;
     document.getElementById('srRate').textContent = `${SWEET.pointsPerDollar} puntos = $1 en postres. Los puntos de cada postre salen de su precio regular.`;
-    document.getElementById('srRules').innerHTML = SWEET.rules.map(r => `<li>${escAttr(r)}</li>`).join('');
+    document.getElementById('srRules').innerHTML = rewardsRulesHtml();
     const order = ['torta-vasca', 'cinnamon-rolls', 'cookies', 'cheesecake', 'tarta-vasca-8', 'mystery', 'sample'];
     const groupTitle = { 'torta-vasca': 'Mini Tartas Vascas', 'cinnamon-rolls': 'Cinnamon Rolls', cookies: 'Cookies', cheesecake: 'Cheesecake New York Style (8")', 'tarta-vasca-8': 'Tarta Vasca de 8"', mystery: 'Mystery Box', sample: 'Sample Box' };
     const html = order.map(catKey => {
@@ -4218,9 +4209,9 @@
       srPreset = pts(m.price);
       openSheet();
       srSyncUse();
-      showToast(srState.found ? `Añadimos ${qualifiedName(m)}. Usa tus puntos abajo.` : `Añadimos ${qualifiedName(m)}. Escribe tu apellido en Sweet Rewards para usar tus puntos.`, true, 4200);
+      showToast(srState.found ? `Añadimos ${qualifiedName(m)}. Usa tus puntos abajo.` : `Añadimos ${qualifiedName(m)}. Escribe tu apellido en Endulzao Rewards para usar tus puntos.`, true, 4200);
     });
-    // "Ver mis puntos" en la página de Sweet Rewards
+    // "Ver mis puntos" en la página de Endulzao Rewards
     const srMsg = document.getElementById('srMsg'), srBtn = document.getElementById('srBtn');
     srBtn.addEventListener('click', async () => {
       const tel = document.getElementById('srTel').value, ap = document.getElementById('srAp').value.trim();
@@ -4231,9 +4222,6 @@
       srMsg.textContent = r && r.ok ? srBalanceText(r) : (r && r.mensaje) || 'No pudimos revisar tus puntos ahora. Intenta en un rato.';
     });
     document.getElementById('srClose').addEventListener('click', backHome);
-    // enlace en el menú de pantalla completa (solo en la vista previa)
-    const list = document.querySelector('.ov-list');
-    if (list) { const li = document.createElement('li'); li.innerHTML = '<a class="ov-link" href="#sweet-rewards" data-nav="sweet-rewards">Sweet Rewards</a>'; list.appendChild(li); }
   }
 
   const openMenu = () => goView('menu');
@@ -4246,7 +4234,7 @@
   document.getElementById('menuClose').addEventListener('click', backHome);
   document.getElementById('pageBack').addEventListener('click', backHome);
   // null = otra ancla de la misma pantalla (p. ej. #terminos): no se cambia de pantalla
-  const viewFromHash = () => { const h = location.hash.slice(1); return h === 'menu' || h === 'custom' ? h : h === 'sweet-rewards' && SWEET.preview ? h : h === 'personalizados' ? 'custom' : PAGE_OF[h] ? PAGE_OF[h] : !h || HOME_ANCHORS.includes(h) ? 'home' : null; };
+  const viewFromHash = () => { const h = location.hash.slice(1); return h === 'menu' || h === 'custom' ? h : h === 'endulzao-rewards' || h === 'sweet-rewards' ? 'endulzao-rewards' : h === 'personalizados' ? 'custom' : PAGE_OF[h] ? PAGE_OF[h] : !h || HOME_ANCHORS.includes(h) ? 'home' : null; };
   const anchorFromHash = () => { const h = location.hash.slice(1); return (HOME_ANCHORS.includes(h) && h !== 'inicio') || (PAGE_OF[h] && PAGE_OF[h] !== h && h !== 'como-funciona') ? h : null; };
   window.addEventListener('popstate', e => {
     const view = viewFromHash();
@@ -4264,7 +4252,7 @@
     if (a.hasAttribute('data-order')) { e.preventDefault(); goOrder(); return; }
     if (id === 'order') { e.preventDefault(); openSheet(); return; }
     if (id === 'personalizados') { e.preventDefault(); openCustom(); return; }
-    if (id === 'sweet-rewards' && SWEET.preview) { e.preventDefault(); goView('sweet-rewards'); return; }
+    if (id === 'endulzao-rewards') { e.preventDefault(); goView('endulzao-rewards'); return; }
     if (id === 'menu' || id === 'custom') {
       e.preventDefault();
       if (id === 'menu' && a.dataset.tab) { activeFilter = a.dataset.tab; renderFilters(); }
@@ -4366,7 +4354,7 @@
   // (lista vacía o sin "anuncios" = se usan estos). El de la venta se escribe solo según las fechas.
   const ANUNCIOS = [
     'Crea tu Mix & Match y ahorra hasta $3 por pieza',
-    'Rewards: cada 3 compras de $20 o más, un postre gratis',
+    'Endulzao Rewards: 10 puntos por cada $1 en productos',
     PAGO.avisoTemporal ? '' : `Paga con ${payMethods()}`,   // con el número temporero, el aviso de pagos sale siempre (abajo)
     'Bizcochos y antojos personalizados con 7 días de anticipación',
   ];
@@ -4591,7 +4579,7 @@
       { q: '¿Hacen bizcochos y pedidos personalizados?', a: `¡Sí! Bizcochos, cupcakes, Sample Box o la idea que tengas en mente. Llena el <a href="#custom">formulario de antojo personalizado</a> con al menos ${TERMS.rushDays} días de anticipación y te enviamos la cotización por email. Para separar la fecha se pide un depósito del ${TERMS.deposit}%, que no es reembolsable, y el resto se paga 2 días (48 horas) antes de la entrega; si no llega a tiempo, el pedido se cancela y el depósito no se devuelve. Coordinamos delivery: en el área metro (ej. ${TERMS.metro.join(', ')}) no tiene costo adicional, y zonas como ${listY(TERMS.extra)} tienen un costo adicional.${mode === 'pause' ? ` Ahora mismo los pedidos están temporalmente cerrados: volvemos a aceptar solicitudes el ${dayMonth(SALE.opens)}.` : ''}` },
       { q: '¿Qué hago si tengo alergias?', a: `En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos. Si tienes dudas sobre un producto, <a href="https://wa.me/${CONTACT.whatsappDigits}" target="_blank" rel="noopener">escríbenos</a> antes de ordenar.` },
       { q: '¿Qué son el Mix & Match, la Mystery Box y la Sample Box?', a: `<b>Mix &amp; Match:</b> una caja de ${BUILDER_MIN} a ${BUILDER_MAX} piezas que combinas a tu manera con mini tartas vascas, cinnamon rolls y cookies; mientras más piezas, menos pagas por cada una (hasta $${most} menos por pieza). <b>Mystery Box:</b> tú escoges la caja y Endulzao escoge los postres por ti. <b>Sample Box:</b> minis para fiestas y actividades; escoges el tamaño (${listO(SAMPLE_SIZES.map(m => String(m.size)))} minis) y cuántos de cada uno. Cada una tiene su pestaña en el <a href="#menu">menú</a>.` },
-      { q: '¿Cómo funcionan los Rewards?', a: `Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Llevamos la cuenta con tu número de teléfono y te avisamos por WhatsApp cuántas compras te faltan.` },
+      { q: '¿Cómo funciona Endulzao Rewards?', a: `Acumulas ${REWARDS.earnPerDollar} puntos por cada $1 en productos, después de descuentos (los cargos de pick-up y de delivery no acumulan puntos). Cada ${REWARDS.pointsPerDollar} puntos equivalen a $1 en productos. Los puntos se acreditan cuando el pedido está pagado y entregado. Consulta tu balance con tu teléfono y apellido en <a href="#endulzao-rewards">Endulzao Rewards</a> y úsalo al hacer tu pedido. <a href="#terminos">Ver términos</a>.` },
       { q: '¿Puedo cambiar o cancelar mi pedido? ¿Hacen reembolsos?', a: `El pago de los pedidos de las ventas no es reembolsable. En los pedidos personalizados puedes pedir cambios mientras sea una cotización; si el precio cambia, te avisamos. Cuando apruebas y das el depósito del ${TERMS.deposit}% (no reembolsable), ya no se aceptan cambios. Si Endulzao es quien cancela tu pedido, te devolvemos todo lo que hayas pagado, incluido el depósito. <a href="#terminos" class="terms-link">Ver términos</a>` },
       { q: '¿Cómo guardo mis postres y cuánto duran?', a: '', draft: true },
     ];
@@ -4632,7 +4620,7 @@
   document.querySelectorAll('[data-photo]').forEach(el => { el.innerHTML = pic(el.dataset.photo, { sizes: el.dataset.sizes || '100vw', alt: el.dataset.alt }); });
   document.querySelectorAll('[data-rush]').forEach(el => { el.textContent = TERMS.rushDays; });
   document.querySelectorAll('[data-pickup-places]').forEach(el => { el.textContent = listO(PICKUP.map(g => g.place)); });
-  document.getElementById('rewardShort').textContent = `Cada ${REWARD.every} compras de $${REWARD.min} o más, un postre gratis.`;
+  document.getElementById('rewardShort').innerHTML = `${REWARDS.earnPerDollar} puntos por cada $1 en productos; ${REWARDS.pointsPerDollar} puntos equivalen a $1. <a href="#endulzao-rewards">Ver mis puntos</a>`;
   document.getElementById('customSteps').innerHTML = `
     <li><span><b>Cuéntanos tu idea</b> con al menos ${TERMS.rushDays} días de anticipación.</span></li>
     <li><span><b>Te enviamos la cotización</b> por email.</span></li>
