@@ -2790,44 +2790,31 @@
   document.getElementById('termsBody').innerHTML = `
     <div>
     <div class="terms-block"><h4>Pedidos de las ventas</h4><ul>
-      <li>Todo pedido se paga <b>completo por adelantado</b> por ${payDest()}. Después de enviar tu pedido por WhatsApp, manda la evidencia del pago en el mismo chat. <b>El pedido se confirma cuando recibimos el pago</b>, sin excepciones.</li>
+      <li>Se paga <b>completo por adelantado</b> por ${payDest()}. Manda la evidencia del pago en el mismo chat de WhatsApp de tu pedido; <b>el pedido se confirma cuando recibimos el pago</b>. Ese pago <b>no es reembolsable</b>.</li>
       ${feePlaces.map(g => `<li>Pick-up en <b>${g.place}</b>: <b>cargo de $${g.fee}</b>${g.freeFrom ? ` en pedidos de menos de $${g.freeFrom} (la suma de los productos${promo ? ', antes del descuento de preorden' : ''}). Desde $${g.freeFrom}, el pick-up ahí es gratis` : ' que se suma al total'}.</li>`).join('')}
       ${promo ? `<li>Preórdenes de la ${SALE.name}: <b>$${SALE.preorder.discount} de descuento en el total del pedido</b>, una vez por pedido, solo para pedidos enviados durante las preórdenes (${PRE.from ? rangeText(PRE.from, preorderEnd()) : 'hasta el ' + dayMonth(preorderEnd())} a las 11:59 p.m., hora de Puerto Rico).</li>` : ''}
       ${pauseRange() && ['soon', 'preorder', 'pause'].indexOf(mode) >= 0 ? `<li>${capFirst(pauseRange())} <b>no se aceptan pedidos</b>, ni del menú ni personalizados. Volvemos a aceptar órdenes el ${dayMonth(SALE.opens)}.</li>` : ''}
       ${['soon', 'open'].indexOf(mode) >= 0 ? `<li>Pedidos de la ${SALE.name}: ${rangeText(SALE.opens, SALE.orderBy)}, hasta las 11:59 p.m. del ${longDay(SALE.orderBy)} (hora de Puerto Rico).${SALE.deadlineNote ? ` <b>${SALE.deadlineNote}</b>` : ''}</li>` : ''}
-      <li><b>Importante sobre el recogido:</b> ${PICKUP_POLICY}</li></ul></div>
-    <div class="terms-block"><h4>Pedidos personalizados y depósito</h4><ul>
-      <li>Para confirmar y separar la fecha de un pedido personalizado se requiere un <b>depósito del ${TERMS.deposit}%</b>.</li>
-      <li>El otro ${100 - TERMS.deposit}% se paga <b>2 días (48 horas) antes de la entrega</b>, porque ahí empezamos a preparar tu pedido. Si no recibimos ese pago a tiempo, el pedido se cancela y el depósito no se devuelve.</li>
-      <li>El depósito <b>no es reembolsable</b>.</li></ul></div>
-    <div class="terms-block"><h4>Anticipación</h4><ul>
-      <li>Todo pedido personalizado se pide con al menos <b>${TERMS.rushDays} días</b> de anticipación; la página no deja escoger una fecha más cercana. ¿Es urgente? Escríbenos por WhatsApp y vemos si se puede.</li></ul></div>
-    <div class="terms-block"><h4>Pick-up y delivery</h4><ul>
-      <li>Los puntos de pick-up y delivery se acuerdan entre el cliente y Endulzao.</li>
-      <li><b>Área metro</b> (ej. ${TERMS.metro.join(', ')}, etc.): sin costo adicional.</li>
-      <li>Zonas como ${listY(TERMS.extra)}: conllevan <b>costo adicional</b>.</li>
-      <li>¿Tu zona no aparece? Escríbenos y te confirmamos.</li></ul></div>
+      <li><b>Recogido:</b> si no llegas en tu turno, recoges en la próxima parada. Si tampoco llegas a la última (Caguas), coordinamos el recogido en Plaza del Sol más tarde ese día o al siguiente, según la disponibilidad de Endulzao.</li></ul></div>
+    <div class="terms-block"><h4>Pedidos personalizados</h4><ul>
+      <li>Se piden con al menos <b>${TERMS.rushDays} días</b> de anticipación (la página no deja escoger una fecha más cercana). ¿Es urgente? Escríbenos por WhatsApp.</li>
+      <li>Mientras sea una cotización y no hayas dado depósito, puedes pedir cambios; si el precio cambia, te avisamos.</li>
+      <li>Para separar la fecha das un <b>depósito del ${TERMS.deposit}%, no reembolsable</b>. Desde ahí <b>ya no se aceptan cambios</b>.</li>
+      <li>El otro ${100 - TERMS.deposit}% se paga <b>48 horas antes de la entrega</b>. Si no llega a tiempo, el pedido se cancela y el depósito no se devuelve.</li>
+      <li>Si Endulzao cancela, te devolvemos todo lo pagado, incluido el depósito.</li>
+      <li>Pick-up y delivery se acuerdan con Endulzao: área metro (ej. ${TERMS.metro.join(', ')}) sin costo adicional; ${listY(TERMS.extra)}, con <b>costo adicional</b>. ¿Otra zona? Escríbenos.</li></ul></div>
     </div><div>
-    <div class="terms-block"><h4>Cambios, cancelaciones y reembolsos</h4><ul>
-      <li>El pago de los pedidos de las ventas <b>no es reembolsable</b>.</li>
-      <li>Los pedidos personalizados se piden con al menos ${TERMS.rushDays} días de anticipación. Mientras sea una cotización y no hayas dado depósito, puedes pedir cambios; si el precio cambia, te avisamos.</li>
-      <li>Cuando apruebas la cotización y das el depósito del ${TERMS.deposit}% (no reembolsable), <b>ya no se aceptan cambios</b>.</li>
-      <li>Si Endulzao es quien cancela tu pedido, te devolvemos todo lo que hayas pagado, incluido el depósito.</li></ul></div>
     <div class="terms-block"><h4>Responsabilidad</h4><ul>
-      <li>Una vez el producto se entrega al cliente, Endulzao no se hace responsable.</li></ul></div>
+      <li>Una vez entregado el producto, Endulzao no se hace responsable.</li></ul></div>
     <div class="terms-block"><h4>Alergias</h4><ul>
-      <li>En cada pedido te preguntamos si tienes alguna alergia, para evitar esos ingredientes al preparar tu orden. Avísanos antes de confirmar.</li>
-      <li>Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y los hacemos en una cocina donde también se usan nueces, así que puede haber contacto cruzado. No podemos garantizar que un postre esté libre de alérgenos.</li></ul></div>
+      <li>En cada pedido te preguntamos por alergias para evitar esos ingredientes. Aun así, nuestros postres llevan trigo (gluten), leche y huevo, y en la cocina se usan nueces: puede haber contacto cruzado y <b>no garantizamos que un postre esté libre de alérgenos</b>.</li></ul></div>
     <div class="terms-block"><h4>Rewards</h4><ul>
-      <li>Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}.</li>
-      <li>Llevamos la cuenta con tu número de teléfono; una compra cuenta cuando Endulzao la confirma.</li>
-      <li>Te avisamos por WhatsApp cuántas compras te faltan y te lo aplicamos nosotros en tu próximo pedido.</li></ul></div>
+      <li>Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Llevamos la cuenta con tu teléfono cuando Endulzao confirma la compra, te avisamos por WhatsApp y te lo aplicamos en tu próximo pedido.</li></ul></div>
     <div class="terms-block"><h4>Privacidad</h4><ul>
-      <li>Para preparar tu pedido usamos solo lo que escribes: nombre, teléfono, alergias, notas y lo que ordenas. Al confirmar, el pedido se anota en el registro privado de pedidos de Endulzao y nos lo envías por WhatsApp; las solicitudes personalizadas se anotan en ese mismo registro y nos llegan por email.</li>
-      <li>Usamos tus datos para preparar tu pedido, confirmarlo contigo y llevar la cuenta de tus Rewards.</li>
-      <li>Esta página no pide tarjetas ni datos de pago: el pago se hace por ${payMethods()}. Tu pedido en proceso se guarda solo en tu teléfono o computadora por unos días, para que no lo pierdas si sales de la página; lo que escribes (nombre, teléfono, email), solo hasta que cierres la página.</li>
-      <li>No vendemos ni compartimos tus datos con nadie. Guardamos tus pedidos para llevar la cuenta de tus Rewards; si quieres que los borremos, escríbenos y los borramos.</li>
-      <li>Contamos las visitas a la página con GoatCounter, que no te identifica. ¿Preguntas sobre tus datos? Escríbenos.</li></ul></div>
+      <li>Usamos solo lo que escribes (nombre, teléfono, alergias, notas y tu pedido) para preparar tu pedido, confirmarlo contigo y llevar tus Rewards. Se anota en el registro privado de pedidos de Endulzao; los pedidos nos llegan por WhatsApp y las solicitudes personalizadas, por email.</li>
+      <li>La página no pide tarjetas ni datos de pago. Tu pedido en proceso se guarda en tu teléfono o computadora por unos días; tus datos de contacto, solo hasta que cierres la página.</li>
+      <li>No vendemos ni compartimos tus datos. Si quieres que borremos tus pedidos, escríbenos.</li>
+      <li>Contamos las visitas con GoatCounter, que no te identifica.</li></ul></div>
     </div>`;
   }
   renderTerms();
