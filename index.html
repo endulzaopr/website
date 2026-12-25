@@ -1280,6 +1280,22 @@
   body, html[data-fondo] body { background: var(--paper-texture), linear-gradient(var(--ivory), var(--ivory)); background-color: var(--ivory); }
   html.al-final body, html.al-final[data-fondo] body { background-color: transparent; }
 
+  /* ---- CELULAR CON EL ORDEN DE LA COMPUTADORA (Gabriel, 2026-12-25). En la computadora cada producto del menú tiene
+     su foto chica al lado del nombre y las 4 pestañas se ven completas. En el celular la foto ocupaba toda la pantalla
+     (la página quedaba larguísima) y las pestañas se cortaban (Sample Box no se veía). Solo cambia en pantallas de menos
+     de 720 px: la computadora queda igual. Las fotos no se estiran: se recortan en cuadrado, como en la computadora. */
+  @media (max-width: 719px) {
+    .menu-cat-head.has-photo { grid-template-columns: clamp(104px, 31vw, 150px) minmax(0, 1fr); gap: 16px; align-items: center; }
+    .menu-cat-head.has-photo .cat-photo { aspect-ratio: 1; }
+    .menu-cat-head.has-photo h3, .menu-cat-head.has-photo h3.long { font-size: clamp(19px, 5vw, 23px); }
+    .menu-cat-head.has-photo .cat-desc { font-size: 14px; line-height: 1.45; margin-top: 6px; }
+    .menu-cat-head.has-photo .cat-sub { font-size: 13px; margin-top: 6px; }
+    .menu-tabs, .menu-tabs.more-left, .menu-tabs.more-right, .menu-tabs.more-left.more-right {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; overflow: visible; -webkit-mask-image: none; mask-image: none;
+    }
+    .menu-tabs .pill-btn { white-space: normal; text-align: center; padding: 6px 8px; min-height: 44px; }
+  }
+
   /* ---- FIRMA (para todos; ?firma=0 la apaga): el batidor escribe "Endulzarte." */
   html[data-firma="1"] #heroTitle .sig-a:not(.firma-on) { visibility: hidden; }
   .hero-sig .sig-a.firma-on { line-height: 0; padding-right: 0; width: 100%; }
@@ -2386,7 +2402,7 @@
     const photo = CAT_PHOTO[cat.key];
     return `
       <div class="menu-cat-head${photo ? ' has-photo' : ''}">
-        ${photo ? `<div class="cat-photo">${pic(photo, { sizes: '(min-width: 720px) 220px, calc(100vw - 80px)' })}</div>` : ''}
+        ${photo ? `<div class="cat-photo">${pic(photo, { sizes: '(min-width: 720px) 220px, 150px' })}</div>` : ''}
         <div class="cat-text">
           <h3>${cat.title}</h3>
           <p class="cat-desc">${cat.desc}</p>
@@ -2476,7 +2492,7 @@
     const photo = CAT_PHOTO[cat.key];
     panel.innerHTML = `
       <div class="menu-cat-head${photo ? ' has-photo' : ''}">
-        ${photo ? `<div class="cat-photo">${pic(photo, { sizes: '(min-width: 720px) 220px, calc(100vw - 80px)' })}</div>` : ''}
+        ${photo ? `<div class="cat-photo">${pic(photo, { sizes: '(min-width: 720px) 220px, 150px' })}</div>` : ''}
         <div class="cat-text">
           <h3 class="${cat.title.length > 20 ? 'long' : ''}">${cat.title}${cat.titleTag ? ` <span class="tag-sm tag-new cat-tag">${cat.titleTag}</span>` : ''}</h3>
           ${cat.desc ? `<p class="cat-desc">${cat.desc}</p>` : ''}
