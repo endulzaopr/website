@@ -1134,7 +1134,7 @@
      Misma franja clara que el encabezado, letra oscura en mayúsculas y negrita, separadores de línea fina,
      y los avisos corren de derecha a izquierda (tocar o pasar el ratón la pausa). Textos iguales a los de ahora. */
   html[data-anuncio="1"] .announce {
-    background: var(--ivory); color: var(--espresso);
+    background: transparent; color: var(--espresso);   /* el mismo pergamino de la página se ve a través (Gabriel, 2026-12-25) */
     font: 700 11px/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase;
     /* sin línea abajo (Gabriel, 2026-12-24): el anuncio y el encabezado comparten el mismo papel, sin costura */
   }
@@ -1263,11 +1263,16 @@
   a.ov-off { opacity: 0.45; cursor: pointer; }
   a.ov-off:hover, a.ov-off:focus-visible { opacity: 0.7; color: #fbf3e6; }
 
-  /* ---- PIE DE PÁGINA HASTA ABAJO (Gabriel, 2026-12-24): al llegar al final de la página, y con el menú abierto,
-     lo que se ve debajo de la página (la zona de la barra de Safari, el rebote al bajar) es del color del pie,
-     no crema. Arriba de la página sigue crema. */
-  html.pie-oscuro { background-color: var(--espresso) !important; }
-  html.ov-open { background-color: #34221b !important; }
+  /* ---- PIE DE PÁGINA HASTA ABAJO EN SAFARI (Gabriel, 2026-12-24/25).
+     Causa: lo que Safari pinta debajo del final de la página (detrás de su barra de abajo, en el rebote y en la franja
+     del iPhone) no es el pie: es el fondo de <html>, que era crema. El papel lo lleva <body>, así que <html> puede ser
+     del color del pie siempre: debajo del pie todo sigue café, sin depender del scroll ni de la altura de la pantalla.
+     Arriba, una franja de papel fuera de la página (por encima del borde de arriba, donde no se llega con el scroll)
+     tapa ese café cuando se estira la página hacia abajo en el rebote. */
+  html, html[data-fondo] { background-color: var(--espresso); }
+  html.ov-open { background-color: #34221b; }
+  body { position: relative; }
+  body::after { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--paper-texture), var(--ivory); pointer-events: none; }
 </style>
 <meta name="description" content="Repostería en Puerto Rico: mini tartas vascas, cinnamon rolls, cookies y cheesecakes hechos desde cero. Ordena en línea, paga por ATH Móvil y recoge en tu turno de pick-up.">
 <link rel="canonical" href="https://endulzaopr.github.io/website/">
@@ -3688,16 +3693,6 @@
   }
   const openCustom = () => goView('custom');
 
-  // pie de página hasta abajo: en la mitad de abajo de la página el fondo de afuera toma el color del pie
-  (function pieHastaAbajo() {
-    const root = document.documentElement;
-    let pend = false;
-    const set = () => { pend = false; const h = root.scrollHeight, v = window.innerHeight; root.classList.toggle('pie-oscuro', window.scrollY + v > h - (h - v) / 2 - 1 || h <= v + 2); };
-    const ask = () => { if (!pend) { pend = true; requestAnimationFrame(set); } };
-    ['scroll', 'resize', 'hashchange', 'popstate', 'load'].forEach(ev => window.addEventListener(ev, ask, { passive: true }));
-    document.addEventListener('click', () => setTimeout(ask, 60));
-    ask();
-  })();
   const openMenu = () => goView('menu');
   function backHome() {
     // si llegó desde la portada, "Volver" es igual que el botón de atrás; si entró directo a #menu, lo llevamos a la portada
