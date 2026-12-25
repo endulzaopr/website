@@ -3762,7 +3762,8 @@
       strokes.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p._L = L; });
       const plan = D.segs.map(s => ({ ...s, L: Math.max(len(s.p), 0.01) }));
       const weight = s => s.k === 'down' ? s.L : s.k === 'trace' ? s.L / 2.2 : 6 + s.L / 3;
-      const WRITE = 1850, ENTER = 300, HOP = 200, DIP = 200, SPARK = 600, LEAVE = 380;
+      const SLOW = Math.min(20, Math.max(1, Number(q.get('lento')) || 1));   // &lento=6 la pone 6 veces más lenta, para revisarla
+      const WRITE = 1850 * SLOW, ENTER = 300 * SLOW, HOP = 200 * SLOW, DIP = 200 * SLOW, SPARK = 600 * SLOW, LEAVE = 380 * SLOW;
       const totalW = plan.reduce((a, s) => a + weight(s), 0);
       let t0 = 0; plan.forEach(s => { s.t0 = t0; s.dt = weight(s) / totalW * WRITE; t0 += s.dt; });
       const start = plan[0].p[0], last = plan[plan.length - 1].p.slice(-1)[0];
