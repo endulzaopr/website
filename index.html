@@ -446,6 +446,7 @@
   .terms-block h4 { margin: 0 0 6px; font: 600 14.5px/1.3 var(--body); color: var(--ink); letter-spacing: 0; }
   .terms-block ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
   .terms-block li + li { margin-top: 4px; }
+  .terms-p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
   .terms-link { color: var(--brand); font-weight: 600; }
   .reward-card { display: flex; flex-direction: column; gap: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 16px; margin: 18px 0 0; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
   .reward-card b { color: var(--ink); font-size: 15px; }
@@ -2787,33 +2788,36 @@
 
   function renderTerms() {
   const mode = saleMode(), promo = promoAhead();
+  // Texto de Gabriel (2026-12-24), tal cual. Las tres líneas con ${...} de en medio solo salen mientras hay una venta (preórdenes, pausa, fechas).
   document.getElementById('termsBody').innerHTML = `
     <div>
-    <div class="terms-block"><h4>Pedidos de las ventas</h4><ul>
-      <li>Se paga <b>completo por adelantado</b> por ${payDest()}. Manda la evidencia del pago en el mismo chat de WhatsApp de tu pedido; <b>el pedido se confirma cuando recibimos el pago</b>. Ese pago <b>no es reembolsable</b>.</li>
-      ${feePlaces.map(g => `<li>Pick-up en <b>${g.place}</b>: <b>cargo de $${g.fee}</b>${g.freeFrom ? ` en pedidos de menos de $${g.freeFrom} (la suma de los productos${promo ? ', antes del descuento de preorden' : ''}). Desde $${g.freeFrom}, el pick-up ahí es gratis` : ' que se suma al total'}.</li>`).join('')}
+    <div class="terms-block"><h4>Ventas</h4><ul>
+      <li><b>Pago:</b> completo y por adelantado por ATH Móvil al 787-202-5461 (Gabriel Rivera). Envía la evidencia en el chat de WhatsApp de tu pedido; este se confirma al recibir el pago.</li>
+      <li><b>Reembolso:</b> el pago no es reembolsable. Si Endulzao cancela la venta, devolvemos todo lo pagado.</li>
+      <li><b>Pick-up en Shops at Caguas (Las Catalinas):</b> $3 en pedidos menores de $30 en productos; gratis desde $30.</li>
       ${promo ? `<li>Preórdenes de la ${SALE.name}: <b>$${SALE.preorder.discount} de descuento en el total del pedido</b>, una vez por pedido, solo para pedidos enviados durante las preórdenes (${PRE.from ? rangeText(PRE.from, preorderEnd()) : 'hasta el ' + dayMonth(preorderEnd())} a las 11:59 p.m., hora de Puerto Rico).</li>` : ''}
       ${pauseRange() && ['soon', 'preorder', 'pause'].indexOf(mode) >= 0 ? `<li>${capFirst(pauseRange())} <b>no se aceptan pedidos</b>, ni del menú ni personalizados. Volvemos a aceptar órdenes el ${dayMonth(SALE.opens)}.</li>` : ''}
       ${['soon', 'open'].indexOf(mode) >= 0 ? `<li>Pedidos de la ${SALE.name}: ${rangeText(SALE.opens, SALE.orderBy)}, hasta las 11:59 p.m. del ${longDay(SALE.orderBy)} (hora de Puerto Rico).${SALE.deadlineNote ? ` <b>${SALE.deadlineNote}</b>` : ''}</li>` : ''}
-      <li><b>Recogido:</b> si no llegas en tu turno, recoges en la próxima parada. Si tampoco llegas a la última (Caguas), coordinamos el recogido en Plaza del Sol más tarde ese día o al siguiente, según la disponibilidad de Endulzao.</li></ul></div>
+      <li><b>Turnos:</b> si no llegas al tuyo, recoges en la próxima parada. Si tampoco llegas a la última (Caguas), coordinamos el recogido en Plaza del Sol ese día más tarde o al siguiente, según nuestra disponibilidad.</li></ul></div>
     <div class="terms-block"><h4>Pedidos personalizados</h4><ul>
-      <li>Se piden con al menos <b>${TERMS.rushDays} días</b> de anticipación (la página no deja escoger una fecha más cercana). ¿Es urgente? Escríbenos por WhatsApp.</li>
-      <li>Mientras sea una cotización y no hayas dado depósito, puedes pedir cambios; si el precio cambia, te avisamos.</li>
-      <li>Para separar la fecha das un <b>depósito del ${TERMS.deposit}%, no reembolsable</b>. Desde ahí <b>ya no se aceptan cambios</b>.</li>
-      <li>El otro ${100 - TERMS.deposit}% se paga <b>48 horas antes de la entrega</b>. Si no llega a tiempo, el pedido se cancela y el depósito no se devuelve.</li>
-      <li>Si Endulzao cancela, te devolvemos todo lo pagado, incluido el depósito.</li>
-      <li>Pick-up y delivery se acuerdan con Endulzao: área metro (ej. ${TERMS.metro.join(', ')}) sin costo adicional; ${listY(TERMS.extra)}, con <b>costo adicional</b>. ¿Otra zona? Escríbenos.</li></ul></div>
+      <li><b>Anticipación:</b> mínimo 7 días (la página no permite fechas más cercanas). Si es urgente, escríbenos por WhatsApp.</li>
+      <li><b>Cambios:</b> permitidos durante la cotización, antes del depósito. Si el precio cambia, te avisamos.</li>
+      <li><b>Depósito:</b> 50% no reembolsable para separar la fecha. Desde entonces no se aceptan cambios.</li>
+      <li><b>Balance:</b> el otro 50% se paga 48 horas antes de la entrega. Si no se recibe a tiempo, el pedido se cancela y el depósito no se devuelve.</li>
+      <li><b>Cancelación por Endulzao:</b> devolvemos todo lo pagado, incluido el depósito.</li>
+      <li><b>Pick-up o delivery:</b> se acuerda con Endulzao. Área metro (ej. Guaynabo, Bayamón, San Juan) sin costo adicional; Caguas, Aguas Buenas, Cidra y Cayey con costo adicional. Para otras zonas, escríbenos.</li></ul></div>
     </div><div>
-    <div class="terms-block"><h4>Responsabilidad</h4><ul>
-      <li>Una vez entregado el producto, Endulzao no se hace responsable.</li></ul></div>
-    <div class="terms-block"><h4>Alergias</h4><ul>
-      <li>En cada pedido te preguntamos por alergias para evitar esos ingredientes. Aun así, nuestros postres llevan trigo (gluten), leche y huevo, y en la cocina se usan nueces: puede haber contacto cruzado y <b>no garantizamos que un postre esté libre de alérgenos</b>.</li></ul></div>
-    <div class="terms-block"><h4>Rewards</h4><ul>
-      <li>Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Llevamos la cuenta con tu teléfono cuando Endulzao confirma la compra, te avisamos por WhatsApp y te lo aplicamos en tu próximo pedido.</li></ul></div>
+    <div class="terms-block"><h4>Responsabilidad</h4>
+      <p class="terms-p">Una vez entregado el producto terminado y en buen estado, Endulzao no se hace responsable del mismo.</p></div>
+    <div class="terms-block"><h4>Alergias</h4>
+      <p class="terms-p">Preguntamos por alergias en cada pedido para evitar esos ingredientes. Aun así, nuestros postres contienen trigo (gluten), leche y huevo, y usamos nueces en la cocina. Puede haber contacto cruzado; no garantizamos productos libres de alérgenos.</p></div>
+    <div class="terms-block"><h4>Rewards</h4>
+      <p class="terms-p">Por cada 3 compras de $20 o más recibes gratis una mini tarta vasca, un cinnamon roll o una cookie (no incluye postres de 6" y 8" ni la Sample Box). Registramos cada compra confirmada con tu teléfono, te avisamos por WhatsApp y aplicamos el premio en tu próximo pedido.</p></div>
     <div class="terms-block"><h4>Privacidad</h4><ul>
-      <li>Usamos solo lo que escribes (nombre, teléfono, alergias, notas y tu pedido) para preparar tu pedido, confirmarlo contigo y llevar tus Rewards. Se anota en el registro privado de pedidos de Endulzao; los pedidos nos llegan por WhatsApp y las solicitudes personalizadas, por email.</li>
-      <li>La página no pide tarjetas ni datos de pago. Tu pedido en proceso se guarda en tu teléfono o computadora por unos días; tus datos de contacto, solo hasta que cierres la página.</li>
-      <li>No vendemos ni compartimos tus datos. Si quieres que borremos tus pedidos, escríbenos.</li>
+      <li>Usamos solo lo que escribes (nombre, teléfono, alergias, notas y pedido) para preparar y confirmar tu pedido y administrar tus Rewards.</li>
+      <li>Se anota en el registro privado de pedidos de Endulzao. Los pedidos llegan por WhatsApp; las solicitudes personalizadas, por email.</li>
+      <li>La página no pide tarjetas ni datos de pago. Tu pedido en proceso se guarda en tu dispositivo por unos días; tus datos de contacto, solo hasta cerrar la página.</li>
+      <li>No vendemos ni compartimos tus datos. Para borrar tus pedidos, escríbenos.</li>
       <li>Contamos las visitas con GoatCounter, que no te identifica.</li></ul></div>
     </div>`;
   }
