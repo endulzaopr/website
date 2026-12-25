@@ -1273,6 +1273,12 @@
   html.ov-open { background-color: #34221b; }
   body { position: relative; }
   body::after { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--paper-texture), var(--ivory); pointer-events: none; }
+  /* Segunda vuelta (2026-12-25): en el iPhone seguía crema. Causa: Safari (WebKit) no usa solo el fondo de <html> para lo
+     que pinta debajo de la página y detrás de su barra de abajo: le pone encima el COLOR de fondo de <body> (que era crema).
+     Ahora el crema del papel va como capa de imagen (se ve igual) y el color de <body> se vuelve transparente cuando el pie
+     está a la vista: ahí Safari solo ve el café de <html>. Arriba y en medio de la página no cambia nada. */
+  body, html[data-fondo] body { background: var(--paper-texture), linear-gradient(var(--ivory), var(--ivory)); background-color: var(--ivory); }
+  html.al-final body, html.al-final[data-fondo] body { background-color: transparent; }
 
   /* ---- FIRMA (para todos; ?firma=0 la apaga): el batidor escribe "Endulzarte." */
   html[data-firma="1"] #heroTitle .sig-a:not(.firma-on) { visibility: hidden; }
@@ -3698,6 +3704,13 @@
     showView(view, anchor, same);
   }
   const openCustom = () => goView('custom');
+
+  // ---- pie café hasta abajo en Safari: mientras el pie se ve, <body> no tiene color propio (ver la nota en el CSS)
+  (function () {
+    const foot = document.getElementById('siteFooter');
+    if (!foot || !('IntersectionObserver' in window)) { document.documentElement.classList.add('al-final'); return; }
+    new IntersectionObserver(es => { document.documentElement.classList.toggle('al-final', es[0].isIntersecting); }).observe(foot);
+  })();
 
   // ---- FIRMA (publicada para todos, Gabriel 2026-12-25 "Publícala"; ?firma=0 la apaga): el batidor sale del logo, escribe "Endulzarte." y regresa a su sitio (Gabriel, 2026-12-25, v2).
   // La palabra es el contorno real de Luxurious Script y se descubre letra por letra (E, n, d, u, l, z, a, r, t, e) siguiendo el trazo,
