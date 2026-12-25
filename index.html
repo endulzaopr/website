@@ -1279,6 +1279,7 @@
      está a la vista: ahí Safari solo ve el café de <html>. Arriba y en medio de la página no cambia nada. */
   body, html[data-fondo] body { background: var(--paper-texture), linear-gradient(var(--ivory), var(--ivory)); background-color: var(--ivory); }
   html.al-final body, html.al-final[data-fondo] body { background-color: transparent; }
+  html.al-final .site-footer { outline: 8px solid red; outline-offset: -8px; }
 
   /* ---- FIRMA (para todos; ?firma=0 la apaga): el batidor escribe "Endulzarte." */
   html[data-firma="1"] #heroTitle .sig-a:not(.firma-on) { visibility: hidden; }
