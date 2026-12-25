@@ -1265,6 +1265,8 @@
   /* ---- PIE DE PÁGINA HASTA ABAJO (Gabriel, 2026-12-24): al llegar al final de la página, y con el menú abierto,
      lo que se ve debajo de la página (la zona de la barra de Safari, el rebote al bajar) es del color del pie,
      no crema. Arriba de la página sigue crema. */
+  html.pie-oscuro::after { content:'PIE OSCURO'; position:fixed; top:120px; left:0; z-index:9999; background:red; color:#fff; padding:6px; font:700 16px sans-serif; }
+  html.ov-open::after { content:'OV OPEN'; position:fixed; top:160px; left:0; z-index:9999; background:blue; color:#fff; padding:6px; }
   html.pie-oscuro { background-color: var(--espresso) !important; }
   html.ov-open { background-color: #34221b !important; }
 </style>
