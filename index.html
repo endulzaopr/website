@@ -3735,6 +3735,8 @@
       svg.appendChild(defs);
       const word = el('path', { d: D.word, fill: 'currentColor', mask: `url(#${id}m)` });
       svg.appendChild(word);
+      const full = el('path', { d: D.word, fill: 'currentColor', opacity: 0 });   // la palabra entera, para cerrar sin brinco las puntitas que el trazo no tapa
+      svg.appendChild(full);
       const [dx, dy] = D.dotC;
       const dot = el('g', { opacity: 0 }, [el('path', { d: D.dot, fill: 'currentColor' })]);
       svg.appendChild(dot);
@@ -3751,7 +3753,7 @@
       host.classList.add('firma-on');
       root.removeAttribute('data-firma');
 
-      const finish = () => { word.removeAttribute('mask'); dot.setAttribute('opacity', 1); whisk.remove(); spark.remove(); };
+      const finish = () => { word.removeAttribute('mask'); full.remove(); dot.setAttribute('opacity', 1); whisk.remove(); spark.remove(); };
       let seen = false; try { seen = sessionStorage.getItem('endulzao-firma') === '1'; } catch (e) { /* nada */ }
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce || (seen && q.get('repetir') !== '1') || location.hash.length > 1) return finish();
@@ -3807,16 +3809,18 @@
         const v = w - WRITE;
         if (v < HOP) {   // va al punto final
           const u = ease(v / HOP);
+          whisk.setAttribute('opacity', 1); full.setAttribute('opacity', u.toFixed(2));
           place(last[0] + (dx - last[0]) * u, last[1] + (dy - last[1]) * u, rot + (-24 - rot) * u, Math.sin(Math.PI * u) * D.sw * 1.6);
           return requestAnimationFrame(frame);
         }
         if (v < HOP + DIP) {   // toca el papel y deja el punto
           const u = (v - HOP) / DIP;
+          whisk.setAttribute('opacity', 1); full.setAttribute('opacity', 1);
           place(dx, dy + Math.sin(Math.PI * u) * D.sw * 0.35, -24);
           if (u > 0.45) { const k = out(Math.min(1, (u - 0.45) / 0.55)); dot.setAttribute('opacity', 1); dot.setAttribute('transform', `translate(${dx} ${dy}) scale(${k.toFixed(3)}) translate(${-dx} ${-dy})`); }
           return requestAnimationFrame(frame);
         }
-        dot.removeAttribute('transform'); dot.setAttribute('opacity', 1);
+        dot.removeAttribute('transform'); dot.setAttribute('opacity', 1); full.setAttribute('opacity', 1);
         const z = v - HOP - DIP;
         if (z < Math.max(SPARK, LEAVE)) {   // el destello chiquito y el batidor se va
           const us = Math.min(1, z / SPARK), k = Math.sin(Math.PI * us);
