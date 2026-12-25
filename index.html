@@ -1280,47 +1280,29 @@
   body, html[data-fondo] body { background: var(--paper-texture), linear-gradient(var(--ivory), var(--ivory)); background-color: var(--ivory); }
   html.al-final body, html.al-final[data-fondo] body { background-color: transparent; }
 
-  /* ---- ENDULZAO REWARDS ---- */
+  /* ---- ENDULZAO REWARDS: usa los mismos estilos de la página (pasos de "Cómo ordenar", filas y tarjetas del menú,
+     tarjeta de Términos). Aquí solo quedan los espacios propios de la sección. (Gabriel, 2026-12-25) ---- */
   .sr-intro { padding: 26px 0 8px; max-width: 640px; }
-  .sr-lead { font-size: 17px; line-height: 1.6; color: var(--ink-soft); margin: 14px 0 22px; }
+  .sr-lead { margin: 14px 0 26px; }
   .sr-cta { min-width: 260px; }
   .sr-cta-note { font-size: 13.5px; color: var(--ink-soft); margin: 10px 0 0; }
-  .sr-steps { list-style: none; margin: 40px 0 0; padding: 26px 0; display: grid; gap: 22px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-  .sr-steps li { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: center; }
-  .sr-steps .sr-ic { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; background: color-mix(in srgb, var(--brand) 8%, transparent); display: grid; place-items: center; }
-  .sr-steps svg { width: 22px; height: 22px; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-  .sr-steps b { font: 600 13px/1.3 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
-  .sr-steps li > span:last-child { font-size: 14.5px; color: var(--ink-soft); }
-  @media (min-width: 720px) { .sr-steps { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
-  .sr-catalog-head { margin: 48px 0 8px; }
-  .sr-h { font-family: var(--body); font-weight: 600; font-size: clamp(22px, 3vw, 27px); line-height: 1.2; margin: 0; }
-  .sr-sub { font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0; }
+  .sr-how { margin-top: 48px; }
+  .sr-h { font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.4rem); line-height: 1.1; }
+  .sr-h-sm { font-size: clamp(22px, 2.4vw, 25px); line-height: 1.2; }
+  .sr-sub { margin-top: 6px; }
+  .sr-catalog-head { margin: 56px 0 0; }
   .sr-group { margin-top: 44px; }
-  .sr-rows { margin-top: 4px; }
-  .sr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
-  .sr-rows .sr-row:first-child { border-top: 0; }
-  .sr-row.has-photo { grid-template-columns: 74px minmax(0, 1fr) auto; }
-  .sr-ri { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .sr-ri b { font: 500 16px/1.3 var(--body); color: var(--ink); }
-  .sr-note { font-size: 13px; color: var(--ink-soft); font-style: italic; }
-  .sr-price { font-size: 13px; color: var(--ink-soft); }
-  .sr-act { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-  .sr-pts { font: 600 18px/1.1 var(--body); color: var(--brand); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .sr-pts small { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-left: 4px; }
-  .sr-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--espresso); background: none; color: var(--espresso); font: 600 11.5px/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
-  .sr-btn:hover { background: var(--espresso); color: #fbf3e6; }
-  .sr-btn-long { display: none; }
-  @media (min-width: 720px) { .sr-btn-long { display: inline; } .sr-act { flex-direction: row; align-items: center; gap: 18px; } }
-  .sr-rules { margin: 44px 0 56px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); }
-  .sr-rules summary { cursor: pointer; padding: 16px 18px; font: 600 20px/1.3 var(--display); color: var(--ink); }
-  .sr-rules ul { margin: 0; padding: 0 22px 18px 38px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
-  .sr-rules li b { color: var(--ink); }
-  .sr-rules li + li { margin-top: 6px; }
-  .sr-lookup { margin: 44px 0 0; padding: 22px 20px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); }
-  .sr-look { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .sr-look input { flex: 1 1 170px; min-height: 46px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r); background: #fff; font: 16px var(--body); color: var(--ink); }
-  .sr-look .btn, .sr-look .sr-btn { flex: 0 0 auto; min-height: 46px; }
-  .sr-msg { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .sr-unit { font-weight: 400; }
+  .sr-btn { min-height: 40px; padding: 0 16px; font-size: 12px; white-space: nowrap; }
+  .sr-rules { margin: 56px 0 56px; }
+  .sr-terms { grid-template-columns: 1fr !important; }
+  .sr-terms .terms-block { margin-top: 0; }
+  .sr-lookup { margin: 48px 0 0; padding: 22px 22px 24px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); }
+  .sr-look { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .sr-look input { flex: 1 1 170px; height: 50px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--paper); font: 16px/1.4 var(--body); color: var(--ink); }
+  .sr-look input::placeholder { color: #8f776a; }
+  .sr-look .btn { flex: 0 0 auto; }
+  .sr-msg { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
   .sr-msg:empty { display: none; }
   .sr-pay { margin: 18px 0 4px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: color-mix(in srgb, var(--brand) 4%, transparent); }
   .sr-pay .lbl { font-weight: 600; }
@@ -1614,18 +1596,18 @@
       <div class="sr-intro">
         <p class="eyebrow">Endulzao Rewards</p>
         <h2 class="h-section" id="srTitle">Cada compra tiene su recompensa.</h2>
-        <p class="sr-lead" id="srLead"></p>
+        <p class="sect-sub sr-lead" id="srLead"></p>
         <a class="btn btn-primary sr-cta" href="#menu">Únete a Endulzao Rewards</a>
         <p class="sr-cta-note">Te unes con tu primer pedido: tus puntos se guardan con tu número de teléfono.</p>
       </div>
-      <ol class="sr-steps" aria-label="Cómo funciona">
-        <li><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><b>1. Compra</b><span>Haz tu pedido en Endulzao.</span></li>
-        <li><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></span><b>2. Acumula</b><span id="srStepEarn"></span></li>
-        <li><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13"/><path d="M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1Z"/></svg></span><b>3. Redime</b><span>Cambia tus puntos por postres o descuentos.</span></li>
+      <ol class="how-grid sr-how" aria-label="Cómo funciona">
+        <li class="how-step"><span class="how-num" aria-hidden="true">1</span><h3>Compra</h3><p>Haz tu pedido en Endulzao.</p></li>
+        <li class="how-step"><span class="how-num" aria-hidden="true">2</span><h3>Acumula</h3><p id="srStepEarn"></p></li>
+        <li class="how-step"><span class="how-num" aria-hidden="true">3</span><h3>Canjea</h3><p>Usa tus puntos en postres o como descuento en tu próximo pedido.</p></li>
       </ol>
       <div class="sr-lookup" id="srLookup">
-        <h3 class="sr-h">Ver mis puntos</h3>
-        <p class="sr-sub">Usa el teléfono y el apellido de tus pedidos.</p>
+        <h3 class="sr-h-sm">Ver mis puntos</h3>
+        <p class="sect-sub sr-sub">Usa el teléfono y el apellido de tus pedidos.</p>
         <div class="sr-look">
           <input id="srTel" type="tel" placeholder="787-000-0000" inputmode="tel" autocomplete="tel" aria-label="Tu teléfono">
           <input id="srAp" type="text" placeholder="Tu apellido" autocomplete="family-name" aria-label="Tu apellido">
@@ -1635,12 +1617,12 @@
       </div>
       <div class="sr-catalog-head">
         <h3 class="sr-h">Canjea tus puntos</h3>
-        <p class="sr-sub" id="srRate"></p>
+        <p class="sect-sub sr-sub" id="srRate"></p>
       </div>
       <div id="srCatalog"></div>
-      <details class="sr-rules">
-        <summary>Términos de Endulzao Rewards</summary>
-        <ul id="srRules"></ul>
+      <details class="terms-card sr-rules">
+        <summary>Términos de Endulzao Rewards <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="terms-body sr-terms"><div class="terms-block"><ul id="srRules"></ul></div></div>
       </details>
     </div>
   </section>
@@ -4168,8 +4150,8 @@
   if (rewardsSection) {
     const pts = price => Math.round(Math.round(price * 100) * SWEET.pointsPerDollar / 100);
     const fmtPts = n => n.toLocaleString('es-PR');
-    document.getElementById('srLead').textContent = `Por cada $1 que compres en Endulzao, acumulas ${SWEET.earnPerDollar === 1 ? '1 punto' : SWEET.earnPerDollar + ' puntos'}. Sin mínimo de compra. Guarda tus puntos y canjéalos por tus postres favoritos o descuentos en futuras órdenes.`;
-    document.getElementById('srStepEarn').textContent = `Gana ${SWEET.earnPerDollar === 1 ? '1 punto' : SWEET.earnPerDollar + ' puntos'} por cada $1 elegible.`;
+    document.getElementById('srLead').textContent = `Por cada $1 que compres en Endulzao, acumulas ${SWEET.earnPerDollar === 1 ? '1 punto' : SWEET.earnPerDollar + ' puntos'}, sin mínimo de compra. Guarda tus puntos y úsalos en tus postres favoritos o como descuento en tus próximos pedidos.`;
+    document.getElementById('srStepEarn').textContent = `Acumulas ${SWEET.earnPerDollar === 1 ? '1 punto' : SWEET.earnPerDollar + ' puntos'} por cada $1 en productos, cuando tu pedido está pagado y entregado.`;
     document.getElementById('srRate').textContent = `${SWEET.pointsPerDollar} puntos = $1 en postres. Los puntos de cada postre salen de su precio regular.`;
     document.getElementById('srRules').innerHTML = rewardsRulesHtml();
     const order = ['torta-vasca', 'cinnamon-rolls', 'cookies', 'cheesecake', 'tarta-vasca-8', 'mystery', 'sample'];
@@ -4181,20 +4163,26 @@
       const photo = CAT_PHOTO[catKey];
       const desc = catKey === 'mystery' ? 'Endulzao escoge los postres por ti: una caja sorpresa.' : cat.desc || '';
       const rows = items.map(m => {
-        const own = ITEM_PHOTO[m.id];
         const note = m.note || (catKey === 'sample' ? `Caja de ${m.size} minis` : '');
-        return `<div class="sr-row${own ? ' has-photo' : ''}">
-          ${own ? `<div class="item-photo">${pic(own, { sizes: '74px', alt: '' })}</div>` : ''}
-          <div class="sr-ri"><b>${escAttr(m.name)}</b>${note ? `<span class="sr-note">${escAttr(note)}</span>` : ''}<span class="sr-price">Precio regular: $${m.price.toFixed(2)}</span></div>
-          <div class="sr-act"><span class="sr-pts">${fmtPts(pts(m.price))}<small>puntos</small></span><button type="button" class="sr-btn" data-sr="${m.id}" aria-label="Canjear recompensa: ${escAttr(qualifiedName(m))}">Canjear<span class="sr-btn-long"> recompensa</span></button></div>
+        return `<div class="menu-item${ITEM_PHOTO[m.id] ? ' has-photo' : ''}">
+          ${itemPhoto(m)}
+          <div class="menu-row">
+            <div class="row-info">
+              <div class="row-title${catKey === 'mystery' ? ' top' : ''}">
+                <span class="row-name">${nameHtml(m, `<span class="row-price">${fmtPts(pts(m.price))} <span class="sr-unit">puntos</span></span>`)}<span class="name-sub">Precio regular: $${m.price.toFixed(2)}</span></span>
+              </div>
+            </div>
+            <div class="row-controls"><button type="button" class="btn btn-ghost sr-btn" data-sr="${m.id}" aria-label="Canjear recompensa: ${escAttr(qualifiedName(m))}">Canjear</button></div>
+          </div>
+          ${note ? `<div class="row-note">${escAttr(note)}</div>` : ''}
         </div>`;
       }).join('');
       return `<div class="sr-group">
         <div class="menu-cat-head${photo ? ' has-photo' : ''}">
           ${photo ? `<div class="cat-photo">${pic(photo, { sizes: '(min-width: 720px) 220px, 150px', alt: '' })}</div>` : ''}
-          <div class="cat-text"><h3>${groupTitle[catKey] || cat.title}</h3>${desc ? `<p class="cat-desc">${escAttr(desc)}</p>` : ''}</div>
+          <div class="cat-text"><h3 class="${(groupTitle[catKey] || cat.title).length > 20 ? 'long' : ''}">${groupTitle[catKey] || cat.title}</h3>${desc ? `<p class="cat-desc">${escAttr(desc)}</p>` : ''}</div>
         </div>
-        <div class="sr-rows">${rows}</div>
+        <div class="menu-list${items.every(m => ITEM_PHOTO[m.id]) ? ' menu-cards' : ''}">${rows}</div>
       </div>`;
     }).join('');
     document.getElementById('srCatalog').innerHTML = html;
