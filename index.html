@@ -1245,12 +1245,10 @@
   .cart-subtotal, .cb-total { font-size: 19px; }
   .pay-alert-n { font-size: 20px; }
 
-  /* la frase de la casa */
-  .signature { padding: 0 0 clamp(56px, 7.5vw, 100px); text-align: center; }
-  .sig { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 0.4em; row-gap: 2px; }
-  .sig-q { font: 500 clamp(17px, 0.95rem + 0.55vw, 21px)/1.25 var(--body); letter-spacing: 0.01em; color: var(--ink); }
-  .sig-a { font: italic 600 clamp(40px, 1.7rem + 3.2vw, 62px)/1 var(--display); color: var(--accent); letter-spacing: 0; padding-right: 0.06em; }
-
+  /* la frase de la casa, como título de la portada: colores de Endulzao (vino del logo y el cacao del texto) */
+  .hero-sig { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1em; letter-spacing: 0; }
+  .hero-sig .sig-q { font: 600 clamp(19px, 1rem + 0.9vw, 27px)/1.2 var(--body); letter-spacing: 0.005em; color: var(--ink); }
+  .hero-sig .sig-a { font: italic 600 clamp(58px, 2.4rem + 5.4vw, 104px)/0.95 var(--display); color: var(--brand); letter-spacing: -0.01em; padding-right: 0.08em; }
   /* menú de pantalla completa: cinco palabras iguales, nada debajo */
   .ov-list { gap: clamp(14px, 3.2vh, 28px); }
   .ov-link, .ov-list > li:nth-child(n+3) .ov-link { font: 500 clamp(19px, 5vw, 25px)/1.2 var(--body); letter-spacing: 0.2em; padding: 8px 4px 8px calc(4px + 0.2em); }
@@ -1374,7 +1372,7 @@
           <a class="promo-line" id="promoLine" href="#menu" hidden></a>
           <p class="season-kicker" data-season="kicker" hidden></p>
           <p class="eyebrow">Est. 2026 · Puerto Rico</p>
-          <h1 class="h-display" id="heroTitle">Horneamos lo que pides.</h1>
+          <h1 class="h-display hero-sig" id="heroTitle"><span class="sig-q">¿Nuestra especialidad?</span> <span class="sig-a">Endulzarte.</span></h1>
           <p class="lead">Cinnamon rolls, cheesecakes y tartas vascas. Pides durante la venta y lo recoges el día del pick-up.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary btn-lg btn-order" id="heroOrder" href="#menu" data-order hidden>Ordenar</a>
@@ -1388,12 +1386,6 @@
             <img src="img/cinnamon-rolls-bandeja-960.jpg" srcset="img/cinnamon-rolls-bandeja-480.jpg 480w, img/cinnamon-rolls-bandeja-960.jpg 960w, img/cinnamon-rolls-bandeja-1440.jpg 1440w" sizes="(min-width: 1200px) 600px, (min-width: 900px) 50vw, calc(100vw - 40px)" width="1691" height="930" alt="Bandeja de cinnamon rolls de Endulzao con glaze" fetchpriority="high" decoding="async">
           </picture>
         </div>
-      </div>
-    </section>
-
-    <section class="signature" aria-label="¿Nuestra especialidad? Endulzarte.">
-      <div class="container">
-        <p class="sig"><span class="sig-q">¿Nuestra especialidad?</span> <span class="sig-a">Endulzarte.</span></p>
       </div>
     </section>
 
