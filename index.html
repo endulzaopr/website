@@ -3759,7 +3759,7 @@
 
       // ---- línea de tiempo: trazo (largo real), repaso por tinta ya puesta (más rápido) y saltos con el batidor levantado
       const len = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); return L; };
-      strokes.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p._L = L; });
+      strokes.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.visibility = 'hidden'; p._L = L; });   // escondidos: con punta redonda, un trazo sin empezar deja un puntito
       const plan = D.segs.map(s => ({ ...s, L: Math.max(len(s.p), 0.01) }));
       const weight = s => s.k === 'down' ? s.L : s.k === 'trace' ? s.L / 2.2 : 6 + s.L / 3;
       const SLOW = Math.min(20, Math.max(1, Number(q.get('lento')) || 1));   // &lento=6 la pone 6 veces más lenta, para revisarla
@@ -3767,7 +3767,7 @@
       const totalW = plan.reduce((a, s) => a + weight(s), 0);
       let t0 = 0; plan.forEach(s => { s.t0 = t0; s.dt = weight(s) / totalW * WRITE; t0 += s.dt; });
       const start = plan[0].p[0], last = plan[plan.length - 1].p.slice(-1)[0];
-      const S = D.H * 1.02 / D.whiskH, [tx, ty] = D.tip;
+      const S = D.H * 0.9 / D.whiskH, [tx, ty] = D.tip;
       let rot = -24, lastX = start[0];
       const place = (x, y, a, lift) => {
         whisk.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - (lift || 0)).toFixed(1)}) rotate(${a.toFixed(1)}) scale(${S.toFixed(4)}) translate(${-tx} ${-ty})`);
@@ -3793,16 +3793,16 @@
         const w = t - ENTER;
         if (w < WRITE) {
           whisk.setAttribute('opacity', 1);
-          while (seg < plan.length - 1 && w > plan[seg].t0 + plan[seg].dt) { if (plan[seg].el) plan[seg].el.style.strokeDashoffset = 0; seg++; }
+          while (seg < plan.length - 1 && w > plan[seg].t0 + plan[seg].dt) { if (plan[seg].el) { plan[seg].el.style.visibility = ''; plan[seg].el.style.strokeDashoffset = 0; } seg++; }
           const s = plan[seg], f = Math.min(1, Math.max(0, (w - s.t0) / s.dt));
           const [x, y] = at(s.p, f);
-          if (s.el) s.el.style.strokeDashoffset = (s.el._L * (1 - f)).toFixed(1);
+          if (s.el) { s.el.style.visibility = f > 0 ? '' : 'hidden'; s.el.style.strokeDashoffset = (s.el._L * (1 - f)).toFixed(1); }
           const vx = x - lastX; lastX = x;
           rot += ((-24 + Math.max(-9, Math.min(9, vx * 1.6))) - rot) * 0.25;
           place(x, y, rot, s.k === 'up' ? Math.sin(Math.PI * f) * D.sw * 1.2 : 0);
           return requestAnimationFrame(frame);
         }
-        strokes.forEach(p => { p.style.strokeDashoffset = 0; });
+        strokes.forEach(p => { p.style.visibility = ''; p.style.strokeDashoffset = 0; });
         const v = w - WRITE;
         if (v < HOP) {   // va al punto final
           const u = ease(v / HOP);
