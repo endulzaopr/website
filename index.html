@@ -1274,7 +1274,7 @@
   body { position: relative; }
   body::after { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--paper-texture), var(--ivory); pointer-events: none; }
 
-  /* ---- FIRMA (vista previa ?firma=1): el batidor escribe "Endulzarte." */
+  /* ---- FIRMA (para todos; ?firma=0 la apaga): el batidor escribe "Endulzarte." */
   html[data-firma="1"] #heroTitle .sig-a:not(.firma-on) { visibility: hidden; }
   .hero-sig .sig-a.firma-on { line-height: 0; padding-right: 0; width: 100%; }
   .firma-svg { display: block; height: auto; max-width: 100%; overflow: visible; color: var(--brand); pointer-events: none; margin: 0.06em 0 0.02em -0.04em; }
@@ -1305,7 +1305,7 @@
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
 <script>/* fondo y anuncio (Gabriel, 2026-12-24: le gustaron el papel de antes = fondo 4 y el anuncio estilo Lucía). ?fondo=1/2/3 o ?anuncio=0 solo para comparar */
-(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('firma')==='1')document.documentElement.setAttribute('data-firma','1');if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');})();</script>
+(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('firma')!=='0')document.documentElement.setAttribute('data-firma','1');if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');})();</script>
 </head>
 <body>
 <!-- TEMPORADA (2026-11-27): el diseño de temporada se prende y se apaga SOLO aquí.
@@ -3699,7 +3699,7 @@
   }
   const openCustom = () => goView('custom');
 
-  // ---- FIRMA (vista previa, solo con ?firma=1): el batidor sale del logo, escribe "Endulzarte." y regresa a su sitio (Gabriel, 2026-12-25, v2).
+  // ---- FIRMA (publicada para todos, Gabriel 2026-12-25 "Publícala"; ?firma=0 la apaga): el batidor sale del logo, escribe "Endulzarte." y regresa a su sitio (Gabriel, 2026-12-25, v2).
   // La palabra es el contorno real de Luxurious Script y se descubre letra por letra (E, n, d, u, l, z, a, r, t, e) siguiendo el trazo,
   // con la punta del batidor por ese mismo camino; al terminar cada letra, la letra entera queda puesta. El batidor es el del logo,
   // tal cual: mientras vuela, el logo se muestra sin él (no hay dos batidores) y al volver el logo queda igual que el original.
@@ -3707,7 +3707,7 @@
   // Si la persona baja la página o abre el menú mientras tanto, se termina al instante: la frase queda completa y el logo entero.
   (function firma() {
     const q = new URLSearchParams(location.search);
-    if (q.get('firma') !== '1') return;
+    if (q.get('firma') === '0') return;   // ?firma=0 la apaga (para revisar la página sin ella)
     const SIZES = { lux: 4.7, wind: 5.9, league: 5.5 };   // ancho de la palabra en "em" de la frase
     const key = SIZES[q.get('f')] ? q.get('f') : 'lux';
     const host = document.querySelector('#heroTitle .sig-a');
