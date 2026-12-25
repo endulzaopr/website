@@ -3816,7 +3816,7 @@
           if (u > 0.45) { const k = out(Math.min(1, (u - 0.45) / 0.55)); dot.setAttribute('opacity', 1); dot.setAttribute('transform', `translate(${dx} ${dy}) scale(${k.toFixed(3)}) translate(${-dx} ${-dy})`); }
           return requestAnimationFrame(frame);
         }
-        dot.removeAttribute('transform');
+        dot.removeAttribute('transform'); dot.setAttribute('opacity', 1);
         const z = v - HOP - DIP;
         if (z < Math.max(SPARK, LEAVE)) {   // el destello chiquito y el batidor se va
           const us = Math.min(1, z / SPARK), k = Math.sin(Math.PI * us);
