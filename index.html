@@ -2963,6 +2963,7 @@
     </div>`;
   }
   renderTerms();
+  if (SR_PREVIEW) document.getElementById('rewardCard').hidden = true;   // vista previa de Sweet Rewards: no se mezcla con el Rewards de ahora
   document.getElementById('rewardCard').innerHTML = `<b>Rewards Endulzao</b><span>Por cada ${REWARD.every} compras de $${REWARD.min} o más, obtienes ${REWARD.item}. Te avisamos por WhatsApp cuántas compras te faltan. <a href="#terminos" class="terms-link">Ver términos</a></span>`;
   document.addEventListener('click', e => {
     if (!e.target.closest('a.terms-link')) return;
@@ -3737,14 +3738,14 @@
     track('pedido-whatsapp', 'Tocó "Enviar por WhatsApp"');
     sentWa.dataset.total = paid.toFixed(2);
     // la hoja recibe el mismo msg de siempre; solo el texto de WhatsApp lleva, al final, cómo pagar (2026-12-15)
-    sentWa.href = waLink(msg + (srLine ? '\n' + srLine : '') + `\nPara pagar: envía $${paid.toFixed(2)} por ATH Móvil al ${athTo()} y escribe la Ref ${orderRef} en el mensaje de ATH. Luego manda aquí el screenshot del pago.\n`);
+    sentWa.href = waLink(msg + (srLine ? '\n' + srLine : '') + (paid > 0 ? `\nPara pagar: envía $${paid.toFixed(2)} por ATH Móvil al ${athTo()} y escribe la Ref ${orderRef} en el mensaje de ATH. Luego manda aquí el screenshot del pago.\n` : '\nMis puntos cubren el total: no hay pago que enviar.\n'));
     sentWa.textContent = 'Enviar por WhatsApp';
     sentWa.dataset.ref = orderRef;
     const first = document.getElementById('custName').value.trim().split(/\s+/)[0];
     document.getElementById('sentTitle').textContent = first ? `¡Casi listo, ${first}!` : '¡Casi listo!';
     const what = preorderMode ? 'preorden' : 'pedido';
     sentWa.dataset.what = what;
-    document.getElementById('sentText').textContent = `Falta un paso: envíanos tu ${what} por WhatsApp (Ref ${orderRef}). Luego envía el pago de $${paid.toFixed(2)} por ${payDest()}, con la Ref en el mensaje de ATH, y la evidencia en el mismo chat. Confirmamos tu ${what} cuando recibamos el pago.`;
+    document.getElementById('sentText').textContent = `Falta un paso: envíanos tu ${what} por WhatsApp (Ref ${orderRef}). ${paid > 0 ? `Luego envía el pago de $${paid.toFixed(2)} por ${payDest()}, con la Ref en el mensaje de ATH, y la evidencia en el mismo chat. Confirmamos tu ${what} cuando recibamos el pago.` : `Tus puntos cubren el total, así que no hay pago que enviar. Te confirmamos tu ${what} por WhatsApp.`}`;
     document.getElementById('sentDone').hidden = true;
     document.getElementById('sentBack').hidden = false;
     showSent(true);
@@ -3761,7 +3762,7 @@
   // guarda en esta pestaña unas horas, por si la página se recarga.
   function showSentBanner(s) {
     const b = document.getElementById('orderSentBanner'), what = s.what === 'preorden' ? 'preorden' : 'pedido', fem = what === 'preorden';
-    b.innerHTML = `<b>Tu ${what} está list${fem ? 'a' : 'o'} en WhatsApp</b> (Ref ${escAttr(s.ref)}). Si todavía no ${fem ? 'la' : 'lo'} enviaste, dale enviar en el chat. Si WhatsApp no se abrió, <a class="wa-link" href="${escAttr(s.href)}" target="_blank" rel="noopener">ábrelo aquí</a> o escríbenos al ${waNumber()}.<br><b>Falta tu pago:</b> envía $${escAttr(s.total)} por ${escAttr(payDest())}, con la Ref ${escAttr(s.ref)} en el mensaje de ATH, y la evidencia por WhatsApp. Tu ${what} se confirma cuando lo recibamos.`
+    b.innerHTML = `<b>Tu ${what} está list${fem ? 'a' : 'o'} en WhatsApp</b> (Ref ${escAttr(s.ref)}). Si todavía no ${fem ? 'la' : 'lo'} enviaste, dale enviar en el chat. Si WhatsApp no se abrió, <a class="wa-link" href="${escAttr(s.href)}" target="_blank" rel="noopener">ábrelo aquí</a> o escríbenos al ${waNumber()}.` + (Number(s.total) > 0 ? `<br><b>Falta tu pago:</b> envía $${escAttr(s.total)} por ${escAttr(payDest())}, con la Ref ${escAttr(s.ref)} en el mensaje de ATH, y la evidencia por WhatsApp. Tu ${what} se confirma cuando lo recibamos.` : `<br>Tus puntos cubren el total: no hay pago que enviar.`)
       + `<div class="copy-row">${copyBtn(athDigits(), 'Copiar número de ATH', 'el número de ATH Móvil')}${copyBtn(s.total, 'Copiar total', 'el total')}${copyBtn(s.ref, 'Copiar Ref', 'la Ref')}</div>`;
     b.hidden = false;
   }
