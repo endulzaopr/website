@@ -1273,6 +1273,11 @@
   html.ov-open { background-color: #34221b; }
   body { position: relative; }
   body::after { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--paper-texture), var(--ivory); pointer-events: none; }
+
+  /* ---- FIRMA (vista previa ?firma=1): el batidor escribe "Endulzarte." */
+  html[data-firma="1"] #heroTitle .sig-a:not(.firma-on) { visibility: hidden; }
+  .hero-sig .sig-a.firma-on { line-height: 0; padding-right: 0; width: 100%; }
+  .firma-svg { display: block; height: auto; max-width: 100%; overflow: visible; color: var(--brand); pointer-events: none; margin: 0.06em 0 0.02em -0.04em; }
 </style>
 <meta name="description" content="Repostería en Puerto Rico: mini tartas vascas, cinnamon rolls, cookies y cheesecakes hechos desde cero. Ordena en línea, paga por ATH Móvil y recoge en tu turno de pick-up.">
 <link rel="canonical" href="https://endulzaopr.github.io/website/">
@@ -1299,7 +1304,7 @@
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
 <script>/* fondo y anuncio (Gabriel, 2026-12-24: le gustaron el papel de antes = fondo 4 y el anuncio estilo Lucía). ?fondo=1/2/3 o ?anuncio=0 solo para comparar */
-(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');})();</script>
+(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('firma')==='1')document.documentElement.setAttribute('data-firma','1');if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');})();</script>
 </head>
 <body>
 <!-- TEMPORADA (2026-11-27): el diseño de temporada se prende y se apaga SOLO aquí.
@@ -3692,6 +3697,140 @@
     showView(view, anchor, same);
   }
   const openCustom = () => goView('custom');
+
+  // ---- FIRMA (vista previa, solo con ?firma=1): el batidor del logo escribe "Endulzarte." (Gabriel, 2026-12-25).
+  // La palabra es el contorno real de la letra escogida (f=lux | wind | league), y se descubre siguiendo el trazo de cada letra
+  // mientras la punta del batidor va por ese mismo camino. El batidor es el del logo, tal cual (sus mismos trazos vectoriales).
+  // Una vez por visita (&repetir=1 la repite al recargar). Con "reducir movimiento" sale la frase completa, sin animación.
+  (function firma() {
+    const q = new URLSearchParams(location.search);
+    if (q.get('firma') !== '1') return;
+    const SIZES = { lux: 4.7, wind: 5.9, league: 5.5 };   // ancho de la palabra en "em" de la frase (se ven del mismo tamaño)
+    const key = SIZES[q.get('f')] ? q.get('f') : 'lux';
+    const host = document.querySelector('#heroTitle .sig-a');
+    const root = document.documentElement;
+    const giveUp = () => root.removeAttribute('data-firma');
+    if (!host) return giveUp();
+    const failSafe = setTimeout(giveUp, 2500);
+    fetch('firma/' + key + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(D => { clearTimeout(failSafe); build(D); }).catch(giveUp);
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (n, a, kids) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (kids || []).forEach(c => e.appendChild(c)); return e; };
+
+    function build(D) {
+      const id = 'f' + Math.random().toString(36).slice(2, 7);
+      const svg = el('svg', { viewBox: `0 0 ${D.W} ${D.H}`, class: 'firma-svg', 'aria-hidden': 'true', focusable: 'false' });
+      svg.style.width = `min(100%, ${SIZES[key]}em)`;
+      const defs = el('defs');
+      const mask = el('mask', { id: id + 'm', maskUnits: 'userSpaceOnUse', x: -50, y: -50, width: D.W + 100, height: D.H + 100 });
+      const strokes = [];
+      D.segs.forEach(s => {
+        if (s.k !== 'down') return;
+        const p = el('path', { d: 'M' + s.p.map(xy => xy.join(' ')).join(' L'), fill: 'none', stroke: '#fff', 'stroke-width': (D.sw * 1.25).toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+        mask.appendChild(p); strokes.push(p); s.el = p;
+      });
+      defs.appendChild(mask);
+      const wclips = {};
+      Object.entries(D.whisk.clips).forEach(([k, d]) => { const c = el('clipPath', { id: id + 'c' + k }, [el('path', { d })]); defs.appendChild(c); wclips[k] = id + 'c' + k; });
+      svg.appendChild(defs);
+      const word = el('path', { d: D.word, fill: 'currentColor', mask: `url(#${id}m)` });
+      svg.appendChild(word);
+      const [dx, dy] = D.dotC;
+      const dot = el('g', { opacity: 0 }, [el('path', { d: D.dot, fill: 'currentColor' })]);
+      svg.appendChild(dot);
+      const r = D.sw * 1.3, sx = dx + D.sw * 0.9, sy = dy - D.sw * 1.6;
+      const star = el('path', { d: `M0 ${-r} C${r*0.12} ${-r*0.12} ${r*0.12} ${-r*0.12} ${r} 0 C${r*0.12} ${r*0.12} ${r*0.12} ${r*0.12} 0 ${r} C${-r*0.12} ${r*0.12} ${-r*0.12} ${r*0.12} ${-r} 0 C${-r*0.12} ${-r*0.12} ${-r*0.12} ${-r*0.12} 0 ${-r} Z`, fill: '#c9963f' });
+      const spark = el('g', { opacity: 0 }, [star, el('circle', { cx: r * 1.15, cy: -r * 0.55, r: r * 0.13, fill: '#c9963f' })]);
+      svg.appendChild(spark);
+      const wInner = el('g', {}, D.whisk.paths.map(p => { const a = { d: p.d, fill: '#586234' }; if (p.clip) a['clip-path'] = `url(#${wclips[p.clip]})`; return el('path', a); }));
+      const whisk = el('g', { class: 'firma-whisk', opacity: 0 }, [wInner]);
+      svg.appendChild(whisk);
+      host.textContent = '';
+      host.appendChild(el2('span', 'sr-only', 'Endulzarte.'));
+      host.appendChild(svg);
+      host.classList.add('firma-on');
+      root.removeAttribute('data-firma');
+
+      const finish = () => { word.removeAttribute('mask'); dot.setAttribute('opacity', 1); whisk.remove(); spark.remove(); };
+      let seen = false; try { seen = sessionStorage.getItem('endulzao-firma') === '1'; } catch (e) { /* nada */ }
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || (seen && q.get('repetir') !== '1') || location.hash.length > 1) return finish();
+      try { sessionStorage.setItem('endulzao-firma', '1'); } catch (e) { /* nada */ }
+
+      // ---- línea de tiempo: trazo (largo real), repaso por tinta ya puesta (más rápido) y saltos con el batidor levantado
+      const len = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); return L; };
+      strokes.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p._L = L; });
+      const plan = D.segs.map(s => ({ ...s, L: Math.max(len(s.p), 0.01) }));
+      const weight = s => s.k === 'down' ? s.L : s.k === 'trace' ? s.L / 2.2 : 6 + s.L / 3;
+      const WRITE = 1850, ENTER = 300, HOP = 200, DIP = 200, SPARK = 600, LEAVE = 380;
+      const totalW = plan.reduce((a, s) => a + weight(s), 0);
+      let t0 = 0; plan.forEach(s => { s.t0 = t0; s.dt = weight(s) / totalW * WRITE; t0 += s.dt; });
+      const start = plan[0].p[0], last = plan[plan.length - 1].p.slice(-1)[0];
+      const S = D.H * 1.02 / D.whiskH, [tx, ty] = D.tip;
+      let rot = -24, lastX = start[0];
+      const place = (x, y, a, lift) => {
+        whisk.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - (lift || 0)).toFixed(1)}) rotate(${a.toFixed(1)}) scale(${S.toFixed(4)}) translate(${-tx} ${-ty})`);
+      };
+      const at = (pts, f) => {   // punto a una fracción del largo de una línea
+        const L = len(pts) * f; let acc = 0;
+        for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); if (acc + d >= L) { const u = d ? (L - acc) / d : 0; return [pts[i-1][0] + (pts[i][0] - pts[i-1][0]) * u, pts[i-1][1] + (pts[i][1] - pts[i-1][1]) * u]; } acc += d; }
+        return pts[pts.length - 1];
+      };
+      const ease = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      const out = u => 1 - Math.pow(1 - u, 3);
+      let begin = null, seg = 0;
+      function frame(now) {
+        if (begin === null) begin = now + 250;   // primero se ve "¿Nuestra especialidad?"
+        const t = now - begin;
+        if (t < 0) return requestAnimationFrame(frame);
+        if (t < ENTER) {   // el batidor llega desde arriba a la derecha al punto donde empieza la E
+          const u = out(t / ENTER);
+          whisk.setAttribute('opacity', u.toFixed(2));
+          place(start[0] + (1 - u) * D.H * 0.5, start[1] - (1 - u) * D.H * 0.55, rot + (1 - u) * 14);
+          return requestAnimationFrame(frame);
+        }
+        const w = t - ENTER;
+        if (w < WRITE) {
+          whisk.setAttribute('opacity', 1);
+          while (seg < plan.length - 1 && w > plan[seg].t0 + plan[seg].dt) { if (plan[seg].el) plan[seg].el.style.strokeDashoffset = 0; seg++; }
+          const s = plan[seg], f = Math.min(1, Math.max(0, (w - s.t0) / s.dt));
+          const [x, y] = at(s.p, f);
+          if (s.el) s.el.style.strokeDashoffset = (s.el._L * (1 - f)).toFixed(1);
+          const vx = x - lastX; lastX = x;
+          rot += ((-24 + Math.max(-9, Math.min(9, vx * 1.6))) - rot) * 0.25;
+          place(x, y, rot, s.k === 'up' ? Math.sin(Math.PI * f) * D.sw * 1.2 : 0);
+          return requestAnimationFrame(frame);
+        }
+        strokes.forEach(p => { p.style.strokeDashoffset = 0; });
+        const v = w - WRITE;
+        if (v < HOP) {   // va al punto final
+          const u = ease(v / HOP);
+          place(last[0] + (dx - last[0]) * u, last[1] + (dy - last[1]) * u, rot + (-24 - rot) * u, Math.sin(Math.PI * u) * D.sw * 1.6);
+          return requestAnimationFrame(frame);
+        }
+        if (v < HOP + DIP) {   // toca el papel y deja el punto
+          const u = (v - HOP) / DIP;
+          place(dx, dy + Math.sin(Math.PI * u) * D.sw * 0.35, -24);
+          if (u > 0.45) { const k = out(Math.min(1, (u - 0.45) / 0.55)); dot.setAttribute('opacity', 1); dot.setAttribute('transform', `translate(${dx} ${dy}) scale(${k.toFixed(3)}) translate(${-dx} ${-dy})`); }
+          return requestAnimationFrame(frame);
+        }
+        dot.removeAttribute('transform');
+        const z = v - HOP - DIP;
+        if (z < Math.max(SPARK, LEAVE)) {   // el destello chiquito y el batidor se va
+          const us = Math.min(1, z / SPARK), k = Math.sin(Math.PI * us);
+          spark.setAttribute('opacity', (k * 0.95).toFixed(2));
+          spark.setAttribute('transform', `translate(${sx} ${sy}) rotate(${(us * 50).toFixed(1)}) scale(${(0.35 + 0.65 * k).toFixed(3)})`);
+          const ul = Math.min(1, z / LEAVE);
+          whisk.setAttribute('opacity', (1 - out(ul)).toFixed(2));
+          place(dx + out(ul) * D.H * 0.35, dy - out(ul) * D.H * 0.5, -24 + out(ul) * 10);
+          return requestAnimationFrame(frame);
+        }
+        finish();
+      }
+      requestAnimationFrame(frame);
+    }
+    function el2(tag, cls, text) { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+  })();
 
   const openMenu = () => goView('menu');
   function backHome() {
