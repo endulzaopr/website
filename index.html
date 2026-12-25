@@ -1135,7 +1135,7 @@
   html[data-anuncio="1"] .announce {
     background: var(--ivory); color: var(--espresso);
     font: 700 11px/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase;
-    border-bottom: 1px solid var(--line);
+    /* sin línea abajo (Gabriel, 2026-12-24): el anuncio y el encabezado comparten el mismo papel, sin costura */
   }
   html[data-anuncio="1"] .announce-track { display: flex; width: max-content; justify-content: flex-start; animation: announce-move var(--announce-dur, 30s) linear infinite; }
   html[data-anuncio="1"] .announce-group { flex-wrap: nowrap; padding: 0; }
@@ -1401,43 +1401,13 @@
         </div>
         <div class="soldout-banner" hidden></div>
         <div id="ventasBody"></div>
-        <a class="link-arrow ventas-menu" href="#menu" id="menuChoice" hidden>Mientras tanto, mira el menú y los precios <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </section>
 
     <section class="season-band" id="temporada" data-season="band" aria-labelledby="seasonTitle" hidden></section>
 
-    <section class="section cats-home" id="categorias" aria-labelledby="catsTitle">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="h-section" id="catsTitle">Menú</h2>
-        </div>
-        <div class="cat-tiles" id="catTiles"></div>
-      </div>
-    </section>
-
-    <section class="section" id="destacados" aria-labelledby="destTitle">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="h-section" id="destTitle">Nuestros antojos</h2>
-          <p>Toca un producto para ver sus sabores y precios. Lo que está disponible depende de cada venta.</p>
-        </div>
-        <div class="products" id="productGrid"></div>
-        <div class="mm-feature">
-          <div class="mm-copy">
-            <h3 class="mm-title">Mix &amp; Match</h3>
-            <p class="mm-text" id="mmText"></p>
-            <ol class="mm-tiers" id="mmTiers"></ol>
-            <a class="btn btn-ghost" href="#menu" data-tab="bx">Crea tu Mix &amp; Match <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-          <div class="mm-media" aria-hidden="true">
-            <div data-photo="mini-tarta-vasca" data-sizes="(min-width: 900px) 170px, 30vw" data-alt=""></div>
-            <div data-photo="cinnamon-rolls-bandeja" data-sizes="(min-width: 900px) 170px, 30vw" data-alt=""></div>
-            <div data-photo="smores-cookie" data-sizes="(min-width: 900px) 170px, 30vw" data-alt=""></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- "Mientras tanto, mira el menú", la cuadrícula "Menú" y "Nuestros antojos" se quitaron de la portada (Gabriel, 2026-12-24):
+         el menú completo sigue en MENÚ del menú de pantalla completa y en el botón "Ver el menú". -->
 
     <section class="section section-alt" id="nosotros" aria-labelledby="storyTitle">
       <div class="container story-grid">
@@ -2732,7 +2702,7 @@
       </div>`;
     }
     document.getElementById('ventasBody').innerHTML = html;
-    document.getElementById('menuChoice').hidden = canOrder;
+    const mc = document.getElementById('menuChoice'); if (mc) mc.hidden = canOrder;
     ordersClosed = !canOrder;
     updateOrderNav();
     // preórdenes: aviso arriba del menú y el botón del pedido dice "preorden"
@@ -4019,6 +3989,7 @@
     { tab: 'bx', cats: ['cinnamon-rolls'], photo: 'cinnamon-rolls-bandeja', sub: 'En tu Mix & Match' },
   ];
   function renderDestacados() {
+    if (!document.getElementById('productGrid')) return;
     document.getElementById('productGrid').innerHTML = FEATURED.map(f => {
       const cat = CATEGORIES.find(c => c.key === f.cats[0]);
       const items = CATALOG.filter(m => f.cats.includes(m.cat) && !unavailable(m));
@@ -4041,6 +4012,7 @@
     }).join('');
   }
   function renderMixFeature() {
+    if (!document.getElementById('mmText')) return;
     const most = Math.max(...Object.values(BUILDER_DISCOUNT).flat());
     document.getElementById('mmText').textContent = `De ${BUILDER_MIN} a ${BUILDER_MAX} piezas, combinadas a tu manera: mini tartas vascas, cinnamon rolls y cookies. Mientras más piezas lleva tu caja, menos pagas por cada una: hasta $${most} menos por pieza.`;
     document.getElementById('mmTiers').innerHTML = BUILDER_TIERS.map((t, i) => {
