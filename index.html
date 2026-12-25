@@ -1280,6 +1280,44 @@
   body, html[data-fondo] body { background: var(--paper-texture), linear-gradient(var(--ivory), var(--ivory)); background-color: var(--ivory); }
   html.al-final body, html.al-final[data-fondo] body { background-color: transparent; }
 
+  /* ---- SWEET REWARDS (vista previa ?rewards=1) ---- */
+  .sr-intro { padding: 26px 0 8px; max-width: 640px; }
+  .sr-lead { font-size: 17px; line-height: 1.6; color: var(--ink-soft); margin: 14px 0 22px; }
+  .sr-cta { min-width: 260px; }
+  .sr-cta-note { font-size: 13.5px; color: var(--ink-soft); margin: 10px 0 0; }
+  .sr-steps { list-style: none; margin: 40px 0 0; padding: 26px 0; display: grid; gap: 22px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .sr-steps li { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: center; }
+  .sr-steps .sr-ic { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; background: color-mix(in srgb, var(--brand) 8%, transparent); display: grid; place-items: center; }
+  .sr-steps svg { width: 22px; height: 22px; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .sr-steps b { font: 600 13px/1.3 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+  .sr-steps li > span:last-child { font-size: 14.5px; color: var(--ink-soft); }
+  @media (min-width: 720px) { .sr-steps { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+  .sr-catalog-head { margin: 48px 0 8px; }
+  .sr-h { font-family: var(--body); font-weight: 600; font-size: clamp(22px, 3vw, 27px); line-height: 1.2; margin: 0; }
+  .sr-sub { font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0; }
+  .sr-group { margin-top: 30px; }
+  .sr-group-h { font: 600 12px/1.3 var(--body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--caramel-ink); margin: 0 0 12px; }
+  .sr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (min-width: 720px) { .sr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+  .sr-card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .sr-photo { aspect-ratio: 4 / 5; background: var(--cream); overflow: hidden; }
+  .sr-photo > picture { height: 100%; }
+  .sr-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .sr-nophoto { display: grid; place-items: center; }
+  .sr-nophoto img { width: 62%; height: auto; object-fit: contain; opacity: 0.85; }
+  .sr-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 14px 14px 16px; }
+  .sr-name { font: 600 15.5px/1.3 var(--body); margin: 0; color: var(--ink); }
+  .sr-desc { font-size: 13px; line-height: 1.4; color: var(--ink-soft); margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sr-price { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; }
+  .sr-pts { font: 600 19px/1.2 var(--body); color: var(--brand); margin: 2px 0 12px; font-variant-numeric: tabular-nums; }
+  .sr-pts small { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-left: 4px; }
+  .sr-btn { margin-top: auto; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--espresso); background: none; color: var(--espresso); font: 600 11.5px/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .sr-btn:hover { background: var(--espresso); color: #fbf3e6; }
+  .sr-rules { margin: 44px 0 56px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); }
+  .sr-rules summary { cursor: pointer; padding: 16px 18px; font: 600 15px/1.3 var(--body); }
+  .sr-rules ol { margin: 0; padding: 0 22px 18px 40px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+  .sr-rules li + li { margin-top: 6px; }
+
   /* ---- CELULAR CON EL ORDEN DE LA COMPUTADORA (Gabriel, 2026-12-25). En la computadora cada producto del menú tiene
      su foto chica al lado del nombre y las 4 pestañas se ven completas. En el celular la foto ocupaba toda la pantalla
      (la página quedaba larguísima) y las pestañas se cortaban (Sample Box no se veía). Solo cambia en pantallas de menos
@@ -1552,6 +1590,34 @@
         <div><h3>Pick-up</h3><p>En <span data-pickup-places>Plaza del Sol (Bayamón), Plaza Las Américas o Shops at Caguas (Las Catalinas)</span>. Escoges tu turno al hacer el pedido.</p></div>
         <div><h3>Pago</h3><p><span data-pago="metodos">ATH Móvil</span>, completo y por adelantado. ¿Algo especial? <a href="#custom">Pide un antojo personalizado</a>.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= SWEET REWARDS (VISTA PREVIA, solo con ?rewards=1; Gabriel 2026-12-25). Sin el parámetro no se ve. ================= -->
+  <section id="sweet-rewards" class="view" aria-labelledby="srTitle" hidden>
+    <div class="container container-narrow">
+      <button type="button" class="back-link" id="srClose">← Volver al inicio</button>
+      <div class="sr-intro">
+        <p class="eyebrow">Endulzao Sweet Rewards</p>
+        <h2 class="h-section" id="srTitle">Cada compra tiene su recompensa.</h2>
+        <p class="sr-lead" id="srLead"></p>
+        <a class="btn btn-primary sr-cta" href="#menu">Únete a Sweet Rewards</a>
+        <p class="sr-cta-note">Te unes con tu primer pedido: tus puntos se guardan con tu número de teléfono.</p>
+      </div>
+      <ol class="sr-steps" aria-label="Cómo funciona">
+        <li><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><b>1. Compra</b><span>Haz tu pedido en Endulzao.</span></li>
+        <li><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></span><b>2. Acumula</b><span id="srStepEarn"></span></li>
+        <li><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13"/><path d="M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1Z"/></svg></span><b>3. Redime</b><span>Cambia tus puntos por postres o descuentos.</span></li>
+      </ol>
+      <div class="sr-catalog-head">
+        <h3 class="sr-h">Canjea tus puntos</h3>
+        <p class="sr-sub" id="srRate"></p>
+      </div>
+      <div id="srCatalog"></div>
+      <details class="sr-rules">
+        <summary>Reglas de Sweet Rewards</summary>
+        <ol id="srRules"></ol>
+      </details>
     </div>
   </section>
 
@@ -3700,6 +3766,7 @@
     homeSection.hidden = view !== 'home' && !page;
     menuSection.hidden = view !== 'menu';
     customSection.hidden = view !== 'custom';
+    const srSec = document.getElementById('sweet-rewards'); if (srSec) srSec.hidden = view !== 'sweet-rewards';
     currentView = view;
     markNav(view);
     if (view === 'menu') tabsEdges();
@@ -3956,6 +4023,71 @@
     function el2(tag, cls, text) { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
   })();
 
+  // ---- SWEET REWARDS (vista previa, solo con ?rewards=1; Gabriel 2026-12-25) ----
+  // Puntos: 1 por cada $1 elegible; canje: 20 puntos = $1 de producto. Los puntos de cada producto salen solos de su precio
+  // actual en CATALOG (precio × pointsPerDollar), así que si cambia un precio, cambian sus puntos. Para sacar un producto del
+  // catálogo de canje, pon su id en "exclude". Todavía no se guarda ni se canjea nada: falta escoger cómo verá cada cliente sus puntos.
+  const SWEET = {
+    preview: new URLSearchParams(location.search).get('rewards') === '1',
+    earnPerDollar: 1,
+    pointsPerDollar: 20,
+    exclude: [],
+    rules: [
+      'No hay compra mínima para acumular puntos.',
+      'Acumulas 1 punto por cada $1 elegible que compras.',
+      'Los puntos se suman cuando el pedido se completa (pagado y entregado).',
+      'Los descuentos reducen la cantidad que acumula puntos.',
+      'Los impuestos y los cargos de entrega o de pick-up no dan puntos.',
+      'Los puntos no se pueden pasar a otra persona.',
+      'Los puntos no se cambian por dinero.',
+      'Los pedidos cancelados o reembolsados no dan puntos.',
+      'Los puntos canjeados se restan cuando se confirma el canje.',
+      'Por ahora, los puntos no vencen.',
+    ],
+  };
+  const rewardsSection = document.getElementById('sweet-rewards');
+  if (SWEET.preview && rewardsSection) {
+    const pts = price => Math.round(Math.round(price * 100) * SWEET.pointsPerDollar / 100);
+    const fmtPts = n => n.toLocaleString('es-PR');
+    document.getElementById('srLead').textContent = `Por cada $1 que compres en Endulzao, acumulas ${SWEET.earnPerDollar === 1 ? '1 punto' : SWEET.earnPerDollar + ' puntos'}. Sin mínimo de compra. Guarda tus puntos y canjéalos por tus postres favoritos o descuentos en futuras órdenes.`;
+    document.getElementById('srStepEarn').textContent = `Gana ${SWEET.earnPerDollar === 1 ? '1 punto' : SWEET.earnPerDollar + ' puntos'} por cada $1 elegible.`;
+    document.getElementById('srRate').textContent = `${SWEET.pointsPerDollar} puntos = $1 en postres. Los puntos de cada postre salen de su precio regular.`;
+    document.getElementById('srRules').innerHTML = SWEET.rules.map(r => `<li>${escAttr(r)}</li>`).join('');
+    const order = ['torta-vasca', 'cinnamon-rolls', 'cookies', 'cheesecake', 'tarta-vasca-8', 'mystery', 'sample'];
+    const groupTitle = { 'torta-vasca': 'Mini Tartas Vascas', 'cinnamon-rolls': 'Cinnamon Rolls', cookies: 'Cookies', cheesecake: 'Cheesecake New York Style (8")', 'tarta-vasca-8': 'Tarta Vasca de 8"', mystery: 'Mystery Box', sample: 'Sample Box' };
+    const html = order.map(catKey => {
+      const cat = CATEGORIES.find(c => c.key === catKey);
+      const items = CATALOG.filter(m => m.cat === catKey && !unavailable(m) && !SWEET.exclude.includes(m.id));
+      if (!cat || !items.length) return '';
+      const cards = items.map(m => {
+        const photo = ITEM_PHOTO[m.id] || CAT_PHOTO[m.cat];
+        const name = catKey === 'cookies' || catKey === 'mystery' || catKey === 'sample' ? m.name : `${CAT_LABEL[m.cat] || cat.title}: ${m.name}`;
+        const desc = m.note || (catKey === 'sample' ? `Caja de ${m.size} minis.` : cat.desc || '');
+        return `<article class="sr-card">
+          <div class="sr-photo${photo ? '' : ' sr-nophoto'}">${photo ? pic(photo, { sizes: '(min-width: 720px) 300px, 45vw', alt: '' }) : '<img class="logo-inline" alt="">'}</div>
+          <div class="sr-body">
+            <h4 class="sr-name">${escAttr(name)}</h4>
+            ${desc ? `<p class="sr-desc">${escAttr(desc)}</p>` : ''}
+            <p class="sr-price">Precio regular: $${m.price.toFixed(2)}</p>
+            <p class="sr-pts">${fmtPts(pts(m.price))}<small>puntos</small></p>
+            <button type="button" class="sr-btn" data-sr="${m.id}">Canjear recompensa</button>
+          </div>
+        </article>`;
+      }).join('');
+      return `<div class="sr-group"><h4 class="sr-group-h">${groupTitle[catKey] || cat.title}</h4><div class="sr-grid">${cards}</div></div>`;
+    }).join('');
+    document.getElementById('srCatalog').innerHTML = html;
+    rewardsSection.querySelectorAll('.sr-nophoto .logo-inline').forEach(im => { const l = document.querySelector('.nav-logo-img'); if (l) im.src = l.getAttribute('src'); });
+    rewardsSection.addEventListener('click', e => {
+      const b = e.target.closest('.sr-btn');
+      if (b) showToast('Vista previa: el canje todavía no está activo.', true, 2600);
+    });
+    document.getElementById('srClose').addEventListener('click', backHome);
+    // enlace en el menú de pantalla completa (solo en la vista previa)
+    const list = document.querySelector('.ov-list');
+    if (list) { const li = document.createElement('li'); li.innerHTML = '<a class="ov-link" href="#sweet-rewards" data-nav="sweet-rewards">Sweet Rewards</a>'; list.appendChild(li); }
+  }
+
   const openMenu = () => goView('menu');
   function backHome() {
     // si llegó desde la portada, "Volver" es igual que el botón de atrás; si entró directo a #menu, lo llevamos a la portada
@@ -3966,7 +4098,7 @@
   document.getElementById('menuClose').addEventListener('click', backHome);
   document.getElementById('pageBack').addEventListener('click', backHome);
   // null = otra ancla de la misma pantalla (p. ej. #terminos): no se cambia de pantalla
-  const viewFromHash = () => { const h = location.hash.slice(1); return h === 'menu' || h === 'custom' ? h : h === 'personalizados' ? 'custom' : PAGE_OF[h] ? PAGE_OF[h] : !h || HOME_ANCHORS.includes(h) ? 'home' : null; };
+  const viewFromHash = () => { const h = location.hash.slice(1); return h === 'menu' || h === 'custom' ? h : h === 'sweet-rewards' && SWEET.preview ? h : h === 'personalizados' ? 'custom' : PAGE_OF[h] ? PAGE_OF[h] : !h || HOME_ANCHORS.includes(h) ? 'home' : null; };
   const anchorFromHash = () => { const h = location.hash.slice(1); return (HOME_ANCHORS.includes(h) && h !== 'inicio') || (PAGE_OF[h] && PAGE_OF[h] !== h && h !== 'como-funciona') ? h : null; };
   window.addEventListener('popstate', e => {
     const view = viewFromHash();
@@ -3984,6 +4116,7 @@
     if (a.hasAttribute('data-order')) { e.preventDefault(); goOrder(); return; }
     if (id === 'order') { e.preventDefault(); openSheet(); return; }
     if (id === 'personalizados') { e.preventDefault(); openCustom(); return; }
+    if (id === 'sweet-rewards' && SWEET.preview) { e.preventDefault(); goView('sweet-rewards'); return; }
     if (id === 'menu' || id === 'custom') {
       e.preventDefault();
       if (id === 'menu' && a.dataset.tab) { activeFilter = a.dataset.tab; renderFilters(); }
