@@ -1295,24 +1295,22 @@
   .sr-catalog-head { margin: 48px 0 8px; }
   .sr-h { font-family: var(--body); font-weight: 600; font-size: clamp(22px, 3vw, 27px); line-height: 1.2; margin: 0; }
   .sr-sub { font-size: 14.5px; color: var(--ink-soft); margin: 6px 0 0; }
-  .sr-group { margin-top: 30px; }
-  .sr-group-h { font: 600 12px/1.3 var(--body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--caramel-ink); margin: 0 0 12px; }
-  .sr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  @media (min-width: 720px) { .sr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
-  .sr-card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-  .sr-photo { aspect-ratio: 4 / 5; background: var(--cream); overflow: hidden; }
-  .sr-photo > picture { height: 100%; }
-  .sr-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .sr-nophoto { display: grid; place-items: center; }
-  .sr-nophoto img { width: 62%; height: auto; object-fit: contain; opacity: 0.85; }
-  .sr-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 14px 14px 16px; }
-  .sr-name { font: 600 15.5px/1.3 var(--body); margin: 0; color: var(--ink); }
-  .sr-desc { font-size: 13px; line-height: 1.4; color: var(--ink-soft); margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .sr-price { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; }
-  .sr-pts { font: 600 19px/1.2 var(--body); color: var(--brand); margin: 2px 0 12px; font-variant-numeric: tabular-nums; }
-  .sr-pts small { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-left: 4px; }
-  .sr-btn { margin-top: auto; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--espresso); background: none; color: var(--espresso); font: 600 11.5px/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .sr-group { margin-top: 44px; }
+  .sr-rows { margin-top: 4px; }
+  .sr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .sr-rows .sr-row:first-child { border-top: 0; }
+  .sr-row.has-photo { grid-template-columns: 74px minmax(0, 1fr) auto; }
+  .sr-ri { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .sr-ri b { font: 500 16px/1.3 var(--body); color: var(--ink); }
+  .sr-note { font-size: 13px; color: var(--ink-soft); font-style: italic; }
+  .sr-price { font-size: 13px; color: var(--ink-soft); }
+  .sr-act { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .sr-pts { font: 600 18px/1.1 var(--body); color: var(--brand); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sr-pts small { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-left: 4px; }
+  .sr-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--espresso); background: none; color: var(--espresso); font: 600 11.5px/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
   .sr-btn:hover { background: var(--espresso); color: #fbf3e6; }
+  .sr-btn-long { display: none; }
+  @media (min-width: 720px) { .sr-btn-long { display: inline; } .sr-act { flex-direction: row; align-items: center; gap: 18px; } }
   .sr-rules { margin: 44px 0 56px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); }
   .sr-rules summary { cursor: pointer; padding: 16px 18px; font: 600 15px/1.3 var(--body); }
   .sr-rules ol { margin: 0; padding: 0 22px 18px 40px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
@@ -4059,25 +4057,26 @@
       const cat = CATEGORIES.find(c => c.key === catKey);
       const items = CATALOG.filter(m => m.cat === catKey && !unavailable(m) && !SWEET.exclude.includes(m.id));
       if (!cat || !items.length) return '';
-      const cards = items.map(m => {
-        const photo = ITEM_PHOTO[m.id] || CAT_PHOTO[m.cat];
-        const name = catKey === 'cookies' || catKey === 'mystery' || catKey === 'sample' ? m.name : `${CAT_LABEL[m.cat] || cat.title}: ${m.name}`;
-        const desc = m.note || (catKey === 'sample' ? `Caja de ${m.size} minis.` : cat.desc || '');
-        return `<article class="sr-card">
-          <div class="sr-photo${photo ? '' : ' sr-nophoto'}">${photo ? pic(photo, { sizes: '(min-width: 720px) 300px, 45vw', alt: '' }) : '<img class="logo-inline" alt="">'}</div>
-          <div class="sr-body">
-            <h4 class="sr-name">${escAttr(name)}</h4>
-            ${desc ? `<p class="sr-desc">${escAttr(desc)}</p>` : ''}
-            <p class="sr-price">Precio regular: $${m.price.toFixed(2)}</p>
-            <p class="sr-pts">${fmtPts(pts(m.price))}<small>puntos</small></p>
-            <button type="button" class="sr-btn" data-sr="${m.id}">Canjear recompensa</button>
-          </div>
-        </article>`;
+      const photo = CAT_PHOTO[catKey];
+      const desc = catKey === 'mystery' ? 'Endulzao escoge los postres por ti: una caja sorpresa.' : cat.desc || '';
+      const rows = items.map(m => {
+        const own = ITEM_PHOTO[m.id];
+        const note = m.note || (catKey === 'sample' ? `Caja de ${m.size} minis` : '');
+        return `<div class="sr-row${own ? ' has-photo' : ''}">
+          ${own ? `<div class="item-photo">${pic(own, { sizes: '74px', alt: '' })}</div>` : ''}
+          <div class="sr-ri"><b>${escAttr(m.name)}</b>${note ? `<span class="sr-note">${escAttr(note)}</span>` : ''}<span class="sr-price">Precio regular: $${m.price.toFixed(2)}</span></div>
+          <div class="sr-act"><span class="sr-pts">${fmtPts(pts(m.price))}<small>puntos</small></span><button type="button" class="sr-btn" data-sr="${m.id}" aria-label="Canjear recompensa: ${escAttr(qualifiedName(m))}">Canjear<span class="sr-btn-long"> recompensa</span></button></div>
+        </div>`;
       }).join('');
-      return `<div class="sr-group"><h4 class="sr-group-h">${groupTitle[catKey] || cat.title}</h4><div class="sr-grid">${cards}</div></div>`;
+      return `<div class="sr-group">
+        <div class="menu-cat-head${photo ? ' has-photo' : ''}">
+          ${photo ? `<div class="cat-photo">${pic(photo, { sizes: '(min-width: 720px) 220px, 150px', alt: '' })}</div>` : ''}
+          <div class="cat-text"><h3>${groupTitle[catKey] || cat.title}</h3>${desc ? `<p class="cat-desc">${escAttr(desc)}</p>` : ''}</div>
+        </div>
+        <div class="sr-rows">${rows}</div>
+      </div>`;
     }).join('');
     document.getElementById('srCatalog').innerHTML = html;
-    rewardsSection.querySelectorAll('.sr-nophoto .logo-inline').forEach(im => { const l = document.querySelector('.nav-logo-img'); if (l) im.src = l.getAttribute('src'); });
     rewardsSection.addEventListener('click', e => {
       const b = e.target.closest('.sr-btn');
       if (b) showToast('Vista previa: el canje todavía no está activo.', true, 2600);
