@@ -1348,7 +1348,7 @@
           <div class="hero-ctas">
             <a class="btn btn-primary btn-lg btn-order" id="heroOrder" href="#menu" data-order hidden>Ordenar</a>
             <a class="btn btn-primary btn-lg" id="heroMenuBtn" href="#menu">Ver el menú <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost btn-lg" href="#nosotros">Conoce a Ino</a>
+            <a class="btn btn-ghost btn-lg" id="heroAbout" href="#nosotros">Conoce a Ino</a>
           </div>
         </div>
         <div class="hero-media">
@@ -2597,6 +2597,10 @@
     const open = !blocked(), mode = saleMode();
     document.getElementById('navOrder').hidden = !open;
     document.getElementById('heroOrder').hidden = !open;
+    // con la venta abierta: Ordenar es el botón fuerte, Ver el menú pasa a contorno y Conoce a Ino queda en el menú de arriba
+    const hm = document.getElementById('heroMenuBtn');
+    hm.classList.toggle('btn-primary', !open); hm.classList.toggle('btn-ghost', open);
+    document.getElementById('heroAbout').hidden = open;
     const li = document.getElementById('ovOrderItem');
     if (!li) return;
     if (open) li.innerHTML = '<a class="ov-link ov-order" href="#menu" data-order>Ordenar</a>';
