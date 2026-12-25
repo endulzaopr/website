@@ -3779,10 +3779,11 @@
       };
       const ease = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
       const out = u => 1 - Math.pow(1 - u, 3);
+      const FIX = q.get('en') !== null && q.get('en') !== '' ? Number(q.get('en')) : null;
       let begin = null, seg = 0;
       function frame(now) {
         if (begin === null) begin = now + 250;   // primero se ve "¿Nuestra especialidad?"
-        const t = now - begin;
+        const t = FIX !== null ? FIX : now - begin;   // &en=1500 congela la animación en ese milisegundo (para revisarla)
         if (t < 0) return requestAnimationFrame(frame);
         if (t < ENTER) {   // el batidor llega desde arriba a la derecha al punto donde empieza la E
           const u = out(t / ENTER);
