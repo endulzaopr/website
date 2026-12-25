@@ -1168,8 +1168,8 @@
   img { max-width: 100%; }
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
-<script>/* vista previa de fondos: ?fondo=1/2/3 (se puede quitar cuando Gabriel escoja) */
-(function(){var f=new URLSearchParams(location.search).get('fondo');if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(new URLSearchParams(location.search).get('anuncio')==='1')document.documentElement.setAttribute('data-anuncio','1');})();</script>
+<script>/* fondo y anuncio (Gabriel, 2026-12-24: le gustaron el papel de antes = fondo 4 y el anuncio estilo Lucía). ?fondo=1/2/3 o ?anuncio=0 solo para comparar */
+(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');})();</script>
 </head>
 <body>
 <!-- TEMPORADA (2026-11-27): el diseño de temporada se prende y se apaga SOLO aquí.
