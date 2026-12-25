@@ -3788,6 +3788,7 @@
         word.removeAttribute('mask'); letterG.remove(); full.remove(); dot.setAttribute('opacity', 1); dot.removeAttribute('transform'); spark.remove();
         setLogo(false); ov.remove();
         if (onScroll) window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('hashchange', finish);
       };
       let seen = false; try { seen = sessionStorage.getItem('endulzao-firma') === '1'; } catch (e) { /* nada */ }
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3797,6 +3798,7 @@
       const y0 = window.scrollY;
       onScroll = () => { if (Math.abs(window.scrollY - y0) > 80) finish(); };   // si baja la página, no se queda a medias
       window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('hashchange', finish, { once: true });
 
       // ---- línea de tiempo
       const len = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); return L; };
@@ -3841,6 +3843,8 @@
       function frame(now) {
         if (done) return;
         if (document.hidden || root.classList.contains('ov-open')) return finish();
+        const hb = svg.getBoundingClientRect();   // si la frase ya no está en pantalla (otra página, menú), se termina al instante
+        if (!hb.width || hb.bottom < -40 || hb.top > innerHeight + 40) return finish();
         if (begin === null) begin = now + 300;   // primero se ve el logo completo y "¿Nuestra especialidad?"
         const t = FIX !== null ? FIX : now - begin;
         if (t < 0) return requestAnimationFrame(frame);
