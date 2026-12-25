@@ -973,16 +973,20 @@
 
   /* portada: la foto manda. Celular: foto de borde a borde arriba y el texto debajo; computadora: mitad y mitad */
   .hero { padding: 0 0 clamp(52px, 7vw, 104px); }
-  .hero-grid { gap: 30px; }
+  .hero-grid { gap: 22px; }
   .hero-media { order: -1; margin: 0 calc(var(--gutter) * -1); }
-  .hero-main { border-radius: 0; aspect-ratio: 4 / 3; }
-  .hero .lead { margin-top: 18px; max-width: 44ch; }
-  .hero-ctas { margin-top: 32px; }
+  /* en el celular la foto es más baja (Gabriel, 2026-12-24) para que el título y Ver el menú se vean en la primera pantalla */
+  .hero-main { border-radius: 0; aspect-ratio: 2 / 1; }
+  .hero-main img { object-position: 50% 45%; }
+  .hero .lead { margin-top: 14px; max-width: 44ch; }
+  .hero-ctas { margin-top: 24px; }
   @media (min-width: 900px) {
     .hero { padding-top: clamp(20px, 3vw, 44px); }
     .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(48px, 6vw, 96px); }
     .hero-media { order: 0; margin: 0; }
     .hero-main { aspect-ratio: 4 / 5; }
+    .hero .lead { margin-top: 18px; }
+    .hero-ctas { margin-top: 32px; }
   }
 
   /* próximas ventas */
@@ -2051,9 +2055,9 @@
     // Ino's Secret cambia en cada venta. El sabor NUNCA se escribe en esta página (es pública): solo la pista en "note".
     { id: 'cr-strawberry', cat: 'cinnamon-rolls', name: "Ino's Secret", price: 9, tag: 'Mystery', tagStyle: 'mystery', note: 'Cambia de venta en venta: el sabor es sorpresa.' },
 
-    // Carrot Cheesecake Cookie (2026-10-26): edición limitada. La etiqueta "Limited time only" no tiene fecha de fin y no
-    // depende de las fechas de la venta: cuando se acabe, se borra esta línea. Foto propia desde el 2026-12-10 (ITEM_PHOTO).
-    { id: 'ck-carrot', cat: 'cookies', name: 'Carrot Cheesecake Cookie', price: 4, tag: 'Limited time only', tagStyle: 'limited' },
+    // Carrot Cheesecake Cookie: se queda en el menú (Gabriel, 2026-12-24), sin la etiqueta "Limited time only".
+    // Foto propia desde el 2026-12-10 (ITEM_PHOTO).
+    { id: 'ck-carrot', cat: 'cookies', name: 'Carrot Cheesecake Cookie', price: 4 },
     { id: 'ck-smores', cat: 'cookies', name: "S'mores Cookie", price: 4 },
     // Brookie: fuera del menú (2026-10-22). La hoja tampoco acepta brookies; los pedidos viejos con Brookie se quedan en la hoja.
     { id: 'ck-triplechoc', cat: 'cookies', name: 'Triple Chocolate Cookie', price: 4 },
