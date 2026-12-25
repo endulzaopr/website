@@ -1315,6 +1315,18 @@
   .sr-rules summary { cursor: pointer; padding: 16px 18px; font: 600 15px/1.3 var(--body); }
   .sr-rules ol { margin: 0; padding: 0 22px 18px 40px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
   .sr-rules li + li { margin-top: 6px; }
+  .sr-lookup { margin: 44px 0 0; padding: 22px 20px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); }
+  .sr-look { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .sr-look input { flex: 1 1 170px; min-height: 46px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r); background: #fff; font: 16px var(--body); color: var(--ink); }
+  .sr-look .btn, .sr-look .sr-btn { flex: 0 0 auto; min-height: 46px; }
+  .sr-msg { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .sr-msg:empty { display: none; }
+  .sr-pay { margin: 18px 0 4px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: color-mix(in srgb, var(--brand) 4%, transparent); }
+  .sr-pay .lbl { font-weight: 600; }
+  .sr-pay .s { font-size: 13.5px; color: var(--ink-soft); margin: 4px 0 0; }
+  .sr-use { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 15px; }
+  .sr-use input[type="checkbox"] { width: 20px; height: 20px; flex: 0 0 auto; }
+  .sr-use input[type="number"] { width: 96px; min-height: 40px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r); font: 16px var(--body); }
 
   /* ---- CELULAR CON EL ORDEN DE LA COMPUTADORA (Gabriel, 2026-12-25). En la computadora cada producto del menú tiene
      su foto chica al lado del nombre y las 4 pestañas se ven completas. En el celular la foto ocupaba toda la pantalla
@@ -1608,6 +1620,16 @@
         <li><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></span><b>2. Acumula</b><span id="srStepEarn"></span></li>
         <li><span class="sr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13"/><path d="M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1Z"/></svg></span><b>3. Redime</b><span>Cambia tus puntos por postres o descuentos.</span></li>
       </ol>
+      <div class="sr-lookup" id="srLookup">
+        <h3 class="sr-h">Ver mis puntos</h3>
+        <p class="sr-sub">Usa el teléfono y el apellido de tus pedidos.</p>
+        <div class="sr-look">
+          <input id="srTel" type="tel" placeholder="787-000-0000" inputmode="tel" autocomplete="tel" aria-label="Tu teléfono">
+          <input id="srAp" type="text" placeholder="Tu apellido" autocomplete="family-name" aria-label="Tu apellido">
+          <button type="button" class="btn btn-primary" id="srBtn">Ver mis puntos</button>
+        </div>
+        <p class="sr-msg" id="srMsg" role="status"></p>
+      </div>
       <div class="sr-catalog-head">
         <h3 class="sr-h">Canjea tus puntos</h3>
         <p class="sr-sub" id="srRate"></p>
@@ -1793,6 +1815,19 @@
         <input id="custPhone" type="tel" placeholder="787-000-0000" inputmode="tel" autocomplete="tel">
       </div>
     </div>
+    <div class="sr-pay" id="srPay" hidden>
+      <div class="lbl">Sweet Rewards</div>
+      <p class="s">¿Tienes puntos? Escribe tu apellido y los buscamos con el teléfono de arriba.</p>
+      <div class="sr-look">
+        <input id="srPayAp" type="text" placeholder="Tu apellido" autocomplete="family-name" aria-label="Tu apellido">
+        <button type="button" class="sr-btn" id="srPayBtn">Ver mis puntos</button>
+      </div>
+      <p class="sr-msg" id="srPayMsg" role="status"></p>
+      <div id="srPayUse" hidden>
+        <label class="sr-use"><input type="checkbox" id="srPayOn"><span>Usar <input id="srPayPts" type="number" inputmode="numeric" min="100" step="1" aria-label="Puntos que quieres usar"> puntos en este pedido</span></label>
+        <p class="s" id="srPayNote"></p>
+      </div>
+    </div>
     <div class="pay-group allergy-group" role="radiogroup" aria-labelledby="allergyLbl">
       <div class="lbl" id="allergyLbl">¿Alguna alergia alimentaria?</div>
       <label class="pay-opt"><input type="radio" name="allergy" value="no"><span><b>No tengo alergias</b></span></label>
@@ -1894,6 +1929,12 @@
   // --- CONFIGURACIÓN: reemplaza con la información real de contacto de Endulzao ---
   // Registro automático de pedidos en la hoja de Google de Inochka (ver carpeta "sheets"). Mientras `url` esté vacío, no se envía nada.
   const SHEET_LOG = { url: 'https://script.google.com/macros/s/AKfycbxkPrfyvOiUccFRpGJIwuY_qjJXZUe_2HcXGmSEg265IVqjzoxwqIdnOH2lBqR7qfysBQ/exec', token: 'ea03658630c261474f7ef3d4' };
+  // Sweet Rewards (VISTA PREVIA, solo con ?rewards=1; Gabriel 2026-12-25): los puntos se consultan y se canjean en una
+  // implementación aparte del mismo script (Puntos.gs), así la de los pedidos sigue igual. La página nunca calcula el balance:
+  // pide el balance al script y el script vuelve a revisar todo al canjear. Sin ?rewards=1 nada de esto se ve ni se usa.
+  const SR_PREVIEW = new URLSearchParams(location.search).get('rewards') === '1';
+  const SR_URL = 'https://script.google.com/macros/s/AKfycbw3s-DS_DkzgQ1lioNMYzwJJF52OK3h1zTGL5sIBsm8C6FIHRvlRNOTRROnv5WnrtBAnQ/exec';
+  const srState = { found: false, tel: '', ap: '', nombre: '', puntos: 0 };   // lo último que dijo el script (solo para mostrar)
   // Contador de visitas (GoatCounter): el código de la cuenta, ej. 'endulzao' para https://endulzao.goatcounter.com. Vacío = no se cuenta nada.
   // GoatCounter no cuenta las visitas dentro de un iframe (la copia en Claude) ni desde localhost.
   const GOATCOUNTER = 'endulzao';
@@ -3340,7 +3381,8 @@
       const extra = (am.discount ? `<div class="cart-line cart-fee cart-discount"><span>Descuento de preorden <small>(una vez por pedido, hasta el ${dayMonth(preorderEnd())})</small></span><span class="cart-line-right">−$${am.discount.toFixed(2)}</span></div>` : '')
         + (am.fee ? `<div class="cart-line cart-fee"><span>${am.fee.label} <small>${am.fee.waived ? `(gratis: tus productos suman $${am.fee.freeFrom} o más)` : am.fee.freeFrom ? `(te faltan $${Math.ceil(am.fee.freeFrom - subtotal)} para que sea gratis)` : ''}</small></span><span class="cart-line-right">${am.fee.waived ? 'Gratis' : '$' + am.fee.amount.toFixed(2)}</span></div>` : '');
       const totalHtml = extra ? extra + `<div class="cart-subtotal"><span>Total a pagar</span><span class="amt">$${am.toPay.toFixed(2)}</span></div>` : '';
-      cartLinesEl.innerHTML = catalogHtml + customHtml + `<div class="cart-subtotal"><span>Subtotal</span><span class="amt">$${subtotal.toFixed(2)}</span></div>` + totalHtml + nudge;
+      const srPts = srUsable(am), srHtml = srPts ? `<div class="cart-line cart-fee cart-discount"><span>Sweet Rewards <small>(${srPts.toLocaleString('es-PR')} puntos; se confirma al enviar)</small></span><span class="cart-line-right">−$${(srPts / 100).toFixed(2)}</span></div><div class="cart-subtotal"><span>Total con puntos</span><span class="amt">$${Math.max(0, am.toPay - srPts / 100).toFixed(2)}</span></div>` : '';
+      cartLinesEl.innerHTML = catalogHtml + customHtml + `<div class="cart-subtotal"><span>Subtotal</span><span class="amt">$${subtotal.toFixed(2)}</span></div>` + totalHtml + srHtml + (SR_PREVIEW ? '' : nudge);
     }
 
     const { msg, name, phone, allergyMissing, slotMissing, hasContent } = buildMessage();
@@ -3603,7 +3645,7 @@
   };
   document.addEventListener('input', e => {
     const el = e.target;
-    if (el.id !== 'custPhone' && el.id !== 'cuPhone') return;
+    if (el.id !== 'custPhone' && el.id !== 'cuPhone' && el.id !== 'srTel') return;
     const f = fmtPhone(el.value);
     if (f !== el.value) el.value = f;
   }, true);
@@ -3676,17 +3718,33 @@
       if (['agotado', 'cerrado', 'precio'].indexOf(verdict.rechazo) >= 0) checkStatus();
       return;
     }
+    // Sweet Rewards (vista previa): con el pedido ya en la hoja, el script aparta los puntos y dice cuánto se rebaja.
+    // La hoja guarda el mismo msg de siempre (con el total sin puntos); la rebaja va solo en el texto de WhatsApp y en el pago.
+    let paid = toPay, srLine = '';
+    const srWant = SR_PREVIEW ? srUsable(buildMessage().amounts) : 0;
+    if (srWant) {
+      if (verdict === 'ok') {
+        waBtn.textContent = 'Aplicando tus puntos…'; waBtn.setAttribute('aria-busy', 'true'); waBtn.classList.add('is-busy'); confirming = true;
+        const r = await srCall({ accion: 'canje', telefono: document.getElementById('custPhone').value, apellido: srState.ap, ref: orderRef, puntos: srWant });
+        confirming = false; waBtn.textContent = label; waBtn.removeAttribute('aria-busy'); waBtn.classList.remove('is-busy');
+        if (r && r.ok && r.aplicado) {
+          paid = Math.max(0, Math.round((toPay - r.dolares) * 100) / 100);
+          srLine = `Sweet Rewards: uso ${r.puntosUsados} puntos (−$${Number(r.dolares).toFixed(2)}). Total a pagar con puntos: $${paid.toFixed(2)}\n`;
+          srState.puntos = r.puntos;
+        } else showToast((r && r.mensaje) || 'No pudimos aplicar tus puntos ahora. Tu pedido sigue con el total normal.', true, 5200);
+      } else showToast('No pudimos aplicar tus puntos ahora. Tu pedido sigue con el total normal.', true, 5200);
+    }
     track('pedido-whatsapp', 'Tocó "Enviar por WhatsApp"');
-    sentWa.dataset.total = toPay.toFixed(2);
+    sentWa.dataset.total = paid.toFixed(2);
     // la hoja recibe el mismo msg de siempre; solo el texto de WhatsApp lleva, al final, cómo pagar (2026-12-15)
-    sentWa.href = waLink(msg + `\nPara pagar: envía $${toPay.toFixed(2)} por ATH Móvil al ${athTo()} y escribe la Ref ${orderRef} en el mensaje de ATH. Luego manda aquí el screenshot del pago.\n`);
+    sentWa.href = waLink(msg + (srLine ? '\n' + srLine : '') + `\nPara pagar: envía $${paid.toFixed(2)} por ATH Móvil al ${athTo()} y escribe la Ref ${orderRef} en el mensaje de ATH. Luego manda aquí el screenshot del pago.\n`);
     sentWa.textContent = 'Enviar por WhatsApp';
     sentWa.dataset.ref = orderRef;
     const first = document.getElementById('custName').value.trim().split(/\s+/)[0];
     document.getElementById('sentTitle').textContent = first ? `¡Casi listo, ${first}!` : '¡Casi listo!';
     const what = preorderMode ? 'preorden' : 'pedido';
     sentWa.dataset.what = what;
-    document.getElementById('sentText').textContent = `Falta un paso: envíanos tu ${what} por WhatsApp (Ref ${orderRef}). Luego envía el pago de $${toPay.toFixed(2)} por ${payDest()}, con la Ref en el mensaje de ATH, y la evidencia en el mismo chat. Confirmamos tu ${what} cuando recibamos el pago.`;
+    document.getElementById('sentText').textContent = `Falta un paso: envíanos tu ${what} por WhatsApp (Ref ${orderRef}). Luego envía el pago de $${paid.toFixed(2)} por ${payDest()}, con la Ref en el mensaje de ATH, y la evidencia en el mismo chat. Confirmamos tu ${what} cuando recibamos el pago.`;
     document.getElementById('sentDone').hidden = true;
     document.getElementById('sentBack').hidden = false;
     showSent(true);
@@ -4023,27 +4081,97 @@
   })();
 
   // ---- SWEET REWARDS (vista previa, solo con ?rewards=1; Gabriel 2026-12-25) ----
-  // Puntos: 1 por cada $1 elegible; canje: 20 puntos = $1 de producto. Los puntos de cada producto salen solos de su precio
+  // Puntos: 10 por cada $1 elegible; canje: 100 puntos = $1 de producto (Gabriel, 2026-12-25). Los puntos de cada producto salen solos de su precio
   // actual en CATALOG (precio × pointsPerDollar), así que si cambia un precio, cambian sus puntos. Para sacar un producto del
-  // catálogo de canje, pon su id en "exclude". Todavía no se guarda ni se canjea nada: falta escoger cómo verá cada cliente sus puntos.
+  // catálogo de canje, pon su id en "exclude". El balance lo guarda y lo revisa el script (Puntos.gs); la página solo lo muestra.
   const SWEET = {
-    preview: new URLSearchParams(location.search).get('rewards') === '1',
-    earnPerDollar: 1,
-    pointsPerDollar: 20,
+    preview: SR_PREVIEW,
+    earnPerDollar: 10,
+    pointsPerDollar: 100,
     exclude: [],
     rules: [
       'No hay compra mínima para acumular puntos.',
-      'Acumulas 1 punto por cada $1 elegible que compras.',
+      'Acumulas 10 puntos por cada $1 elegible que compras.',
+      '100 puntos = $1 para usar en tus pedidos (desde 100 puntos).',
+      'Para ver o usar tus puntos, usa el teléfono y el apellido de tus pedidos.',
       'Los puntos se suman cuando el pedido se completa (pagado y entregado).',
       'Los descuentos reducen la cantidad que acumula puntos.',
       'Los impuestos y los cargos de entrega o de pick-up no dan puntos.',
       'Los puntos no se pueden pasar a otra persona.',
       'Los puntos no se cambian por dinero.',
       'Los pedidos cancelados o reembolsados no dan puntos.',
-      'Los puntos canjeados se restan cuando se confirma el canje.',
+      'Los puntos que usas se apartan al enviar el pedido, se restan cuando Endulzao lo confirma y vuelven a tu balance si se cancela.',
+      'La parte del pedido que pagas con puntos no acumula puntos.',
       'Por ahora, los puntos no vencen.',
     ],
   };
+  // --- puntos: consulta y canje con el script (la página solo muestra lo que el script contesta) ---
+  let srPreset = 0;   // puntos sugeridos por el botón "Canjear" del catálogo
+  function srCall(body) {
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctl) ctl.abort(); }, 25000);
+    return fetch(SR_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(Object.assign({ token: SHEET_LOG.token, kind: 'puntos' }, body)), signal: ctl ? ctl.signal : undefined })
+      .then(r => r.json()).catch(() => null).then(r => { clearTimeout(timer); return r; });
+  }
+  async function srLookup(tel, ap) {
+    const r = await srCall({ accion: 'consulta', telefono: tel, apellido: ap });
+    if (r && r.ok) Object.assign(srState, { found: true, tel: tel.replace(/\D/g, ''), ap, nombre: r.nombre || '', puntos: Math.max(0, Math.floor(Number(r.puntos) || 0)) });
+    return r;
+  }
+  function srBalanceText(r) {
+    const p = Math.max(0, Math.floor(Number(r.puntos) || 0));
+    return `${r.nombre ? r.nombre + ', tienes' : 'Tienes'} ${p.toLocaleString('es-PR')} puntos (equivalen a $${(p / 100).toFixed(2)}).`
+      + (r.apartados > 0 ? ` Además, ${Number(r.apartados).toLocaleString('es-PR')} están apartados en un pedido sin confirmar.` : '')
+      + (p < 100 ? ' Puedes canjear desde 100 puntos.' : '');
+  }
+  // cuántos puntos se usan en este pedido según lo escogido (0 = ninguno). Tope: lo que cuestan los productos.
+  function srUsable(am) {
+    if (!SR_PREVIEW || !srState.found) return 0;
+    const on = document.getElementById('srPayOn'), inp = document.getElementById('srPayPts');
+    if (!on || !on.checked) return 0;
+    const phone = document.getElementById('custPhone').value.replace(/\D/g, '');
+    if (phone !== srState.tel) return 0;   // cambió el teléfono: hay que buscar otra vez
+    const cap = Math.floor(Math.max(0, am.products - am.discount) * 100 + 1e-6);
+    const n = Math.min(Math.floor(Number(inp.value) || 0), srState.puntos, cap);
+    return n >= 100 ? n : 0;
+  }
+  function srSyncUse() {
+    const use = document.getElementById('srPayUse');
+    if (!use) return;
+    const phone = document.getElementById('custPhone').value.replace(/\D/g, '');
+    const show = srState.found && phone === srState.tel && srState.puntos >= 100;
+    use.hidden = !show;
+    if (!show) return;
+    const am = buildMessage().amounts, cap = Math.floor(Math.max(0, am.products - am.discount) * 100 + 1e-6), max = Math.min(srState.puntos, cap);
+    const on = document.getElementById('srPayOn'), inp = document.getElementById('srPayPts');
+    inp.max = max;
+    if (srPreset) { on.checked = true; inp.value = Math.min(Math.max(srPreset, 100), max); srPreset = 0; }
+    else if (!inp.value || Number(inp.value) > max) inp.value = max;
+    document.getElementById('srPayNote').textContent = max >= 100
+      ? `Puedes usar hasta ${max.toLocaleString('es-PR')} puntos ($${(max / 100).toFixed(2)}) en este pedido. Se apartan al enviar y se descuentan cuando Endulzao confirme tu pedido; si se cancela, vuelven a tu balance.`
+      : 'Añade productos para usar tus puntos (se pueden usar desde 100).';
+  }
+  if (SR_PREVIEW) {
+    const box = document.getElementById('srPay');
+    if (box) {
+      box.hidden = false;
+      const msg = document.getElementById('srPayMsg'), btn = document.getElementById('srPayBtn');
+      btn.addEventListener('click', async () => {
+        const tel = document.getElementById('custPhone').value, ap = document.getElementById('srPayAp').value.trim();
+        if (tel.replace(/\D/g, '').length !== 10 || !ap) { msg.textContent = 'Escribe arriba tu teléfono (10 dígitos) y aquí tu apellido.'; return; }
+        btn.disabled = true; msg.textContent = 'Buscando tus puntos…';
+        const r = await srLookup(tel, ap);
+        btn.disabled = false;
+        msg.textContent = r && r.ok ? srBalanceText(r) : (r && r.mensaje) || 'No pudimos revisar tus puntos ahora. Intenta en un rato.';
+        if (!(r && r.ok)) srState.found = false;
+        srSyncUse(); renderSummary();
+      });
+      document.addEventListener('input', e => {
+        if (e.target.id === 'srPayPts' || e.target.id === 'custPhone') { if (e.target.id === 'custPhone') srSyncUse(); renderSummary(); }
+      });
+      document.addEventListener('change', e => { if (e.target.id === 'srPayOn' || e.target.id === 'srPayPts') { srSyncUse(); renderSummary(); } });
+    }
+  }
   const rewardsSection = document.getElementById('sweet-rewards');
   if (SWEET.preview && rewardsSection) {
     const pts = price => Math.round(Math.round(price * 100) * SWEET.pointsPerDollar / 100);
@@ -4078,9 +4206,28 @@
       </div>`;
     }).join('');
     document.getElementById('srCatalog').innerHTML = html;
+    // "Canjear": añade el postre al pedido y deja listos sus puntos (precio × 100); el script revisa el balance al enviar
     rewardsSection.addEventListener('click', e => {
       const b = e.target.closest('.sr-btn');
-      if (b) showToast('Vista previa: el canje todavía no está activo.', true, 2600);
+      if (!b) return;
+      const m = CATALOG.find(x => x.id === b.dataset.sr);
+      if (!m) return;
+      if (blocked()) { showToast(blockedMsg(), true, 4200); return; }
+      changeQty(m.id, 1);
+      srPreset = pts(m.price);
+      openSheet();
+      srSyncUse();
+      showToast(srState.found ? `Añadimos ${qualifiedName(m)}. Usa tus puntos abajo.` : `Añadimos ${qualifiedName(m)}. Escribe tu apellido en Sweet Rewards para usar tus puntos.`, true, 4200);
+    });
+    // "Ver mis puntos" en la página de Sweet Rewards
+    const srMsg = document.getElementById('srMsg'), srBtn = document.getElementById('srBtn');
+    srBtn.addEventListener('click', async () => {
+      const tel = document.getElementById('srTel').value, ap = document.getElementById('srAp').value.trim();
+      if (tel.replace(/\D/g, '').length !== 10 || !ap) { srMsg.textContent = 'Escribe tu teléfono (10 dígitos) y tu apellido.'; return; }
+      srBtn.disabled = true; srMsg.textContent = 'Buscando tus puntos…';
+      const r = await srLookup(tel, ap);
+      srBtn.disabled = false;
+      srMsg.textContent = r && r.ok ? srBalanceText(r) : (r && r.mensaje) || 'No pudimos revisar tus puntos ahora. Intenta en un rato.';
     });
     document.getElementById('srClose').addEventListener('click', backHome);
     // enlace en el menú de pantalla completa (solo en la vista previa)
