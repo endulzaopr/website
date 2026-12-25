@@ -1113,6 +1113,36 @@
   html[data-fondo="3"]::before { display: none; }
   html[data-fondo="3"] .section-alt { background: #f3ebdf; }
   html[data-fondo="3"] .mm-feature { background: #efe5d6; }
+
+  /* 4: el papel de antes del rediseño (pergamino cálido con fibras, el de la copia de seguridad), sobre el diseño nuevo */
+  html[data-fondo="4"] {
+    --ivory: #f5ebdd;
+    --paper-texture: var(--paper-fibers) 0 0 / 700px 700px, var(--paper-fibers-2) 0 0 / 523px 523px, var(--paper-tone) 0 0 / 600px 600px;
+    background: #f5ebdd;
+  }
+  html[data-fondo="4"]::before { display: none; }
+  html[data-fondo="4"] body { background: var(--paper-texture), var(--ivory); }
+  html[data-fondo="4"] .section-alt { background: linear-gradient(rgba(251, 247, 240, 0), rgba(251, 247, 240, 0.45) 140px, rgba(251, 247, 240, 0.45) calc(100% - 140px), rgba(251, 247, 240, 0)); }
+
+  /* ---- VISTA PREVIA DEL ANUNCIO (?anuncio=1): barra al estilo de Lucía Pâtisserie.
+     Misma franja clara que el encabezado, letra oscura en mayúsculas y negrita, separadores de línea fina,
+     y los avisos corren de derecha a izquierda (tocar o pasar el ratón la pausa). Textos iguales a los de ahora. */
+  html[data-anuncio="1"] .announce {
+    background: var(--ivory); color: var(--espresso);
+    font: 700 11px/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+  }
+  html[data-anuncio="1"] .announce-track { display: flex; width: max-content; justify-content: flex-start; animation: announce-move var(--announce-dur, 30s) linear infinite; }
+  html[data-anuncio="1"] .announce-group { flex-wrap: nowrap; padding: 0; }
+  html[data-anuncio="1"] .announce-item { white-space: nowrap; padding: 10px 0; }
+  html[data-anuncio="1"] a.announce-item { text-decoration: none; }
+  html[data-anuncio="1"] .announce-sep { font-size: 0; width: 1px; height: 14px; margin: 0 30px; background: currentColor; opacity: 0.3; }
+  html[data-anuncio="1"] .announce:hover .announce-track,
+  html[data-anuncio="1"] .announce.paused .announce-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-anuncio="1"] .announce-track { animation: none; width: auto; justify-content: center; }
+    html[data-anuncio="1"] .announce-group { flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+  }
 </style>
 <meta name="description" content="Repostería en Puerto Rico: mini tartas vascas, cinnamon rolls, cookies y cheesecakes hechos desde cero. Ordena en línea, paga por ATH Móvil y recoge en tu turno de pick-up.">
 <link rel="canonical" href="https://endulzaopr.github.io/website/">
@@ -1139,7 +1169,7 @@
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
 <script>/* vista previa de fondos: ?fondo=1/2/3 (se puede quitar cuando Gabriel escoja) */
-(function(){var f=new URLSearchParams(location.search).get('fondo');if(f==='1'||f==='2'||f==='3')document.documentElement.setAttribute('data-fondo',f);})();</script>
+(function(){var f=new URLSearchParams(location.search).get('fondo');if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(new URLSearchParams(location.search).get('anuncio')==='1')document.documentElement.setAttribute('data-anuncio','1');})();</script>
 </head>
 <body>
 <!-- TEMPORADA (2026-11-27): el diseño de temporada se prende y se apaga SOLO aquí.
@@ -3694,6 +3724,17 @@
   function layoutAnuncios() {
     const bar = document.getElementById('announce'), track = document.getElementById('announceTrack');
     if (bar.hidden || !anuncioHtml) return;
+    clearInterval(anuncioTimer);
+    if (document.documentElement.getAttribute('data-anuncio') === '1') {   // vista previa estilo Lucía: los avisos corren
+      track.innerHTML = `<div class="announce-group">${anuncioHtml}</div>`;
+      const g0 = track.firstElementChild, one0 = g0.scrollWidth;
+      if (!one0 || !bar.clientWidth) return;
+      const reps0 = Math.min(8, Math.max(1, Math.ceil(bar.clientWidth / one0)));
+      g0.innerHTML = anuncioHtml.repeat(reps0);
+      track.insertAdjacentHTML('beforeend', `<div class="announce-group" aria-hidden="true">${g0.innerHTML}</div>`);
+      track.style.setProperty('--announce-dur', Math.max(18, g0.scrollWidth / 45) + 's');
+      return;
+    }
     // ronda 2: un aviso a la vez, sin texto que corre; cambia al próximo cada 6 segundos (así la barra ocupa una sola línea)
     const show = () => { track.innerHTML = `<div class="announce-group">${anuncioItems[anuncioIdx % anuncioItems.length]}</div>`; };
     anuncioIdx = anuncioIdx % Math.max(1, anuncioItems.length);
