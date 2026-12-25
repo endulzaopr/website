@@ -1301,7 +1301,7 @@
   .sr-look { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .sr-look input { flex: 1 1 170px; height: 50px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--paper); font: 16px/1.4 var(--body); color: var(--ink); }
   .sr-look input::placeholder { color: #8f776a; }
-  .sr-look .btn { flex: 0 0 auto; }
+  .sr-look .btn { flex: 0 0 auto; min-height: 50px; }
   .sr-msg { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
   .sr-msg:empty { display: none; }
   .sr-pay { margin: 18px 0 4px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: color-mix(in srgb, var(--brand) 4%, transparent); }
@@ -1805,7 +1805,7 @@
       <p class="s">¿Tienes puntos? Escribe tu apellido y los buscamos con el teléfono de arriba.</p>
       <div class="sr-look">
         <input id="srPayAp" type="text" placeholder="Tu apellido" autocomplete="family-name" aria-label="Tu apellido">
-        <button type="button" class="sr-btn" id="srPayBtn">Ver mis puntos</button>
+        <button type="button" class="btn btn-ghost sr-btn" id="srPayBtn">Ver mis puntos</button>
       </div>
       <p class="sr-msg" id="srPayMsg" role="status"></p>
       <div id="srPayUse" hidden>
