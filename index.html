@@ -1379,7 +1379,7 @@
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
 <script>/* fondo y anuncio (Gabriel, 2026-12-24: le gustaron el papel de antes = fondo 4 y el anuncio estilo Lucía). ?fondo=1/2/3 o ?anuncio=0 solo para comparar */
-(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('firma')!=='0')document.documentElement.setAttribute('data-firma','1');if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');if(q.get('menu2')==='1')document.documentElement.setAttribute('data-menu2','1');})();</script>
+(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('firma')!=='0')document.documentElement.setAttribute('data-firma','1');if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');if(q.get('menu2')!=='0')document.documentElement.setAttribute('data-menu2','1');})();</script>
 </head>
 <body>
 <!-- TEMPORADA (2026-11-27): el diseño de temporada se prende y se apaga SOLO aquí.
@@ -1441,7 +1441,7 @@
       </button>
     </div>
   </nav>
-  <!-- celular: la misma fila de secciones de la computadora, debajo del logo (Gabriel, 2026-12-26). Vista previa: ?menu2=1 -->
+  <!-- celular: la misma fila de secciones de la computadora, debajo del logo (Gabriel, 2026-12-26). En vivo desde el 2026-12-26 (?menu2=0 = la vista vieja) -->
   <nav class="nav-strip" id="navStrip" aria-label="Secciones">
     <div class="nav-strip-track container">
       <a href="#menu" data-nav="menu">Menú</a>
