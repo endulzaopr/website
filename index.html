@@ -976,7 +976,12 @@
   .nav-strip { display: none; }
   @media (max-width: 1079px) {
     html[data-menu2] { --header-h: 104px; }
-    html[data-menu2] nav.top { height: 64px; }
+    html[data-menu2] nav.top { height: 64px; display: flex; gap: 2px; }
+    /* como en la computadora: logo a la izquierda; Instagram, bolsa y menú a la derecha */
+    html[data-menu2] nav.top .logo-mark { margin: 0 auto 0 0; }
+    html[data-menu2] nav.top .nav-actions { display: flex; align-items: center; gap: 2px; }
+    html[data-menu2] .nav-ig { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--r-sm); color: var(--ink-soft); }
+    html[data-menu2] .nav-ig .ic { width: 22px; height: 22px; }
     html[data-menu2] .nav-strip { display: block; border-top: 1px solid var(--line); }
     .nav-strip-track { display: flex; gap: 22px; height: 40px; align-items: center; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
       -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
