@@ -2917,6 +2917,7 @@
       ['Cancelaciones', 'los pedidos cancelados no acumulan puntos. Los puntos apartados para un pedido cancelado regresan al balance del cliente.'],
       ['Valor y vigencia', 'los puntos no tienen valor en efectivo y no son transferibles. Bajo el programa actual, los puntos no vencen.'],
       ['Consulta de balance', 'el balance se consulta con el número de teléfono y el apellido usados en los pedidos.'],
+      ['Un canje por venta', 'cada número de teléfono puede canjear puntos en un solo pedido por venta. Un premio canjeado de una sola pieza puede pedirse solo, sin el mínimo de la caja Mix & Match.'],
       ['Correcciones', 'Endulzao se reserva el derecho de corregir errores en el balance de puntos.'],
     ],
   };
@@ -3366,13 +3367,13 @@
     } else {
       const subtotal = activeItems.reduce((s, m) => s + cart[m.id] * m.price, 0)
         + customEntries.reduce((s, [, l]) => s + l.price, 0);
+      const am = orderAmounts(subtotal), srAlone = srRewardAlone(am);
       const catalogHtml = activeItems.map(m =>
         `<div class="cart-line"><span>${qualifiedName(m)}</span><span class="cart-line-right"><span class="cart-step"><button type="button" data-step-id="${m.id}" data-d="-1" aria-label="Quitar uno de ${escAttr(qualifiedName(m))}">−</button><b>${cart[m.id]}</b><button type="button" data-step-id="${m.id}" data-d="1" aria-label="Añadir uno de ${escAttr(qualifiedName(m))}">+</button></span> $${(m.price * cart[m.id]).toFixed(2)}</span></div>`
       ).join('');
       const customHtml = customEntries.map(([uid, l]) =>
-        `<div class="cart-line${l.parts ? ' cart-box' : ''}"><span>${l.name}${l.sub ? `<small class="cart-sub">${l.sub}</small>` : ''}${l.parts ? `<ul class="cart-parts">${l.parts.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}${l.saved > 0 ? `<small class="cart-detail">Ahorras ${money(l.saved)}</small>` : ''}${l.incomplete ? `<small class="cart-warn">Añade ${l.missing === 1 ? '1 pieza más' : `${l.missing} piezas más`}: la caja lleva por lo menos ${BUILDER_MIN}.</small>` : ''}</span><span class="cart-line-right">${l.live ? '<button type="button" class="cart-edit" data-edit-box="1">Editar</button>' : ''}$${l.price.toFixed(2)} <button type="button" class="cart-remove" data-id="${uid}" aria-label="Quitar ${escAttr(l.name)}">✕</button></span></div>`
+        `<div class="cart-line${l.parts ? ' cart-box' : ''}"><span>${l.name}${l.sub ? `<small class="cart-sub">${l.sub}</small>` : ''}${l.parts ? `<ul class="cart-parts">${l.parts.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}${l.saved > 0 ? `<small class="cart-detail">Ahorras ${money(l.saved)}</small>` : ''}${l.incomplete && l.live && srAlone ? '<small class="cart-detail">Premio de Endulzao Rewards: puede ir solo.</small>' : l.incomplete ? `<small class="cart-warn">Añade ${l.missing === 1 ? '1 pieza más' : `${l.missing} piezas más`}: la caja lleva por lo menos ${BUILDER_MIN}.</small>` : ''}</span><span class="cart-line-right">${l.live ? '<button type="button" class="cart-edit" data-edit-box="1">Editar</button>' : ''}$${l.price.toFixed(2)} <button type="button" class="cart-remove" data-id="${uid}" aria-label="Quitar ${escAttr(l.name)}">✕</button></span></div>`
       ).join('');
-      const am = orderAmounts(subtotal);
       const extra = (am.discount ? `<div class="cart-line cart-fee cart-discount"><span>Descuento de preorden <small>(una vez por pedido, hasta el ${dayMonth(preorderEnd())})</small></span><span class="cart-line-right">−$${am.discount.toFixed(2)}</span></div>` : '')
         + (am.fee ? `<div class="cart-line cart-fee"><span>${am.fee.label} <small>${am.fee.waived ? `(gratis: tus productos suman $${am.fee.freeFrom} o más)` : am.fee.freeFrom ? `(te faltan $${Math.ceil(am.fee.freeFrom - subtotal)} para que sea gratis)` : ''}</small></span><span class="cart-line-right">${am.fee.waived ? 'Gratis' : '$' + am.fee.amount.toFixed(2)}</span></div>` : '');
       const totalHtml = extra ? extra + `<div class="cart-subtotal"><span>Total a pagar</span><span class="amt">$${am.toPay.toFixed(2)}</span></div>` : '';
@@ -3380,7 +3381,7 @@
       cartLinesEl.innerHTML = catalogHtml + customHtml + `<div class="cart-subtotal"><span>Subtotal</span><span class="amt">$${subtotal.toFixed(2)}</span></div>` + totalHtml + srHtml;
     }
 
-    const { msg, name, phone, allergyMissing, slotMissing, hasContent } = buildMessage();
+    const { msg, name, phone, allergyMissing, slotMissing, hasContent, amounts } = buildMessage();
     const missing = [];
     if (!hasContent) missing.push('algún producto del menú');
     if (!name) missing.push('tu nombre');
@@ -3400,7 +3401,7 @@
         : mode === 'soon' ? (PRE && nowMs() < SALE_AT.preFrom ? `Las preórdenes abren el ${dayMonth(PRE.from)}.` : `Los pedidos abren el ${dayMonth(SALE.opens)}.`)
         : 'Los pedidos para esta venta ya cerraron. Síguenos para enterarte de la próxima.';
       waBtn.setAttribute('disabled', 'true');
-    } else if (customLines[LIVE_BOX] && customLines[LIVE_BOX].incomplete) {
+    } else if (customLines[LIVE_BOX] && customLines[LIVE_BOX].incomplete && !srRewardAlone(amounts)) {
       validationEl.textContent = `Tu caja Mix & Match lleva por lo menos ${BUILDER_MIN} piezas. Añade otra o quítala.`;
       waBtn.setAttribute('disabled', 'true');
     } else if (outInCart.length) {
@@ -3513,12 +3514,12 @@
   const saveSheetJob = j => { try { if (j && !j.done) sessionStorage.setItem(SHEET_JOB, JSON.stringify({ ref: j.ref, json: j.json, tries: j.tries })); else sessionStorage.removeItem(SHEET_JOB); } catch (e) { /* sin almacenamiento */ } };
   // Devuelve lo que pasó con el primer intento: 'ok' (anotado), { blocked, mensaje, rechazo } (la hoja no lo acepta: el
   // cliente tiene que cambiar algo) u 'otro' / 'unknown' (no se sabe o no se pudo anotar: el pedido sigue por WhatsApp).
-  function logOrderToSheet(message) {
+  function logOrderToSheet(message, extra) {
     if (!SHEET_LOG.url) return Promise.resolve('ok');
     // kind: 'preorden' = llegó antes de que abriera la venta (la hoja la anota con Estado "Preorden").
     // t = cuándo se confirmó esta versión: si una versión vieja llega tarde, la hoja no la pone encima de la nueva.
     // v: 2 = mensaje de esta página (con descuento, cargo y total a pagar): si no cumple las reglas, la hoja dice qué cambiar.
-    const json = JSON.stringify(Object.assign({ token: SHEET_LOG.token, ref: orderRef, message, source: 'sitio', sale: activeSale, t: Date.now(), v: 2 }, preorderMode ? { kind: 'preorden' } : {}));
+    const json = JSON.stringify(Object.assign({ token: SHEET_LOG.token, ref: orderRef, message, source: 'sitio', sale: activeSale, t: Date.now(), v: 2 }, preorderMode ? { kind: 'preorden' } : {}, extra || {}));
     clearTimeout(sheetTimer);
     sheetJob = { ref: orderRef, json, tries: 0, done: false, sending: false };
     saveSheetJob(sheetJob);
@@ -3703,7 +3704,9 @@
     confirming = true;
     const label = waBtn.textContent;
     waBtn.textContent = 'Confirmando…'; waBtn.setAttribute('aria-busy', 'true'); waBtn.classList.add('is-busy');
-    const verdict = await logOrderToSheet(msg);
+    // premio de 1 pieza sola: la hoja deja pasar la caja sin el mínimo solo si el script ve que el cliente tiene los puntos
+    const am0 = buildMessage().amounts, premio = srRewardAlone(am0) ? srUsable(am0) : 0;
+    const verdict = await logOrderToSheet(msg, premio ? { premio } : null);
     confirming = false;
     waBtn.textContent = label; waBtn.removeAttribute('aria-busy'); waBtn.classList.remove('is-busy');
     if (verdict && verdict.blocked) {
@@ -4108,6 +4111,15 @@
     const cap = Math.floor(Math.max(0, am.products - am.discount) * 100 + 1e-6);
     const n = Math.min(Math.floor(Number(inp.value) || 0), srState.puntos, cap);
     return n >= 100 ? n : 0;
+  }
+  // la caja Mix & Match tiene 1 sola pieza y los puntos escogidos la cubren completa: puede ir sola (regla del 2026-12-25)
+  function srRewardAlone(am) {
+    const b = customLines[LIVE_BOX];
+    if (!b || !b.incomplete || !b.counts) return false;
+    const ids = Object.keys(b.counts);
+    if (ids.length !== 1 || b.counts[ids[0]] !== 1) return false;
+    const it = CATALOG.find(m => m.id === ids[0]);
+    return !!it && srUsable(am) >= Math.round(it.price * 100);
   }
   function srSyncUse() {
     const use = document.getElementById('srPayUse');
