@@ -972,6 +972,20 @@
     .navlinks a { font: 600 12px/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
   }
 
+  /* fila de secciones del celular (vista previa ?menu2=1): mismas letras que el menú de la computadora */
+  .nav-strip { display: none; }
+  @media (max-width: 1079px) {
+    html[data-menu2] { --header-h: 104px; }
+    html[data-menu2] nav.top { height: 64px; }
+    html[data-menu2] .nav-strip { display: block; border-top: 1px solid var(--line); }
+    .nav-strip-track { display: flex; gap: 22px; height: 40px; align-items: center; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .nav-strip-track::-webkit-scrollbar { display: none; }
+    .nav-strip a { flex: none; font: 600 12px/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); text-decoration: none; white-space: nowrap; padding: 10px 0; }
+    .nav-strip a:last-child { padding-right: 24px; }
+    .nav-strip a[aria-current="page"] { color: var(--brand); }
+    .nav-strip a#stripOrder { color: var(--brand); }
+  }
   /* portada: la foto manda. Celular: foto de borde a borde arriba y el texto debajo; computadora: mitad y mitad */
   .hero { padding: 0 0 clamp(52px, 7vw, 104px); }
   .hero-grid { gap: 22px; }
@@ -1360,7 +1374,7 @@
   [hidden]:not([hidden=until-found i]) { display: none !important; }
 </style>
 <script>/* fondo y anuncio (Gabriel, 2026-12-24: le gustaron el papel de antes = fondo 4 y el anuncio estilo Lucía). ?fondo=1/2/3 o ?anuncio=0 solo para comparar */
-(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('firma')!=='0')document.documentElement.setAttribute('data-firma','1');if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');})();</script>
+(function(){var q=new URLSearchParams(location.search),f=q.get('fondo')||'4';if(f==='1'||f==='2'||f==='3'||f==='4')document.documentElement.setAttribute('data-fondo',f);if(q.get('firma')!=='0')document.documentElement.setAttribute('data-firma','1');if(q.get('anuncio')!=='0')document.documentElement.setAttribute('data-anuncio','1');if(q.get('menu2')==='1')document.documentElement.setAttribute('data-menu2','1');})();</script>
 </head>
 <body>
 <!-- TEMPORADA (2026-11-27): el diseño de temporada se prende y se apaga SOLO aquí.
@@ -1420,6 +1434,18 @@
         <svg class="ic ic-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="ic ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
+    </div>
+  </nav>
+  <!-- celular: la misma fila de secciones de la computadora, debajo del logo (Gabriel, 2026-12-26). Vista previa: ?menu2=1 -->
+  <nav class="nav-strip" id="navStrip" aria-label="Secciones">
+    <div class="nav-strip-track container">
+      <a href="#menu" data-nav="menu">Menú</a>
+      <a href="#menu" id="stripOrder" data-order hidden>Ordenar</a>
+      <a href="#endulzao-rewards" data-nav="endulzao-rewards">Endulzao Rewards</a>
+      <a href="#custom" data-nav="custom">Personalizados</a>
+      <a href="#nosotros" data-nav="nosotros">Sobre Endulzao</a>
+      <a href="#preguntas" data-nav="preguntas">Preguntas</a>
+      <a href="#contacto" data-nav="contacto">Contacto</a>
     </div>
   </nav>
 </header>
@@ -2730,6 +2756,7 @@
   function updateOrderNav() {
     const open = !blocked(), mode = saleMode();
     document.getElementById('navOrder').hidden = !open;
+    document.getElementById('stripOrder').hidden = !open;
     document.getElementById('heroOrder').hidden = !open;
     // con la venta abierta: Ordenar es el botón fuerte, Ver el menú pasa a contorno y Conoce a Ino queda en el menú de arriba
     const hm = document.getElementById('heroMenuBtn');
@@ -3834,7 +3861,7 @@
   // salto inmediato, sin la animación del scroll suave (al cambiar de pantalla no se ve pasar la página)
   function jump(fn) { const h = document.documentElement, prev = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; fn(); h.style.scrollBehavior = prev; }
   // el enlace de la pantalla en que está el cliente queda marcado en el encabezado
-  const markNav = view => document.querySelectorAll('.navlinks a[data-nav], .nav-overlay a[data-nav]').forEach(a => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const markNav = view => document.querySelectorAll('.navlinks a[data-nav], .nav-overlay a[data-nav], .nav-strip a[data-nav]').forEach(a => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   function goView(view, anchor) {
     const hash = anchor ? '#' + anchor : view === 'home' ? '' : '#' + view;   // páginas: #nosotros, #preguntas, #contacto
     const same = view === currentView;
